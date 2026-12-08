@@ -1,0 +1,29 @@
+/* Original TESSERAX wordmark, from the transparent artwork in the project brand deck. */
+.tx-mark {
+  display: inline-block;
+  position: relative;
+  width: var(--tx-mark-width, 96px);
+  max-width: 100%;
+  aspect-ratio: 2431 / 622;
+  vertical-align: middle;
+  color: inherit;
+  background: currentColor;
+  -webkit-mask: url("/assets/industrial/tesserax/wordmark.png") center / contain no-repeat;
+  mask: url("/assets/industrial/tesserax/wordmark.png") center / contain no-repeat;
+}
+.tx-mark-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (forced-colors:active) {.tx-mark {forced-color-adjust:none;background:CanvasText}}
+.tx-case .tx-intro h1 {line-height:0}
+.tx-intro h1 .tx-mark {--tx-mark-width:min(85%,550px)}
+.industrial-caption h3 .tx-mark {--tx-mark-width:clamp(74px,9vw,140px);flex:none}
+.industrial-caption h3 .tx-title {display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;font:inherit}
+.row-t .tx-mark {--tx-mark-width:clamp(62px,6.8vw,105px)}
+.tx-by .tx-mark {--tx-mark-width:72px}
+@media(max-width:750px){.tx-intro h1 .tx-mark {--tx-mark-width:min(82%,350px)}}
