@@ -25,5 +25,4 @@
 .industrial-caption h3 .tx-mark {--tx-mark-width:clamp(74px,9vw,140px);flex:none}
 .industrial-caption h3 .tx-title {display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;font:inherit}
 .row-t .tx-mark {--tx-mark-width:clamp(62px,6.8vw,105px)}
-.tx-by .tx-mark {--tx-mark-width:72px}
 @media(max-width:750px){.tx-intro h1 .tx-mark {--tx-mark-width:min(82%,350px)}}
