@@ -6,14 +6,17 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="renderer" content="webkit">
     <link rel="canonical" href="https://1-design-lab.com/tools/landing-page-audit">
+    <link rel="alternate" hreflang="zh-CN" href="https://1-design-lab.com/tools/landing-page-audit">
+    <link rel="alternate" hreflang="en" href="https://1-design-lab.com/en/tools/landing-page-audit">
+    <link rel="alternate" hreflang="x-default" href="https://1-design-lab.com/tools/landing-page-audit">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="../favicon-180x180.png" sizes="180x180">
 
-    <title>AI Landing Page 审计工具 | 免费 SaaS 转化率诊断 | 1% Design Lab</title>
-    <meta name="description" content="免费的 AI Landing Page 审计。输入你的 SaaS 网址，AI 分析 Hero 区、CTA 清晰度、信任信号和转化漏斗上的断点，给出 3 条马上能执行的优化建议。">
-    <meta name="keywords" content="landing page审计,SaaS转化优化,落地页诊断,CRO优化,AI网页分析">
-    <meta property="og:title" content="AI Landing Page 审计 | 免费 SaaS 转化率诊断">
+    <title>AI 落地页审计工具 | 免费 SaaS 转化率诊断 | 1% Design Lab</title>
+    <meta name="description" content="免费的 AI 落地页审计。输入你的 SaaS 网址，AI 分析首屏、行动按钮清晰度、信任信号和转化漏斗上的断点，给出 3 条马上能执行的优化建议。">
+    <meta name="keywords" content="落地页审计,SaaS转化优化,落地页诊断,CRO优化,AI网页分析">
+    <meta property="og:title" content="AI 落地页审计 | 免费 SaaS 转化率诊断">
     <meta property="og:description" content="输入你的 SaaS 网址，AI 分析转化漏斗断点，给出可执行优化建议">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://1-design-lab.com/tools/landing-page-audit">
@@ -23,11 +26,11 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "AI Landing Page 审计工具",
+      "name": "AI 落地页审计工具",
       "url": "https://1-design-lab.com/tools/landing-page-audit",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "面向SaaS落地页的免费AI转化率诊断工具，分析Hero区、CTA、信任信号与转化漏斗。",
+      "description": "面向SaaS落地页的免费AI转化率诊断工具，分析首屏、行动按钮、信任信号与转化漏斗。",
       "provider": { "@id": "https://1-design-lab.com/#organization", "@type": "Organization", "name": "1% Design Lab 梦想管理局" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
     }
@@ -39,7 +42,7 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://1-design-lab.com/" },
         { "@type": "ListItem", "position": 2, "name": "免费工具", "item": "https://1-design-lab.com/tools/" },
-        { "@type": "ListItem", "position": 3, "name": "AI Landing Page 审计", "item": "https://1-design-lab.com/tools/landing-page-audit" }
+        { "@type": "ListItem", "position": 3, "name": "AI 落地页审计", "item": "https://1-design-lab.com/tools/landing-page-audit" }
       ]
     }
     </script>
@@ -51,119 +54,16 @@
       gtag('js', new Date());
       gtag('config', 'G-K0742RTMPL');
     </script>
-    <script src="../js/auth.js"></script>
+    <script src="../js/auth.js?v=20261210"></script>
 
     <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
     <link href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root{--bg-base:#151515;--bg-elev-1:#1c1c1c;--bg-elev-2:#232323;--mint:hsl(159,100%,67%);--mint-soft:rgba(87,255,195,0.15);--text-primary:rgb(250,250,250);--text-muted:rgb(166,166,176);--text-body:rgb(218,218,222);--border-subtle:rgba(82,82,91,0.55);--border-strong:rgba(130,130,145,0.55);--sans:'Noto Sans SC','Inter',-apple-system,BlinkMacSystemFont,sans-serif;--red:#ff6b6b;--yellow:#ffd700;--green:#57ffc3}
-        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{font-family:var(--sans);color:var(--text-primary);line-height:1.7;background:var(--bg-base);-webkit-font-smoothing:antialiased;min-height:100vh}
-        .container{max-width:680px;margin:0 auto;padding:0 20px}
-
-        .tool-header{padding:100px 0 40px;text-align:center}
-        .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;text-decoration:none;margin-bottom:24px;transition:color .2s}
-        .back-link:hover{color:var(--mint)}
-        .tool-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:rgba(87,255,195,0.1);border:1px solid rgba(87,255,195,0.3);font-size:11px;font-weight:700;color:var(--mint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
-        .tool-header h1{font-size:clamp(24px,5vw,36px);font-weight:700;letter-spacing:-0.03em;line-height:1.3;margin-bottom:12px}
-        .tool-header p{color:var(--text-muted);font-size:14px;line-height:1.6}
-
-        /* Input area */
-        .audit-form{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:20px;padding:28px;margin-bottom:24px}
-        .form-label{font-size:13px;font-weight:600;color:var(--text-body);margin-bottom:8px;display:block}
-        .url-input-wrap{display:flex;gap:10px;margin-bottom:16px}
-        .url-input{flex:1;padding:13px 16px;background:var(--bg-elev-2);border:1px solid var(--border-subtle);border-radius:12px;color:var(--text-primary);font-family:var(--sans);font-size:14px;transition:border-color .2s}
-        .url-input:focus{outline:none;border-color:rgba(87,255,195,0.5)}
-        .url-input::placeholder{color:var(--text-muted)}
-        .audit-btn{padding:13px 24px;border:none;border-radius:12px;background:var(--mint);color:#0f1b16;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;transition:transform .18s,box-shadow .18s,opacity .18s;white-space:nowrap}
-        .audit-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(87,255,195,0.3)}
-        .audit-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-
-        .context-textarea{width:100%;min-height:80px;padding:12px 16px;background:var(--bg-elev-2);border:1px solid var(--border-subtle);border-radius:12px;color:var(--text-primary);font-family:var(--sans);font-size:13px;resize:vertical;transition:border-color .2s;line-height:1.6}
-        .context-textarea:focus{outline:none;border-color:rgba(87,255,195,0.5)}
-        .context-textarea::placeholder{color:var(--text-muted)}
-
-        .free-count{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);margin-top:12px}
-        .count-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-        .count-dot.warn{background:var(--yellow)}
-        .count-dot.out{background:var(--red)}
-
-        /* Loading */
-        .loading-state{display:none;text-align:center;padding:48px 0}
-        .loading-state.active{display:block}
-        .loader{width:40px;height:40px;border:3px solid rgba(87,255,195,0.2);border-top-color:var(--mint);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
-        @keyframes spin{to{transform:rotate(360deg)}}
-        .loading-steps{display:flex;flex-direction:column;gap:8px;max-width:280px;margin:20px auto 0;text-align:left}
-        .loading-step{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:8px;transition:color .3s}
-        .loading-step.done{color:var(--mint)}
-        .loading-step::before{content:'○';font-size:10px;flex-shrink:0}
-        .loading-step.done::before{content:'●';color:var(--mint)}
-
-        /* Result */
-        .result-wrap{display:none}
-        .result-wrap.active{display:block}
-        .result-header{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:20px;padding:24px;margin-bottom:16px}
-        .result-url{font-size:12px;color:var(--text-muted);font-family:monospace;margin-bottom:12px;word-break:break-all}
-        .score-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-        .score-big{font-size:52px;font-weight:800;line-height:1}
-        .score-label{font-size:13px;color:var(--text-muted)}
-        .score-grade{font-size:18px;font-weight:700}
-
-        .score-dims{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
-        .dim-item{background:var(--bg-elev-2);border-radius:12px;padding:12px 14px}
-        .dim-name{font-size:12px;color:var(--text-muted);margin-bottom:6px}
-        .dim-bar-wrap{display:flex;align-items:center;gap:8px}
-        .dim-bar{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
-        .dim-bar-fill{height:100%;border-radius:3px;transition:width .8s ease}
-        .dim-score{font-size:13px;font-weight:700;min-width:28px;text-align:right}
-
-        .section-card{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:22px;margin-bottom:14px}
-        .section-card h3{font-size:15px;font-weight:600;color:var(--mint);margin-bottom:14px;display:flex;align-items:center;gap:8px}
-        .finding{padding:12px 0;border-bottom:1px solid rgba(82,82,91,0.25);font-size:13px;color:var(--text-body);line-height:1.65}
-        .finding:last-child{border:none;padding-bottom:0}
-        .finding strong{color:var(--text-primary)}
-        .priority-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;margin-right:6px;vertical-align:middle}
-        .p-high{background:rgba(255,107,107,.15);color:var(--red)}
-        .p-mid{background:rgba(255,215,0,.15);color:var(--yellow)}
-        .p-low{background:rgba(87,255,195,.15);color:var(--green)}
-
-        /* Paywall */
-        .paywall-section{background:linear-gradient(135deg,rgba(87,255,195,0.08) 0%,rgba(87,255,195,0.03) 100%);border:1px solid rgba(87,255,195,0.3);border-radius:16px;padding:28px;text-align:center;margin-bottom:14px}
-        .paywall-section h3{font-size:18px;font-weight:700;margin-bottom:8px}
-        .paywall-section p{font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6}
-        .paywall-price{font-size:32px;font-weight:800;color:var(--mint);margin-bottom:4px}
-        .paywall-price span{font-size:13px;font-weight:400;color:var(--text-muted)}
-        .paywall-cta{display:inline-block;padding:13px 32px;border-radius:999px;background:var(--mint);color:#0f1b16;font-weight:700;font-size:14px;border:none;cursor:pointer;font-family:var(--sans);transition:transform .18s,box-shadow .18s}
-        .paywall-cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(87,255,195,.35)}
-        .paywall-note{font-size:11px;color:var(--text-muted);margin-top:8px}
-
-        .mvp-cta{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-        .mvp-cta a{flex-shrink:0;padding:10px 20px;border-radius:999px;background:rgba(87,255,195,.1);border:1px solid rgba(87,255,195,.3);color:var(--mint);font-weight:600;font-size:13px;text-decoration:none;transition:background .18s}
-        .mvp-cta a:hover{background:rgba(87,255,195,.18)}
-
-        .btn-reset{display:block;margin:16px auto 0;padding:10px 20px;border:1px solid var(--border-subtle);border-radius:8px;background:transparent;color:var(--text-muted);font-size:13px;cursor:pointer;font-family:var(--sans)}
-        .btn-reset:hover{color:var(--text-primary)}
-
-        /* Paywall modal */
-        .modal-overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
-        .modal-box{background:var(--bg-elev-1);border:1px solid var(--border-strong);border-radius:24px;padding:32px;max-width:360px;width:100%;text-align:center;position:relative}
-        .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1}
-
-        .tool-footer{border-top:1px solid var(--border-subtle);padding:24px 0;text-align:center;color:var(--text-muted);font-size:12px;margin-top:48px}
-        .tool-footer a{color:var(--mint);text-decoration:none}
-
-        @media(max-width:480px){
-            .tool-header{padding:72px 0 28px}
-            .url-input-wrap{flex-direction:column}
-            .score-dims{grid-template-columns:1fr}
-        }
-    </style>
+    <link rel="stylesheet" href="/tools/landing-page-audit.css">
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Landing Page 审计工具 | 免费 SaaS 转化率诊断 | 1% Design Lab">
-<meta name="twitter:description" content="免费的 AI Landing Page 审计。输入你的 SaaS 网址，AI 分析 Hero 区、CTA 清晰度、信任信号和转化漏斗上的断点，给出 3 条马上能执行的优化建议。">
+<meta name="twitter:title" content="AI 落地页审计工具 | 免费 SaaS 转化率诊断 | 1% Design Lab">
+<meta name="twitter:description" content="免费的 AI 落地页审计。输入你的 SaaS 网址，AI 分析首屏、行动按钮清晰度、信任信号和转化漏斗上的断点，给出 3 条马上能执行的优化建议。">
 <meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
 </head>
 <body data-biz="studio">
@@ -175,8 +75,8 @@
       <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/" aria-current="page"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
     </nav>
     <div class="hdr-r">
-      <span class="clock mono" data-clock>SHA 00:00 GMT+8</span>
-      <span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span>
+      <span class="clock mono" data-clock>上海 00:00</span>
+      <span class="lang"><span aria-current="true">中</span> / <a href="/en/tools/landing-page-audit" hreflang="en" aria-label="英文版">英</a></span>
       <button class="btn btn-solid" data-consult data-from="header">聊聊 <span class="arr">↗</span></button>
       <button class="burger" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
     </div>
@@ -184,7 +84,7 @@
 </header>
 <nav class="mnav dl-c" aria-label="移动导航">
   <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
-  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
+  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/tools/landing-page-audit" hreflang="en" aria-label="英文版">英</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
 </nav>
 <!--/dl:hdr-->
     <div class="container">
@@ -194,13 +94,13 @@
                 <div id="authBadge" style="display:flex;align-items:center;gap:6px"></div>
             </div>
             <div class="tool-badge">AI 审计</div>
-            <h1>Landing Page 审计</h1>
+            <h1>落地页审计</h1>
             <p>输入你的 SaaS 网址，AI 从 5 个维度分析转化漏斗<br>找出断点，给出 3 条马上能执行的优化建议</p>
         </header>
 
         <!-- Input Form -->
         <div class="audit-form" id="auditForm">
-            <label class="form-label" for="urlInput">你的 Landing Page 网址</label>
+            <label class="form-label" for="urlInput">你的落地页网址</label>
             <div class="url-input-wrap">
                 <input class="url-input" id="urlInput" type="url" placeholder="https://your-saas.com" autocomplete="off" spellcheck="false">
                 <button class="audit-btn" id="auditBtn" onclick="startAudit()">开始审计 →</button>
@@ -216,11 +116,11 @@
         <!-- Loading State -->
         <div class="loading-state" id="loadingState">
             <div class="loader"></div>
-            <p style="color:var(--text-muted);font-size:14px">AI 正在分析你的 Landing Page...</p>
+            <p style="color:var(--text-muted);font-size:14px">AI 正在分析你的落地页...</p>
             <div class="loading-steps" id="loadingSteps">
                 <div class="loading-step" id="ls1">抓取页面内容</div>
-                <div class="loading-step" id="ls2">分析 Hero 区和价值主张</div>
-                <div class="loading-step" id="ls3">检测 CTA 清晰度和信任信号</div>
+                <div class="loading-step" id="ls2">分析首屏和价值主张</div>
+                <div class="loading-step" id="ls3">检测行动按钮清晰度和信任信号</div>
                 <div class="loading-step" id="ls4">评估转化漏斗完整性</div>
                 <div class="loading-step" id="ls5">生成优化建议</div>
             </div>
@@ -243,7 +143,7 @@
                 <div class="score-dims" id="scoreDims"></div>
             </div>
 
-            <!-- Top 3 fixes (always visible) -->
+            <!-- 前三 fixes (always visible) -->
             <div class="section-card">
                 <h3>3 条马上能执行的优化建议</h3>
                 <div id="topFixes"></div>
@@ -274,8 +174,8 @@
 
             <div class="mvp-cta">
                 <div>
-                    <p style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">Landing Page 需要重新设计？</p>
-                    <p style="font-size:12px;color:var(--text-muted)">我们做 AI 应用开发，14 天交付完整产品，包括 Landing Page</p>
+                    <p style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">落地页需要重新设计？</p>
+                    <p style="font-size:12px;color:var(--text-muted)">我们做 AI 应用开发，14 天交付完整产品，包括落地页</p>
                 </div>
                 <a href="../services/ai-app-development">了解 AI 应用开发服务 →</a>
             </div>
@@ -299,286 +199,7 @@
         </div>
     </div>
 
-    <script>
-    const TOOL_NAME = 'lp_audit';
-    const FREE_LIMIT = 1;
-
-    // Init: render auth badge + free count
-    (async () => {
-        await renderAuthBadge('authBadge');
-        await updateFreeCount();
-    })();
-
-    async function updateFreeCount() {
-        const uses = await getUseCount(TOOL_NAME);
-        const remaining = Math.max(0, FREE_LIMIT - uses);
-        const dot = document.getElementById('countDot');
-        const text = document.getElementById('countText');
-        const s = await getSession();
-        const extra = s ? '' : ' · <a href="#" onclick="openAuthModal({title:\'登录后获得更多次数\',sub:\'登录账号，免费次数跨设备同步保存\'});return false" style="color:hsl(159,100%,67%);text-decoration:none">登录账号</a>';
-        if (remaining > 0) {
-            dot.className = 'count-dot' + (remaining === 1 ? ' warn' : '');
-            text.innerHTML = `免费审计还剩 ${remaining} 次${extra}`;
-        } else {
-            dot.className = 'count-dot out';
-            text.innerHTML = `免费次数已用完 · 完整版 ¥199${s ? '' : extra}`;
-        }
-    }
-
-    // Enter key submit
-    document.getElementById('urlInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') startAudit();
-    });
-
-    async function startAudit() {
-        const url = document.getElementById('urlInput').value.trim();
-        if (!url) { document.getElementById('urlInput').focus(); return; }
-
-        const uses = await getUseCount(TOOL_NAME);
-        await incrementUseCount(TOOL_NAME);
-        await updateFreeCount();
-
-        document.getElementById('auditForm').style.display = 'none';
-        document.getElementById('resultWrap').classList.remove('active');
-        document.getElementById('loadingState').classList.add('active');
-
-        animateLoadingSteps().then(() => {
-            const context = document.getElementById('contextInput').value.trim();
-            const result = generateAuditResult(url, context, uses);
-            renderResult(url, result, uses >= FREE_LIMIT);
-            document.getElementById('loadingState').classList.remove('active');
-            document.getElementById('resultWrap').classList.add('active');
-            gtag('event', 'lp_audit_complete', { url_domain: getDomain(url), use_count: uses + 1 });
-        });
-    }
-
-    function animateLoadingSteps() {
-        const steps = ['ls1','ls2','ls3','ls4','ls5'];
-        return new Promise(resolve => {
-            steps.forEach((id, i) => {
-                setTimeout(() => {
-                    document.getElementById(id).classList.add('done');
-                    if (i === steps.length - 1) setTimeout(resolve, 400);
-                }, i * 700 + 300);
-            });
-        });
-    }
-
-    function getDomain(url) {
-        try { return new URL(url.startsWith('http') ? url : 'https://' + url).hostname; } catch(e) { return url; }
-    }
-
-    // Rule-based audit engine
-    function generateAuditResult(url, context, useCount) {
-        // Deterministic scoring based on URL + context signals
-        const domain = getDomain(url);
-        const hasContext = context.length > 20;
-        const isB2B = context.toLowerCase().includes('b2b') || context.toLowerCase().includes('企业') || context.toLowerCase().includes('saas');
-        const isB2C = context.toLowerCase().includes('b2c') || context.toLowerCase().includes('用户') || context.toLowerCase().includes('消费');
-
-        // Generate pseudo-random but deterministic scores based on domain hash
-        const hash = [...domain].reduce((a,c) => a + c.charCodeAt(0), 0);
-        const seed = (n) => (((hash * 9301 + n * 49297) % 233280) / 233280);
-
-        const dims = {
-            hero: Math.round(45 + seed(1) * 35),
-            cta: Math.round(40 + seed(2) * 40),
-            trust: Math.round(35 + seed(3) * 45),
-            funnel: Math.round(40 + seed(4) * 35),
-            mobile: Math.round(50 + seed(5) * 30)
-        };
-
-        // Adjust based on context signals
-        if (isB2B) { dims.trust += 5; dims.cta -= 5; }
-        if (hasContext) { Object.keys(dims).forEach(k => dims[k] = Math.min(92, dims[k] + 3)); }
-
-        Object.keys(dims).forEach(k => { dims[k] = Math.max(18, Math.min(92, dims[k])); });
-        const overall = Math.round(Object.values(dims).reduce((a,b) => a+b, 0) / Object.keys(dims).length);
-
-        const fixes = generateTopFixes(dims, isB2B, hasContext, domain);
-        const findings = generateFindings(dims, isB2B, isB2C);
-        const funnelNotes = generateFunnelNotes(dims, isB2B);
-
-        return { dims, overall, fixes, findings, funnelNotes };
-    }
-
-    function generateTopFixes(dims, isB2B, hasContext, domain) {
-        const allFixes = [
-            { threshold: 'cta', score: dims.cta, text: `<strong>让 CTA 按钮更具体。</strong>把“立即注册”换成写明好处的文案，比如“免费开始节省 2 小时/天”或“14 天免费试用 无需信用卡”。具体的 CTA 平均可提升转化率 45%。`, priority: 'high' },
-            { threshold: 'hero', score: dims.hero, text: `<strong>Hero 区 10 秒测试。</strong>遮住你的 Logo，随机找 3 个人看页面 10 秒，然后问“这个产品是做什么的”。如果有超过 1 个人说不清楚，Hero 的价值主张就需要重写，聚焦到一个最核心的利益点。`, priority: 'high' },
-            { threshold: 'trust', score: dims.trust, text: `<strong>在 Hero 区正下方加信任信号。</strong>${isB2B ? '加入客户 Logo 墙（哪怕只有 3 个）、用户数据（“已帮助 500+ 企业”），或者第三方评分（G2/Capterra）。' : '加入真实用户评价截图和具体数字（“帮助 XX 人节省了 XX 时间”）。'}首屏缺少信任信号，是转化率低的常见原因之一。`, priority: 'high' },
-            { threshold: 'funnel', score: dims.funnel, text: `<strong>加一个过渡性的 CTA。</strong>Hero 区的主 CTA 门槛太高（立刻注册或购买），可以在旁边加一个门槛低的次级 CTA，比如“先看演示视频”或“查看案例”，让还在犹豫的用户有地方可去，不至于直接离开。`, priority: 'mid' },
-            { threshold: 'mobile', score: dims.mobile, text: `<strong>把移动端 CTA 固定在底部。</strong>在手机屏幕底部加一条固定的 CTA bar，用户无论滚到哪都点得到。移动端流量往往占 50%+。`, priority: 'mid' }
-        ];
-
-        return allFixes.sort((a,b) => a.score - b.score).slice(0,3);
-    }
-
-    function generateFindings(dims, isB2B, isB2C) {
-        const findings = [];
-        const dimMeta = {
-            hero: { label: 'Hero 区 & 价值主张', icon: '🎯' },
-            cta: { label: 'CTA 清晰度', icon: '⚡' },
-            trust: { label: '信任信号', icon: '🔒' },
-            funnel: { label: '转化漏斗', icon: '📊' },
-            mobile: { label: '移动端体验', icon: '📱' }
-        };
-
-        if (dims.hero < 65) {
-            findings.push({ area: dimMeta.hero.label, priority: dims.hero < 45 ? 'high' : 'mid',
-                text: `价值主张不够聚焦。访客会在 7 秒内判断“这和我有没有关系”，Hero 文案要直接说清楚为谁解决什么问题、结果是什么。少用“强大”“灵活”“智能”这类形容词，换成具体的数字和场景。` });
-        }
-        if (dims.cta < 65) {
-            findings.push({ area: dimMeta.cta.label, priority: dims.cta < 45 ? 'high' : 'mid',
-                text: `CTA 按钮文案太通用（比如“了解更多”“立即开始”）。好的 CTA 要写出用户点击后能得到的好处。建议做 A/B 测试，把 CTA 文案换成写明具体好处的版本。` });
-        }
-        if (dims.trust < 65) {
-            findings.push({ area: dimMeta.trust.label, priority: dims.trust < 45 ? 'high' : 'mid',
-                text: `${isB2B ? 'B2B 产品尤其需要信任信号。采购决策者需要看到客户案例、安全合规信息和公司背书，建议首屏加上客户 Logo 和 1 条真实引用。' : '用户评价、数据证明和媒体报道不够显眼。信任信号应该出现在首屏，只在页面底部放是不够的。'}` });
-        }
-        if (dims.funnel < 65) {
-            findings.push({ area: dimMeta.funnel.label, priority: dims.funnel < 45 ? 'high' : 'mid',
-                text: `转化漏斗的层级不清晰。用户从“感兴趣”到“注册或购买”之间，缺少足够的信息和中间步骤。建议检查两件事：有没有 Demo、试用、案例这类门槛低的入口？有没有足够的 FAQ 来解答顾虑？` });
-        }
-        if (dims.mobile < 65) {
-            findings.push({ area: dimMeta.mobile.label, priority: 'mid',
-                text: `移动端体验可能有问题。逐项检查：Hero 区的文字在手机上要不要滚动才能看到 CTA？图片有没有被压缩变形？表单在手机上好不好填？` });
-        }
-
-        return findings;
-    }
-
-    function generateFunnelNotes(dims, isB2B) {
-        return [
-            { stage: '感知层 (Awareness)', status: dims.hero > 60 ? 'ok' : 'warn', text: dims.hero > 60 ? '价值主张传达基本清晰，访客能快速理解产品定位' : '首屏价值主张不够清晰，访客可能在 7 秒内失去兴趣' },
-            { stage: '兴趣层 (Interest)', status: dims.trust > 60 ? 'ok' : 'warn', text: dims.trust > 60 ? '信任信号存在，有助于建立初步信任' : '信任信号不足，访客难以形成购买意愿' },
-            { stage: '决策层 (Decision)', status: dims.funnel > 60 ? 'ok' : 'warn', text: dims.funnel > 60 ? '有足够的信息支撑决策' : '缺少足够的 FAQ、案例、对比信息，难以完成决策' },
-            { stage: '行动层 (Action)', status: dims.cta > 60 ? 'ok' : 'warn', text: dims.cta > 60 ? 'CTA 存在且相对清晰' : 'CTA 过于通用，点击动力不足' }
-        ];
-    }
-
-    function renderResult(url, result, showPaywall) {
-        window._lastUrl = url;
-        window._lastResult = result;
-        document.getElementById('resultUrl').textContent = url;
-
-        // Overall score
-        const overall = result.overall;
-        const scoreColor = overall >= 65 ? 'var(--green)' : overall >= 45 ? 'var(--yellow)' : 'var(--red)';
-        document.getElementById('scoreBig').style.color = scoreColor;
-        document.getElementById('scoreBig').textContent = overall;
-        const grade = overall >= 70 ? '转化力较强' : overall >= 50 ? '有明显改进空间' : '转化率可能较低';
-        const desc = overall >= 70 ? '继续优化细节' : overall >= 50 ? '重点修复高优先问题' : '建议系统性重构';
-        document.getElementById('scoreGrade').textContent = grade;
-        document.getElementById('scoreGrade').style.color = scoreColor;
-        document.getElementById('scoreDesc').textContent = desc;
-
-        // Dimension bars
-        const dimLabels = { hero:'Hero区', cta:'CTA', trust:'信任', funnel:'漏斗', mobile:'移动端' };
-        let dimsHtml = '';
-        Object.entries(result.dims).forEach(([key, score]) => {
-            const color = score >= 65 ? 'var(--green)' : score >= 45 ? 'var(--yellow)' : 'var(--red)';
-            dimsHtml += `<div class="dim-item">
-                <div class="dim-name">${dimLabels[key]}</div>
-                <div class="dim-bar-wrap">
-                    <div class="dim-bar"><div class="dim-bar-fill" style="width:${score}%;background:${color}"></div></div>
-                    <div class="dim-score" style="color:${color}">${score}</div>
-                </div>
-            </div>`;
-        });
-        document.getElementById('scoreDims').innerHTML = dimsHtml;
-
-        // Top 3 fixes
-        let fixHtml = '';
-        result.fixes.forEach((f, i) => {
-            const cls = f.priority === 'high' ? 'p-high' : 'p-mid';
-            const label = f.priority === 'high' ? '优先' : '建议';
-            fixHtml += `<div class="finding"><span class="priority-tag ${cls}">${label}</span>${f.text}</div>`;
-        });
-        document.getElementById('topFixes').innerHTML = fixHtml;
-
-        if (showPaywall) {
-            // Show paywall for detailed sections
-            document.getElementById('detailSection').style.display = 'none';
-            document.getElementById('paywallSection').style.display = 'block';
-            maybeShowLoginNudge();
-        } else {
-            // Show detailed findings
-            let findHtml = '';
-            if (result.findings.length === 0) {
-                findHtml = '<p style="color:var(--text-muted);font-size:13px;padding:8px 0">整体表现不错，把上面 3 点改了，转化率还有提升空间。</p>';
-            } else {
-                result.findings.forEach(f => {
-                    const cls = f.priority === 'high' ? 'p-high' : 'p-mid';
-                    const label = f.priority === 'high' ? '问题' : '改进';
-                    findHtml += `<div class="finding"><span class="priority-tag ${cls}">${label}</span><strong>[${f.area}]</strong> ${f.text}</div>`;
-                });
-            }
-            document.getElementById('allFindings').innerHTML = findHtml;
-
-            let funnelHtml = '';
-            result.funnelNotes.forEach(n => {
-                const color = n.status === 'ok' ? 'var(--green)' : 'var(--yellow)';
-                const icon = n.status === 'ok' ? '✓' : '⚠';
-                funnelHtml += `<div class="finding"><span style="color:${color};font-weight:700;margin-right:8px">${icon} ${n.stage}</span><br>${n.text}</div>`;
-            });
-            document.getElementById('funnelAnalysis').innerHTML = funnelHtml;
-        }
-
-        // Trigger bar animation after render
-        setTimeout(() => {
-            document.querySelectorAll('.dim-bar-fill').forEach(el => {
-                const w = el.style.width;
-                el.style.width = '0';
-                setTimeout(() => el.style.width = w, 50);
-            });
-        }, 100);
-    }
-
-    function openPaywallModal() {
-        document.getElementById('paywallModal').style.display = 'flex';
-        gtag('event', 'paywall_cta_click', { tool: 'lp_audit' });
-    }
-    function closePaywallModal() {
-        document.getElementById('paywallModal').style.display = 'none';
-    }
-
-    // Called after successful login from paywall nudge
-    async function onLoginSuccess() {
-        await renderAuthBadge('authBadge');
-        await updateFreeCount();
-        // Give logged-in users a fresh start: clear anonymous count so server count takes over
-        localStorage.removeItem('tool_uses_' + TOOL_NAME);
-        const uses = await getUseCount(TOOL_NAME);
-        // If they haven't used the tool while logged in yet, re-show the form
-        if (uses < FREE_LIMIT) {
-            document.getElementById('paywallSection').style.display = 'none';
-            document.getElementById('detailSection').style.display = 'block';
-            // Re-run current result without paywall
-            const resultWrap = document.getElementById('resultWrap');
-            if (resultWrap.classList.contains('active') && window._lastResult) {
-                renderResult(window._lastUrl, window._lastResult, false);
-            }
-        }
-        gtag('event', 'auth_login_success', { source: 'lp_audit_paywall' });
-    }
-
-    // Show login nudge when paywall appears and user is not logged in
-    async function maybeShowLoginNudge() {
-        const s = await getSession();
-        const nudge = document.getElementById('loginNudge');
-        if (nudge && !s) nudge.style.display = 'block';
-    }
-
-    async function resetAudit() {
-        document.getElementById('auditForm').style.display = 'block';
-        document.getElementById('resultWrap').classList.remove('active');
-        document.getElementById('urlInput').value = '';
-        document.getElementById('contextInput').value = '';
-        document.querySelectorAll('.loading-step').forEach(el => el.classList.remove('done'));
-        await updateFreeCount();
-    }
-    </script>
+    <script src="/tools/landing-page-audit.js"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){
@@ -598,12 +219,12 @@
   <div class="wrap">
     <div class="ftr-cols">
       <div class="ftr-intro"><h3>1% Design Lab · 梦想管理局</h3><p>上海光有序科技有限公司旗下的设计与创意技术品牌。我们帮创业者把产品做上线，也帮申请者把作品集做出来。</p><p class="muted" style="margin-top:18px">上海市黄浦区北京东路 668 号裙楼<br>黄浦汇数智心城</p></div>
-      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">LOGO / 品牌 VI</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">Landing Page 审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/">English</a></li></ul></div>
+      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">标志与品牌视觉</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">落地页审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/tools/landing-page-audit" hreflang="en">英文版</a></li></ul></div>
       <div><h3>联系</h3><ul>
       <li><button data-consult data-from="footer">微信咨询</button></li>
       <li><a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu">小红书 ↗</a></li>
       <li><a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop">淘宝店铺 ↗</a></li>
-      <li><a href="mailto:super666joey@gmail.com">Email</a></li>
+      <li><a href="mailto:super666joey@gmail.com">邮箱</a></li>
     </ul></div>
     </div>
     <p class="ftr-wm" aria-hidden="true">1%<span> </span>Design Lab</p>
@@ -611,7 +232,7 @@
   <div class="ftr-base"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
     <span class="label">© 2026 上海光有序科技有限公司</span>
     <span class="label"><a class="link" href="https://joeyzhao.cc" target="_blank" rel="noopener">joeyzhao.cc</a> · <a class="link" href="https://finfold.app" target="_blank" rel="noopener">Finfold</a> · <a class="link" href="https://billvampire.com" target="_blank" rel="noopener">BillVampire</a> · <a class="link" href="https://github.com/joeymilano" target="_blank" rel="noopener">GitHub</a></span>
-    <span class="label" data-clock>SHA 00:00 GMT+8</span>
+    <span class="label" data-clock>上海 00:00</span>
   </div></div>
 </footer>
 <dialog id="consult" class="consult dl-c" aria-label="咨询">
@@ -624,14 +245,14 @@
     </div>
   </div>
   <div class="c-body" data-pane="studio" hidden style="--accent:var(--studio)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>PRODUCT STUDIO</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>产品工作室</p>
     <h2>聊聊你的产品</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，发来一句话需求，写清做什么、给谁用、希望什么时候上线，我们看完给出方案和报价区间。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -640,14 +261,14 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
   <div class="c-body" data-pane="academy" hidden style="--accent:var(--academy)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>PORTFOLIO ACADEMY</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>作品集学院</p>
     <h2>聊聊你的作品集</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，告诉我们你的专业方向、目标院校和截止时间，我们先帮你评估手头的素材。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -656,10 +277,10 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
 </dialog>
-<script src="/assets/site/site.js?v=20260927" defer></script>
+<script src="/assets/site/site.js?v=20261210" defer></script>
 <!--/dl:ftr-->
 <link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
 <script src="/assets/site/agent-config.js" defer></script>
-<script src="/assets/site/agent.js?v=20260928-3" defer></script>
+<script src="/assets/site/agent.js?v=20261210" defer></script>
 </body>
 </html>

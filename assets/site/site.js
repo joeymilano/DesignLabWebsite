@@ -11,7 +11,11 @@
   const clocks = $$('[data-clock]');
   if (clocks.length) {
     const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false });
-    const tick = () => clocks.forEach(c => { c.textContent = `SHA ${fmt.format(new Date())} GMT+8`; });
+    const zh = root.lang.startsWith('zh');
+    const tick = () => {
+      const time = fmt.format(new Date());
+      clocks.forEach(c => { c.textContent = zh ? `上海 ${time}` : `SHA ${time} GMT+8`; });
+    };
     tick(); setInterval(tick, 15000);
   }
 

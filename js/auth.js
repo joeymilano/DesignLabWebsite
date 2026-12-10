@@ -1,3 +1,5 @@
+const authText = (zh, en) => document.documentElement.lang === "en" ? en : zh;
+
 // Supabase auth + usage tracking
 // Shared by all tool pages
 
@@ -153,29 +155,29 @@ function injectAuthModal() {
 </style>
 <div class="auth-modal-overlay" id="authModal">
   <div class="auth-modal-box">
-    <button class="auth-modal-close" id="authModalClose">&times;</button>
+    <button class="auth-modal-close" id="authModalClose" aria-label="${authText('关闭', 'Close')}">&times;</button>
 
     <!-- Step 1: email -->
     <div id="authStep1">
       <div class="auth-modal-icon">&#128274;</div>
-      <div class="auth-modal-title" id="authModalTitle">登录后继续使用</div>
-      <div class="auth-modal-sub" id="authModalSub">登录即可解锁更多免费次数，跨设备保存你的使用记录</div>
+      <div class="auth-modal-title" id="authModalTitle">${authText("登录后继续使用", "Sign in to continue")}</div>
+      <div class="auth-modal-sub" id="authModalSub">${authText("登录即可解锁更多免费次数，跨设备保存你的使用记录", "Sign in for more free uses and access to your usage history across devices.")}</div>
       <div class="auth-modal-err" id="authErr"></div>
-      <input class="auth-modal-input" id="authEmail" type="email" placeholder="你的邮箱地址">
-      <button class="auth-modal-btn" id="authSendBtn" onclick="authSendCode()">发送验证码 →</button>
-      <p class="auth-modal-note">发送一封免密登录邮件，无需设置密码</p>
+      <input class="auth-modal-input" id="authEmail" type="email" placeholder="${authText("你的邮箱地址", "Your email address")}">
+      <button class="auth-modal-btn" id="authSendBtn" onclick="authSendCode()">${authText("发送验证码 →", "Send code →")}</button>
+      <p class="auth-modal-note">${authText("发送一封免密登录邮件，无需设置密码", "We will email you a sign-in code. No password needed.")}</p>
     </div>
 
     <!-- Step 2: OTP -->
     <div id="authStep2" style="display:none">
       <div class="auth-modal-icon">&#128140;</div>
-      <div class="auth-modal-title">输入验证码</div>
+      <div class="auth-modal-title">${authText("输入验证码", "Enter your verification code")}</div>
       <div class="auth-modal-sub" id="authOtpSub"></div>
       <div class="auth-modal-err" id="authOtpErr"></div>
-      <input class="auth-modal-input" id="authOtp" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="6位验证码" maxlength="6">
-      <button class="auth-modal-btn" id="authVerifyBtn" onclick="authVerifyCode()">验证登录 →</button>
-      <div class="auth-modal-success" id="authSuccessMsg">✓ 登录成功！</div>
-      <p class="auth-modal-note">没收到？检查垃圾邮件，或 <a href="#" onclick="authBack();return false" style="color:hsl(159,100%,67%)">重新发送</a></p>
+      <input class="auth-modal-input" id="authOtp" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="${authText("6位验证码", "Six-digit code")}" maxlength="6">
+      <button class="auth-modal-btn" id="authVerifyBtn" onclick="authVerifyCode()">${authText("验证登录 →", "Verify and sign in →")}</button>
+      <div class="auth-modal-success" id="authSuccessMsg">${authText("✓ 登录成功！", "✓ Signed in")}</div>
+      <p class="auth-modal-note">${authText("没收到？检查垃圾邮件，或 ", "No email? Check your spam folder or ")}<a href="#" onclick="authBack();return false" style="color:hsl(159,100%,67%)">${authText("重新发送", "send a new code")}</a></p>
     </div>
   </div>
 </div>`;
@@ -215,26 +217,26 @@ async function authSendCode() {
     const email = document.getElementById('authEmail').value.trim();
     const errEl = document.getElementById('authErr');
     if (!email || !email.includes('@')) {
-        errEl.textContent = '请输入有效的邮箱地址';
+        errEl.textContent = authText("请输入有效的邮箱地址", "Enter a valid email address.");
         errEl.style.display = 'block';
         return;
     }
     errEl.style.display = 'none';
     const btn = document.getElementById('authSendBtn');
     btn.disabled = true;
-    btn.textContent = '发送中…';
+    btn.textContent = authText("发送中…", "Sending…");
     try {
         await signInWithOtp(email);
-        document.getElementById('authOtpSub').textContent = `验证码已发送至 ${email}`;
+        document.getElementById('authOtpSub').textContent = `${authText("验证码已发送至 ", "Code sent to ")}${email}`;
         document.getElementById('authStep1').style.display = 'none';
         document.getElementById('authStep2').style.display = 'block';
         document.getElementById('authOtp').focus();
     } catch (e) {
-        errEl.textContent = '发送失败：' + e.message;
+        errEl.textContent = authText("验证码发送失败，请稍后再试", "Could not send the code. Please try again later.");
         errEl.style.display = 'block';
     } finally {
         btn.disabled = false;
-        btn.textContent = '发送验证码 →';
+        btn.textContent = authText("发送验证码 →", "Send code →");
     }
 }
 
@@ -243,14 +245,14 @@ async function authVerifyCode() {
     const token = document.getElementById('authOtp').value.trim();
     const errEl = document.getElementById('authOtpErr');
     if (token.length < 6) {
-        errEl.textContent = '请输入6位验证码';
+        errEl.textContent = authText("请输入6位验证码", "Enter the six-digit code.");
         errEl.style.display = 'block';
         return;
     }
     errEl.style.display = 'none';
     const btn = document.getElementById('authVerifyBtn');
     btn.disabled = true;
-    btn.textContent = '验证中…';
+    btn.textContent = authText("验证中…", "Verifying…");
     try {
         await verifyOtp(email, token);
         document.getElementById('authSuccessMsg').style.display = 'block';
@@ -259,10 +261,10 @@ async function authVerifyCode() {
             if (_authCallback) _authCallback();
         }, 800);
     } catch (e) {
-        errEl.textContent = '验证码错误或已过期，请重试';
+        errEl.textContent = authText("验证码错误或已过期，请重试", "The code is incorrect or expired. Please try again.");
         errEl.style.display = 'block';
         btn.disabled = false;
-        btn.textContent = '验证登录 →';
+        btn.textContent = authText("验证登录 →", "Verify and sign in →");
     }
 }
 
@@ -274,10 +276,11 @@ async function renderAuthBadge(containerId) {
     if (!el) return;
     if (s) {
         const email = s.user.email;
-        el.innerHTML = `<span style="font-size:12px;color:rgba(166,166,176,1)">&#10003; ${email}</span>
-            <button onclick="authSignOutAndReload()" style="margin-left:8px;font-size:11px;color:rgba(87,255,195,.7);background:none;border:none;cursor:pointer;font-family:inherit">退出</button>`;
+        el.innerHTML = `<span style="font-size:12px;color:rgba(166,166,176,1)">&#10003; <span class="auth-user-email"></span></span>
+            <button onclick="authSignOutAndReload()" style="margin-left:8px;font-size:11px;color:rgba(87,255,195,.7);background:none;border:none;cursor:pointer;font-family:inherit">${authText("退出", "Sign out")}</button>`;
+        el.querySelector(".auth-user-email").textContent = email;
     } else {
-        el.innerHTML = `<button onclick="openAuthModal()" style="font-size:12px;color:hsl(159,100%,67%);background:none;border:none;cursor:pointer;font-family:inherit;text-decoration:underline">登录</button>`;
+        el.innerHTML = `<button onclick="openAuthModal()" style="font-size:12px;color:hsl(159,100%,67%);background:none;border:none;cursor:pointer;font-family:inherit;text-decoration:underline">${authText("登录", "Sign in")}</button>`;
     }
 }
 

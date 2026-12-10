@@ -6,16 +6,19 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="renderer" content="webkit">
     <link rel="canonical" href="https://1-design-lab.com/tools/school-matcher">
+    <link rel="alternate" hreflang="zh-CN" href="https://1-design-lab.com/tools/school-matcher">
+    <link rel="alternate" hreflang="en" href="https://1-design-lab.com/en/tools/school-matcher">
+    <link rel="alternate" hreflang="x-default" href="https://1-design-lab.com/tools/school-matcher">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="../favicon-180x180.png" sizes="180x180">
 
     <title>设计留学选校匹配器 | 6个问题找到匹配的学校 | 1% Design Lab</title>
-    <meta name="description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好推荐3所更适合你的英美意荷设计院校，可以看到QS排名、参考学费和申请Deadline。无需注册。">
+    <meta name="description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好推荐3所更适合你的英美意荷设计院校，可以看到QS排名、参考学费和申请截止日期。无需注册。">
     <meta name="keywords" content="设计留学选什么学校,交互设计留学推荐,建筑留学哪个国家好,工业设计留学院校,艺术留学选校">
 
     <meta property="og:title" content="设计留学选校匹配器 | 6个问题找到匹配的学校">
-    <meta property="og:description" content="输入你的条件，推荐Top 3院校">
+    <meta property="og:description" content="输入你的条件，推荐前三院校">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://1-design-lab.com/tools/school-matcher">
     <meta property="og:image" content="https://1-design-lab.com/logo.jpg">
@@ -71,67 +74,12 @@
 
     <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
     <link href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root{--bg-base:#151515;--bg-elev-1:#1c1c1c;--bg-elev-2:#232323;--mint:hsl(159,100%,67%);--mint-soft:rgba(87,255,195,0.15);--text-primary:rgb(250,250,250);--text-muted:rgb(166,166,176);--text-body:rgb(218,218,222);--border-subtle:rgba(82,82,91,0.55);--sans:'Noto Sans SC','Inter',-apple-system,BlinkMacSystemFont,sans-serif}
-        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{font-family:var(--sans);color:var(--text-primary);line-height:1.7;background:var(--bg-base);-webkit-font-smoothing:antialiased;min-height:100vh}
-        .container{max-width:640px;margin:0 auto;padding:0 20px}
-        .tool-header{padding:100px 0 32px;text-align:center}
-        .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;text-decoration:none;margin-bottom:24px;transition:color .2s}
-        .back-link:hover{color:var(--mint)}
-        .tool-header h1{font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-0.03em;line-height:1.3;margin-bottom:10px}
-        .tool-header p{color:var(--text-muted);font-size:14px}
-        .progress-bar{display:flex;gap:6px;margin-bottom:32px}
-        .progress-step{flex:1;height:4px;border-radius:2px;background:var(--bg-elev-2);transition:background .3s}
-        .progress-step.active{background:var(--mint)}
-        .progress-step.done{background:rgba(87,255,195,0.5)}
-        .step{display:none;animation:fadeIn .3s ease}
-        .step.active{display:block}
-        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-        .step-label{font-size:12px;font-weight:500;color:var(--mint);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
-        .step-question{font-size:18px;font-weight:600;margin-bottom:20px}
-        .options{display:flex;flex-direction:column;gap:10px}
-        .option{padding:16px 20px;background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:12px;cursor:pointer;transition:all .2s;font-size:14px;color:var(--text-body)}
-        .option:hover{border-color:var(--mint);background:var(--bg-elev-2)}
-        .option.selected{border-color:var(--mint);background:var(--mint-soft);color:var(--text-primary)}
-        .option-title{font-weight:600;color:var(--text-primary)}
-
-        /* Result */
-        .school-card{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
-        .school-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--mint)}
-        .school-rank{font-size:11px;font-weight:600;color:var(--mint);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
-        .school-name{font-size:20px;font-weight:700;margin-bottom:4px}
-        .school-program{font-size:13px;color:var(--text-muted);margin-bottom:12px}
-        .school-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
-        .school-meta-item{font-size:12px;color:var(--text-body)}
-        .school-meta-item strong{color:var(--text-primary);display:block;font-size:14px}
-        .school-match{font-size:13px;color:var(--text-body);padding-top:12px;border-top:1px solid var(--border-subtle)}
-        .match-bar{height:6px;background:var(--bg-elev-2);border-radius:3px;margin-top:6px;overflow:hidden}
-        .match-fill{height:100%;background:var(--mint);border-radius:3px;transition:width .6s ease}
-
-        .compare-table{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:20px;margin-top:20px;overflow-x:auto}
-        .compare-table table{width:100%;border-collapse:collapse;font-size:12px}
-        .compare-table th{text-align:left;padding:8px 6px;color:var(--text-muted);font-weight:500;border-bottom:1px solid var(--border-subtle)}
-        .compare-table td{padding:8px 6px;color:var(--text-body);border-bottom:1px solid rgba(82,82,91,0.25)}
-        .compare-table tr:last-child td{border:none}
-
-        .cta-box{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:28px;text-align:center;margin-top:28px}
-        .cta-box h3{font-size:18px;margin-bottom:8px}
-        .cta-box p{color:var(--text-muted);font-size:13px;margin-bottom:16px}
-        .cta-btn{display:inline-block;padding:12px 28px;border-radius:999px;background:var(--mint);color:#111;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s,box-shadow .2s}
-        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(87,255,195,0.25)}
-        .btn-reset{display:inline-block;padding:10px 20px;border:1px solid var(--border-subtle);border-radius:8px;background:transparent;color:var(--text-muted);font-size:13px;cursor:pointer;margin-top:12px}
-        .btn-reset:hover{color:var(--text-primary);border-color:var(--text-muted)}
-        .tool-footer{border-top:1px solid var(--border-subtle);padding:24px 0;text-align:center;color:var(--text-muted);font-size:12px;margin-top:48px}
-        .tool-footer a{color:var(--mint);text-decoration:none}
-        @media(max-width:480px){.tool-header{padding:72px 0 24px}.school-meta{grid-template-columns:1fr}.school-card{padding:18px}}
-    </style>
+    <link rel="stylesheet" href="/tools/school-matcher.css">
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="设计留学选校匹配器 | 6个问题找到匹配的学校 | 1% Design Lab">
-<meta name="twitter:description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好推荐3所更适合你的英美意荷设计院校，可以看到QS排名、参考学费和申请Deadline。无需注册。">
+<meta name="twitter:description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好推荐3所更适合你的英美意荷设计院校，可以看到QS排名、参考学费和申请截止日期。无需注册。">
 <meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
 </head>
 <body data-biz="academy">
@@ -143,8 +91,8 @@
       <a href="/academy/" aria-current="page"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
     </nav>
     <div class="hdr-r">
-      <span class="clock mono" data-clock>SHA 00:00 GMT+8</span>
-      <span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span>
+      <span class="clock mono" data-clock>上海 00:00</span>
+      <span class="lang"><span aria-current="true">中</span> / <a href="/en/tools/school-matcher" hreflang="en" aria-label="英文版">英</a></span>
       <button class="btn btn-solid" data-consult data-from="header">聊聊 <span class="arr">↗</span></button>
       <button class="burger" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
     </div>
@@ -152,7 +100,7 @@
 </header>
 <nav class="mnav dl-c" aria-label="移动导航">
   <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
-  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
+  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/tools/school-matcher" hreflang="en" aria-label="英文版">英</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
 </nav>
 <!--/dl:hdr-->
     <div class="container">
@@ -172,7 +120,7 @@
         </div>
 
         <div class="step active" id="step1">
-            <p class="step-label">Step 1 / 6</p>
+            <p class="step-label">第 1 步，共 6 步</p>
             <h2 class="step-question">你的专业方向？</h2>
             <div class="options" data-step="1">
                 <div class="option" data-value="interaction"><span class="option-title">交互设计 / UX / 服务设计</span></div>
@@ -184,7 +132,7 @@
         </div>
 
         <div class="step" id="step2">
-            <p class="step-label">Step 2 / 6</p>
+            <p class="step-label">第 2 步，共 6 步</p>
             <h2 class="step-question">你的总预算（学费+生活费）？</h2>
             <div class="options" data-step="2">
                 <div class="option" data-value="low"><span class="option-title">30万以下</span></div>
@@ -195,7 +143,7 @@
         </div>
 
         <div class="step" id="step3">
-            <p class="step-label">Step 3 / 6</p>
+            <p class="step-label">第 3 步，共 6 步</p>
             <h2 class="step-question">毕业后想在哪工作？</h2>
             <div class="options" data-step="3">
                 <div class="option" data-value="china"><span class="option-title">回国（看重学校排名）</span></div>
@@ -206,7 +154,7 @@
         </div>
 
         <div class="step" id="step4">
-            <p class="step-label">Step 4 / 6</p>
+            <p class="step-label">第 4 步，共 6 步</p>
             <h2 class="step-question">你偏好哪种风格？</h2>
             <div class="options" data-step="4">
                 <div class="option" data-value="academic"><span class="option-title">学术研究型（重方法论和理论）</span></div>
@@ -216,7 +164,7 @@
         </div>
 
         <div class="step" id="step5">
-            <p class="step-label">Step 5 / 6</p>
+            <p class="step-label">第 5 步，共 6 步</p>
             <h2 class="step-question">你偏好哪种学制？</h2>
             <div class="options" data-step="5">
                 <div class="option" data-value="short"><span class="option-title">1年（快速拿学位）</span></div>
@@ -226,10 +174,10 @@
         </div>
 
         <div class="step" id="step6">
-            <p class="step-label">Step 6 / 6</p>
+            <p class="step-label">第 6 步，共 6 步</p>
             <h2 class="step-question">语言水平怎么样？</h2>
             <div class="options" data-step="6">
-                <div class="option" data-value="english"><span class="option-title">英语OK（雅思6.5+）</span></div>
+                <div class="option" data-value="english"><span class="option-title">英语达到要求（雅思6.5+）</span></div>
                 <div class="option" data-value="italian"><span class="option-title">会意大利语（或愿意学）</span></div>
                 <div class="option" data-value="any_lang"><span class="option-title">只考虑英语授课</span></div>
             </div>
@@ -237,10 +185,10 @@
 
         <div class="step" id="stepResult">
             <p class="step-label">匹配结果</p>
-            <h2 class="step-question">为你推荐的 Top 3 院校</h2>
+            <h2 class="step-question">与你匹配的三所院校</h2>
             <div id="schoolCards"></div>
             <div class="compare-table" id="compareTable"></div>
-            <!-- Cross-tool CTA: AI Portfolio Reviewer -->
+            <!-- Cross-tool 行动按钮: AI Portfolio Reviewer -->
             <div style="background:linear-gradient(135deg,rgba(87,255,195,0.1) 0%,rgba(87,255,195,0.04) 100%);border:1px solid rgba(87,255,195,0.35);border-radius:16px;padding:20px 24px;margin:20px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
                 <div>
                     <p style="font-size:13px;font-weight:700;color:var(--mint);margin-bottom:4px">下一步是作品集诊断</p>
@@ -260,141 +208,7 @@
         <footer class="tool-footer"><p>数据基于公开信息整理，建议以院校官网为准</p></footer>
     </div>
 
-    <script>
-    const state = { step: 1, answers: {} };
-    const totalSteps = 6;
-
-    // School database
-    const schools = [
-        { id:'rca', name:'Royal College of Art (RCA)', country:'UK', city:'London', qs:'#1 Art & Design', fee:'£29,000/yr', duration:'1-2yr', deadline:'1月', majors:['industrial','interaction','fashion','visual'], budget:['mid','high','any'], work:['china','europe','flexible'], style:['experimental','academic'], length:['short','either'], lang:['english','any_lang'] },
-        { id:'csm', name:'Central Saint Martins (UAL)', country:'UK', city:'London', qs:'#2 Art & Design', fee:'£23,000/yr', duration:'1-2yr', deadline:'1月', majors:['fashion','visual','industrial'], budget:['mid','high','any'], work:['china','europe','flexible'], style:['experimental'], length:['short','either'], lang:['english','any_lang'] },
-        { id:'polimi', name:'Politecnico di Milano', country:'Italy', city:'Milan', qs:'#5 Art & Design', fee:'€3,800/yr', duration:'2yr', deadline:'3月', majors:['interaction','industrial','architecture','visual'], budget:['low','mid','high','any'], work:['china','europe','flexible'], style:['commercial','academic'], length:['long','either'], lang:['english','italian','any_lang'] },
-        { id:'cmu', name:'Carnegie Mellon University', country:'US', city:'Pittsburgh', qs:'Top 10 HCI', fee:'$55,000/yr', duration:'2-3yr', deadline:'1月', majors:['interaction'], budget:['high','any'], work:['us','china','flexible'], style:['academic','commercial'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'delft', name:'TU Delft', country:'Netherlands', city:'Delft', qs:'#2 Design (NL)', fee:'€18,000/yr', duration:'2yr', deadline:'1月', majors:['interaction','industrial','architecture'], budget:['mid','high','any'], work:['europe','china','flexible'], style:['academic','commercial'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'ucl', name:'UCL Bartlett', country:'UK', city:'London', qs:'#22 Architecture', fee:'£32,000/yr', duration:'1yr', deadline:'1月', majors:['architecture'], budget:['mid','high','any'], work:['china','europe','flexible'], style:['experimental','academic'], length:['short','either'], lang:['english','any_lang'] },
-        { id:'columbia', name:'Columbia University GSAPP', country:'US', city:'New York', qs:'Top 10 Arch', fee:'$60,000/yr', duration:'3yr', deadline:'1月', majors:['architecture'], budget:['high','any'], work:['us','china','flexible'], style:['academic','experimental'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'upenn', name:'UPenn Weitzman', country:'US', city:'Philadelphia', qs:'Top 15 Arch', fee:'$55,000/yr', duration:'2-3yr', deadline:'1月', majors:['architecture'], budget:['high','any'], work:['us','china','flexible'], style:['academic','commercial'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'parsons', name:'Parsons School of Design', country:'US', city:'New York', qs:'Top 5 Art & Design', fee:'$52,000/yr', duration:'2yr', deadline:'1月', majors:['fashion','visual','interaction'], budget:['high','any'], work:['us','china','flexible'], style:['commercial','experimental'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'risd', name:'Rhode Island School of Design', country:'US', city:'Providence', qs:'Top 5 Art & Design', fee:'$55,000/yr', duration:'2yr', deadline:'1月', majors:['industrial','visual'], budget:['high','any'], work:['us','china','flexible'], style:['experimental','academic'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'gsa', name:'Glasgow School of Art', country:'UK', city:'Glasgow', qs:'Top 100 Art', fee:'£19,000/yr', duration:'1yr', deadline:'2月', majors:['interaction','visual','industrial'], budget:['mid','high','any'], work:['china','europe','flexible'], style:['academic','experimental'], length:['short','either'], lang:['english','any_lang'] },
-        { id:'tue', name:'TU Eindhoven', country:'Netherlands', city:'Eindhoven', qs:'Top 100 Design', fee:'€16,000/yr', duration:'2yr', deadline:'4月', majors:['interaction','industrial'], budget:['mid','high','any'], work:['europe','china','flexible'], style:['academic'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'aalto', name:'Aalto University', country:'Finland', city:'Helsinki', qs:'Top 10 Art & Design', fee:'€15,000/yr', duration:'2yr', deadline:'1月', majors:['interaction','industrial','architecture','visual'], budget:['mid','high','any'], work:['europe','china','flexible'], style:['academic','commercial'], length:['long','either'], lang:['english','any_lang'] },
-        { id:'polito', name:'Politecnico di Torino', country:'Italy', city:'Turin', qs:'Top 50 Arch', fee:'€2,800/yr', duration:'2yr', deadline:'3月', majors:['architecture','industrial'], budget:['low','mid','high','any'], work:['china','europe','flexible'], style:['academic','commercial'], length:['long','either'], lang:['english','italian','any_lang'] },
-        { id:'artcenter', name:'ArtCenter College of Design', country:'US', city:'Los Angeles', qs:'Top 10 ID', fee:'$50,000/yr', duration:'2yr', deadline:'1月', majors:['industrial','visual'], budget:['high','any'], work:['us','china','flexible'], style:['commercial'], length:['long','either'], lang:['english','any_lang'] }
-    ];
-
-    document.querySelectorAll('.options').forEach(container => {
-        container.addEventListener('click', e => {
-            const option = e.target.closest('.option');
-            if (!option) return;
-            const step = container.dataset.step;
-            container.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-            option.classList.add('selected');
-            state.answers[step] = option.dataset.value;
-            gtag('event', 'matcher_step_complete', { step_number: step, step_value: option.dataset.value });
-            setTimeout(() => nextStep(), 300);
-        });
-    });
-
-    function nextStep() {
-        if (state.step >= totalSteps) { showResult(); return; }
-        document.getElementById('step' + state.step).classList.remove('active');
-        state.step++;
-        document.getElementById('step' + state.step).classList.add('active');
-        updateProgress();
-    }
-
-    function updateProgress() {
-        document.querySelectorAll('.progress-step').forEach((el, i) => {
-            el.classList.remove('active', 'done');
-            if (i < state.step - 1) el.classList.add('done');
-            else if (i === state.step - 1) el.classList.add('active');
-        });
-    }
-
-    function showResult() {
-        document.getElementById('step' + state.step).classList.remove('active');
-        document.getElementById('stepResult').classList.add('active');
-        document.querySelectorAll('.progress-step').forEach(el => el.classList.add('done'));
-
-        const { 1: major, 2: budget, 3: work, 4: style, 5: length, 6: lang } = state.answers;
-
-        const scored = schools.map(s => {
-            let score = 0;
-            if (s.majors.includes(major)) score += 30; else return { ...s, score: 0 };
-            if (s.budget.includes(budget)) score += 20; else score -= 10;
-            if (s.work.includes(work)) score += 15;
-            if (s.style.includes(style)) score += 15;
-            if (s.length.includes(length)) score += 10;
-            if (s.lang.includes(lang)) score += 10;
-            return { ...s, score };
-        }).filter(s => s.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
-
-        const maxScore = scored.length > 0 ? scored[0].score : 100;
-
-        let cardsHtml = '';
-        scored.forEach((s, i) => {
-            const pct = Math.round((s.score / maxScore) * 100);
-            const reasons = getMatchReasons(s, major, budget, work, style);
-            cardsHtml += `
-            <div class="school-card">
-                <div class="school-rank">#${i + 1} MATCH · ${pct}% 匹配</div>
-                <div class="school-name">${s.name}</div>
-                <div class="school-program">${s.country} · ${s.city}</div>
-                <div class="school-meta">
-                    <div class="school-meta-item"><strong>${s.qs}</strong>QS排名</div>
-                    <div class="school-meta-item"><strong>${s.fee}</strong>学费</div>
-                    <div class="school-meta-item"><strong>${s.duration}</strong>学制</div>
-                    <div class="school-meta-item"><strong>${s.deadline}</strong>截止</div>
-                </div>
-                <div class="school-match">${reasons}
-                    <div class="match-bar"><div class="match-fill" style="width:${pct}%"></div></div>
-                </div>
-            </div>`;
-        });
-        document.getElementById('schoolCards').innerHTML = cardsHtml;
-
-        // Comparison table
-        if (scored.length >= 2) {
-            let tableHtml = '<table><tr><th></th>';
-            scored.forEach(s => { tableHtml += `<th>${s.name.split('(')[0].trim().split(' ').slice(0,2).join(' ')}</th>`; });
-            tableHtml += '</tr>';
-            const rows = [['国家', s => s.country], ['学费', s => s.fee], ['学制', s => s.duration], ['申请截止', s => s.deadline], ['QS排名', s => s.qs]];
-            rows.forEach(([label, fn]) => {
-                tableHtml += `<tr><td style="color:var(--text-muted)">${label}</td>`;
-                scored.forEach(s => { tableHtml += `<td>${fn(s)}</td>`; });
-                tableHtml += '</tr>';
-            });
-            tableHtml += '</table>';
-            document.getElementById('compareTable').innerHTML = tableHtml;
-        }
-
-        gtag('event', 'matcher_result_shown', { major, budget, work, style, top_school: scored[0]?.id || 'none' });
-    }
-
-    function getMatchReasons(school, major, budget, work, style) {
-        const reasons = [];
-        if (school.budget.includes('low') && budget === 'low') reasons.push('总花费在预算内');
-        if (school.work.includes('us') && work === 'us') reasons.push('适合留美工作');
-        if (school.work.includes('europe') && work === 'europe') reasons.push('适合留在欧洲工作');
-        if (school.style.includes('experimental') && style === 'experimental') reasons.push('偏实验探索');
-        if (school.style.includes('commercial') && style === 'commercial') reasons.push('偏商业实践');
-        if (school.style.includes('academic') && style === 'academic') reasons.push('偏学术研究');
-        if (school.country === 'UK') reasons.push('有1年制');
-        if (school.country === 'Italy') reasons.push('学费低');
-        return reasons.length > 0 ? reasons.slice(0, 2).join(' · ') : '整体条件相符';
-    }
-
-    function resetMatcher() {
-        state.step = 1;
-        state.answers = {};
-        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-        document.getElementById('step1').classList.add('active');
-        document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-        updateProgress();
-        gtag('event', 'matcher_reset');
-    }
-    </script>
+    <script src="/tools/school-matcher.js"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){
@@ -414,12 +228,12 @@
   <div class="wrap">
     <div class="ftr-cols">
       <div class="ftr-intro"><h3>1% Design Lab · 梦想管理局</h3><p>上海光有序科技有限公司旗下的设计与创意技术品牌。我们帮创业者把产品做上线，也帮申请者把作品集做出来。</p><p class="muted" style="margin-top:18px">上海市黄浦区北京东路 668 号裙楼<br>黄浦汇数智心城</p></div>
-      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">LOGO / 品牌 VI</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">Landing Page 审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/">English</a></li></ul></div>
+      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">标志与品牌视觉</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">落地页审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/tools/school-matcher" hreflang="en">英文版</a></li></ul></div>
       <div><h3>联系</h3><ul>
       <li><button data-consult data-from="footer">微信咨询</button></li>
       <li><a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu">小红书 ↗</a></li>
       <li><a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop">淘宝店铺 ↗</a></li>
-      <li><a href="mailto:super666joey@gmail.com">Email</a></li>
+      <li><a href="mailto:super666joey@gmail.com">邮箱</a></li>
     </ul></div>
     </div>
     <p class="ftr-wm" aria-hidden="true">1%<span> </span>Design Lab</p>
@@ -427,7 +241,7 @@
   <div class="ftr-base"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
     <span class="label">© 2026 上海光有序科技有限公司</span>
     <span class="label"><a class="link" href="https://joeyzhao.cc" target="_blank" rel="noopener">joeyzhao.cc</a> · <a class="link" href="https://finfold.app" target="_blank" rel="noopener">Finfold</a> · <a class="link" href="https://billvampire.com" target="_blank" rel="noopener">BillVampire</a> · <a class="link" href="https://github.com/joeymilano" target="_blank" rel="noopener">GitHub</a></span>
-    <span class="label" data-clock>SHA 00:00 GMT+8</span>
+    <span class="label" data-clock>上海 00:00</span>
   </div></div>
 </footer>
 <dialog id="consult" class="consult dl-c" aria-label="咨询">
@@ -440,14 +254,14 @@
     </div>
   </div>
   <div class="c-body" data-pane="studio" hidden style="--accent:var(--studio)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>PRODUCT STUDIO</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>产品工作室</p>
     <h2>聊聊你的产品</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，发来一句话需求，写清做什么、给谁用、希望什么时候上线，我们看完给出方案和报价区间。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -456,14 +270,14 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
   <div class="c-body" data-pane="academy" hidden style="--accent:var(--academy)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>PORTFOLIO ACADEMY</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>作品集学院</p>
     <h2>聊聊你的作品集</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，告诉我们你的专业方向、目标院校和截止时间，我们先帮你评估手头的素材。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -472,10 +286,10 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
 </dialog>
-<script src="/assets/site/site.js?v=20260927" defer></script>
+<script src="/assets/site/site.js?v=20261210" defer></script>
 <!--/dl:ftr-->
 <link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
 <script src="/assets/site/agent-config.js" defer></script>
-<script src="/assets/site/agent.js?v=20260928-3" defer></script>
+<script src="/assets/site/agent.js?v=20261210" defer></script>
 </body>
 </html>

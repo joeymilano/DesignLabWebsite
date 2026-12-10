@@ -6,9 +6,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="renderer" content="webkit">
     <link rel="canonical" href="https://1-design-lab.com/blog/">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="../favicon-180x180.png" sizes="180x180">
+    <link rel="alternate" hreflang="zh-CN" href="https://1-design-lab.com/blog/">
+    <link rel="alternate" hreflang="en" href="https://1-design-lab.com/en/blog/">
+    <link rel="alternate" hreflang="x-default" href="https://1-design-lab.com/blog/">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/favicon-180x180.png" sizes="180x180">
 
     <title>博客 | 设计留学、作品集与申请指南 | 1% Design Lab</title>
     <meta name="description" content="1% Design Lab 博客，对照院校、UCAS、教育部等一手页面，写清设计留学选校、费用、作品集和申请节奏，涵盖美国设计院校预算、中外合作办学核验、2027作品集要求与英国申请时间线，并标出核对日期和资料来源。">
@@ -75,86 +78,7 @@
 
     <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
     <link href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root{--bg-base:#151515;--bg-elev-1:#1c1c1c;--bg-elev-2:#232323;--mint:hsl(159,100%,67%);--mint-soft:rgba(87,255,195,0.12);--mint-border:rgba(87,255,195,0.35);--text-primary:rgb(250,250,250);--text-muted:rgb(166,166,176);--text-body:rgb(218,218,222);--border-subtle:rgba(82,82,91,0.55);--sans:'Noto Sans SC','Inter',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'Fragment Mono','SF Mono',monospace}
-        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{font-family:var(--sans);color:var(--text-primary);line-height:1.75;background:var(--bg-base);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-
-        /* Top bar */
-        .topbar{position:sticky;top:0;z-index:50;background:rgba(21,21,21,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border-subtle)}
-        .topbar-inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-        .topbar-left{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text-primary)}
-        .topbar-logo{width:30px;height:30px;border-radius:8px;object-fit:cover}
-        .topbar-name{font-size:14px;font-weight:600;letter-spacing:-0.01em}
-        .topbar-right{display:flex;align-items:center;gap:10px}
-        .back-home{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;text-decoration:none;transition:color .2s}
-        .back-home:hover{color:var(--mint)}
-        .lang-switch{display:flex;background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:999px;padding:2px}
-        .lang-switch button{border:none;background:transparent;color:var(--text-muted);font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;transition:all .2s;font-family:var(--sans)}
-        .lang-switch button.active{background:var(--mint);color:#111}
-
-        /* Hero */
-        .hero{max-width:1100px;margin:0 auto;padding:72px 24px 40px}
-        .eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--mint);background:var(--mint-soft);border:1px solid var(--mint-border);padding:5px 14px;border-radius:999px;margin-bottom:20px}
-        .hero h1{font-size:clamp(30px,5.2vw,46px);font-weight:700;letter-spacing:-0.03em;line-height:1.18;margin-bottom:16px}
-        .hero h1 .accent{color:var(--mint)}
-        .hero p.sub{color:var(--text-muted);font-size:16px;max-width:620px;line-height:1.7}
-
-        /* Filter */
-        .filter-bar{max-width:1100px;margin:0 auto;padding:8px 24px 28px;display:flex;flex-wrap:wrap;gap:8px}
-        .filter-btn{border:1px solid var(--border-subtle);background:var(--bg-elev-1);color:var(--text-body);font-size:13px;font-weight:500;padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .2s;font-family:var(--sans)}
-        .filter-btn:hover{border-color:var(--mint-border);color:var(--text-primary)}
-        .filter-btn.active{background:var(--mint);color:#111;border-color:var(--mint);font-weight:600}
-
-        /* Grid */
-        .grid{max-width:1100px;margin:0 auto;padding:0 24px 64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-        .card{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:0;text-decoration:none;color:inherit;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative;overflow:hidden}
-        .card.featured{grid-column:1/-1}
-        .card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0%,var(--mint-soft),transparent 55%);opacity:0;transition:opacity .22s;pointer-events:none}
-        .card:hover{transform:translateY(-3px);border-color:var(--mint-border);box-shadow:0 10px 30px rgba(0,0,0,0.35)}
-        .card:hover::before{opacity:1}
-        /* Override intrinsic HTML heights so every cover follows its responsive ratio. */
-        .card-image{width:100%;height:auto;aspect-ratio:16/9;flex-shrink:0;object-fit:cover;display:block;border-bottom:1px solid var(--border-subtle);filter:saturate(.9);transition:transform .35s,filter .35s}
-        .card.featured .card-image{aspect-ratio:2.25/1}
-        .card:hover .card-image{transform:scale(1.015);filter:saturate(1)}
-        .card-cat{display:inline-block;align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--mint);background:var(--mint-soft);border:1px solid var(--mint-border);padding:3px 11px;border-radius:999px;margin:20px 24px 0}
-        .card h2{font-size:19px;font-weight:600;letter-spacing:-0.015em;line-height:1.4;margin:12px 24px 10px;transition:color .2s}
-        .card:hover h2{color:var(--mint)}
-        .card p.d{color:var(--text-muted);font-size:14px;line-height:1.65;margin:0 24px 20px;flex:1}
-        .card-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border-subtle);margin:0 24px;padding:14px 0 20px}
-        .card-meta .date{font-family:var(--mono)}
-        .card-meta .more{color:var(--mint);font-weight:600;display:inline-flex;align-items:center;gap:4px}
-
-        /* CTA */
-        .cta{max-width:1100px;margin:0 auto;padding:0 24px 80px}
-        .cta-box{background:linear-gradient(135deg,var(--bg-elev-1),var(--bg-elev-2));border:1px solid var(--border-subtle);border-radius:22px;padding:48px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
-        .cta-box::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;background:radial-gradient(circle,var(--mint-soft),transparent 65%);pointer-events:none}
-        .cta-text{position:relative;z-index:1}
-        .cta-text h3{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:8px}
-        .cta-text p{color:var(--text-muted);font-size:14.5px;max-width:460px}
-        .cta-btns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-        .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;font-family:var(--sans)}
-        .btn-primary{background:var(--mint);color:#111}
-        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(87,255,195,0.28)}
-        .btn-ghost{background:transparent;color:var(--text-primary);border:1px solid var(--border-subtle)}
-        .btn-ghost:hover{border-color:var(--mint-border);color:var(--mint)}
-
-        /* Footer */
-        .page-footer{border-top:1px solid var(--border-subtle);padding:28px 24px;text-align:center;color:var(--text-muted);font-size:13px}
-        .page-footer a{color:var(--mint);text-decoration:none}
-
-        .empty{grid-column:1/-1;text-align:center;color:var(--text-muted);padding:48px 0;font-size:14px;display:none}
-
-        @media(max-width:680px){
-            .hero{padding:48px 24px 28px}
-            .grid{grid-template-columns:1fr;gap:14px}
-            .card.featured{grid-column:auto}
-            .card.featured .card-image{aspect-ratio:16/9}
-            .cta-box{padding:32px 24px;flex-direction:column;align-items:flex-start}
-            .topbar-name{display:none}
-        }
-    </style>
+    <link rel="stylesheet" href="/blog/index.css">
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:image" content="https://1-design-lab.com/images/blog/photos/architecture-model-6614835.jpg">
@@ -168,8 +92,8 @@
       <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/" aria-current="page">文章</a>
     </nav>
     <div class="hdr-r">
-      <span class="clock mono" data-clock>SHA 00:00 GMT+8</span>
-      <span class="lang"><button data-lang="zh" aria-current="true" onclick="switchLang('zh')">中</button> / <button data-lang="en" onclick="switchLang('en')">EN</button></span>
+      <span class="clock mono" data-clock>上海 00:00</span>
+      <span class="lang"><span aria-current="true">中</span> / <a href="/en/blog/" hreflang="en" aria-label="英文版">英</a></span>
       <button class="btn btn-solid" data-consult data-from="header">聊聊 <span class="arr">↗</span></button>
       <button class="burger" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
     </div>
@@ -177,232 +101,132 @@
 </header>
 <nav class="mnav dl-c" aria-label="移动导航">
   <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
-  <div class="mnav-foot"><span class="lang"><button data-lang="zh" aria-current="true" onclick="switchLang('zh')">中</button> / <button data-lang="en" onclick="switchLang('en')">EN</button></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
+  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/blog/" hreflang="en" aria-label="英文版">英</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
 </nav>
 <!--/dl:hdr-->
 
     <section class="hero">
-        <span class="eyebrow" data-i18n="blog.eyebrow">BLOG · 深度指南</span>
-        <h1 data-i18n="blog.title">设计留学与作品集 <span class="accent">深度指南</span></h1>
-        <p class="sub" data-i18n="blog.subtitle">对照院校、UCAS、教育部等一手页面，写清选校、费用、作品集和申请节奏，每篇文章标出核对日期，也保留图片与资料来源</p>
+        <span class="eyebrow">申请指南</span>
+        <h1>设计留学与作品集 <span class="accent">深度指南</span></h1>
+        <p class="sub">对照院校、UCAS、教育部等一手页面，写清选校、费用、作品集和申请节奏，每篇文章标出核对日期，也保留图片与资料来源</p>
     </section>
 
     <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-filter="all" data-i18n="blog.cat.all">全部</button>
-        <button class="filter-btn" data-filter="abroad" data-i18n="blog.cat.abroad">留学选校</button>
-        <button class="filter-btn" data-filter="portfolio" data-i18n="blog.cat.portfolio">作品集</button>
-        <button class="filter-btn" data-filter="pricing" data-i18n="blog.cat.pricing">价格指南</button>
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="abroad">留学选校</button>
+        <button class="filter-btn" data-filter="portfolio">作品集</button>
+        <button class="filter-btn" data-filter="pricing">价格指南</button>
     </div>
 
     <div class="grid" id="postGrid">
         <a href="us-design-school-cost-2027" class="card featured" data-category="pricing">
-            <img class="card-image" src="../images/blog/photos/architecture-model-6614835.jpg" alt="桌面上的建筑模型与设计图纸" width="1600" height="1067" fetchpriority="high">
-            <span class="card-cat" data-i18n="blog.cat.pricing">价格指南</span>
-            <h2 data-i18n="post9.title">美国设计留学一年多少钱，三所院校官方预算核对</h2>
-            <p class="d" data-i18n="post9.desc">按学年核对 RISD、ArtCenter 和 CMU 的学费与生活费，含 ArtCenter 2027–28 学年两学期和三学期预算</p>
-            <div class="card-meta"><span class="date">2026-08-30 · 8 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/architecture-model-6614835.jpg" alt="桌面上的建筑模型与设计图纸" width="1600" height="1067" fetchpriority="high">
+            <span class="card-cat">价格指南</span>
+            <h2>美国设计留学一年多少钱，三所院校官方预算核对</h2>
+            <p class="d">按学年核对 RISD、ArtCenter 和 CMU 的学费与生活费，含 ArtCenter 2027–28 学年两学期和三学期预算</p>
+            <div class="card-meta"><span class="date">2026-08-30 · 8 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="sino-foreign-design-program-guide" class="card" data-category="abroad">
-            <img class="card-image" src="../images/blog/photos/model-making-8086369.jpg" alt="学生在工作室里制作立体模型" width="1600" height="2400" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.abroad">留学选校</span>
-            <h2 data-i18n="post10.title">中外合作办学设计项目值不值，先查这三件事</h2>
-            <p class="d" data-i18n="post10.desc">从教育部平台出发，逐项核对批准书、招生年份、所发证书和培养路径，再决定项目是否适合自己</p>
-            <div class="card-meta"><span class="date">2026-08-30 · 8 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/model-making-8086369.jpg" alt="学生在工作室里制作立体模型" width="1600" height="2400" loading="lazy">
+            <span class="card-cat">留学选校</span>
+            <h2>中外合作办学设计项目值不值，先查这三件事</h2>
+            <p class="d">从教育部平台出发，逐项核对批准书、招生年份、所发证书和培养路径，再决定项目是否适合自己</p>
+            <div class="card-meta"><span class="date">2026-08-30 · 8 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="art-study-abroad-portfolio-requirements-2027" class="card" data-category="portfolio">
-            <img class="card-image" src="../images/blog/photos/art-class-5104713.jpg" alt="艺术课堂里的学生与绘画作品" width="1600" height="1067" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.portfolio">作品集</span>
-            <h2 data-i18n="post6.title">2027艺术设计留学作品集要求，四所院校官网核对</h2>
-            <p class="d" data-i18n="post6.desc">UAL、RCA、UCL Bartlett与RISD要求逐条核对，讲清页数、过程稿、项目选择、AI使用说明与提交方式</p>
-            <div class="card-meta"><span class="date">2026-08-25 · 14 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/art-class-5104713.jpg" alt="艺术课堂里的学生与绘画作品" width="1600" height="1067" loading="lazy">
+            <span class="card-cat">作品集</span>
+            <h2>2027艺术设计留学作品集要求，四所院校官网核对</h2>
+            <p class="d">UAL、RCA、UCL Bartlett与RISD要求逐条核对，讲清页数、过程稿、项目选择、AI使用说明与提交方式</p>
+            <div class="card-meta"><span class="date">2026-08-25 · 14 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="uk-art-school-application-timeline-2027" class="card" data-category="abroad">
-            <img class="card-image" src="../images/blog/photos/art-studio-36764910.jpg" alt="自然光下摆放画布的艺术工作室" width="1600" height="900" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.abroad">留学选校</span>
-            <h2 data-i18n="post7.title">2027英国艺术本科申请时间线</h2>
-            <p class="d" data-i18n="post7.desc">按UCAS官方日期倒排作品集、文书和语言准备，也解释UAL收到作品集邀请后常见的短提交窗口</p>
-            <div class="card-meta"><span class="date">2026-08-25 · 12 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/art-studio-36764910.jpg" alt="自然光下摆放画布的艺术工作室" width="1600" height="900" loading="lazy">
+            <span class="card-cat">留学选校</span>
+            <h2>2027英国艺术本科申请时间线</h2>
+            <p class="d">按UCAS官方日期倒排作品集、文书和语言准备，也解释UAL收到作品集邀请后常见的短提交窗口</p>
+            <div class="card-meta"><span class="date">2026-08-25 · 12 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="architecture-portfolio-guide-2027" class="card" data-category="portfolio">
-            <img class="card-image" src="../images/blog/photos/architect-planning-6615232.jpg" alt="建筑师查看图纸并调整模型" width="1600" height="1067" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.portfolio">作品集</span>
-            <h2 data-i18n="post8.title">建筑留学作品集怎么做，UCL官网要求与10页组织方法</h2>
-            <p class="d" data-i18n="post8.desc">从UCL Bartlett当前10页、5MB规则出发，讲清项目筛选、过程页、非建筑作品与逐页编辑方法</p>
-            <div class="card-meta"><span class="date">2026-08-25 · 13 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/architect-planning-6615232.jpg" alt="建筑师查看图纸并调整模型" width="1600" height="1067" loading="lazy">
+            <span class="card-cat">作品集</span>
+            <h2>建筑留学作品集怎么做，UCL官网要求与10页组织方法</h2>
+            <p class="d">从UCL Bartlett当前10页、5MB规则出发，讲清项目筛选、过程页、非建筑作品与逐页编辑方法</p>
+            <div class="card-meta"><span class="date">2026-08-25 · 13 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="design-study-abroad-guide" class="card" data-category="abroad">
-            <img class="card-image" src="../images/blog/photos/campus-students-5965520.jpg" alt="校园里的国际学生" width="1600" height="1067" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.abroad">留学选校</span>
-            <h2 data-i18n="post1.title">设计留学去哪个国家好，英国、美国、意大利、荷兰怎么选</h2>
-            <p class="d" data-i18n="post1.desc">从课程长度、官方费用、申请入口和毕业后安排出发，找到适合自己专业目标与预算的国家</p>
-            <div class="card-meta"><span class="date">2026-08-30 · 9 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/campus-students-5965520.jpg" alt="校园里的国际学生" width="1600" height="1067" loading="lazy">
+            <span class="card-cat">留学选校</span>
+            <h2>设计留学去哪个国家好，英国、美国、意大利、荷兰怎么选</h2>
+            <p class="d">从课程长度、官方费用、申请入口和毕业后安排出发，找到适合自己专业目标与预算的国家</p>
+            <div class="card-meta"><span class="date">2026-08-30 · 9 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="portfolio-cost-guide" class="card" data-category="pricing">
-            <img class="card-image" src="../images/blog/photos/library-planning-6281133.jpg" alt="学生在图书馆整理资料与计划" width="1600" height="2400" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.pricing">价格指南</span>
-            <h2 data-i18n="post2.title">作品集辅导要花多少钱，先看服务范围，再看报价</h2>
-            <p class="d" data-i18n="post2.desc">把项目数量、指导深度、修改边界和交付责任拆开，判断一份报价到底买到了什么</p>
-            <div class="card-meta"><span class="date">2026-08-30 · 9 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/library-planning-6281133.jpg" alt="学生在图书馆整理资料与计划" width="1600" height="2400" loading="lazy">
+            <span class="card-cat">价格指南</span>
+            <h2>作品集辅导要花多少钱，先看服务范围，再看报价</h2>
+            <p class="d">把项目数量、指导深度、修改边界和交付责任拆开，判断一份报价到底买到了什么</p>
+            <div class="card-meta"><span class="date">2026-08-30 · 9 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="portfolio-timeline" class="card" data-category="portfolio">
-            <img class="card-image" src="../images/blog/photos/study-planning-5588404.jpg" alt="学生在桌前安排学习进度" width="1600" height="2400" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.portfolio">作品集</span>
-            <h2 data-i18n="post3.title">留学作品集要做多久，从学校截止日倒排时间</h2>
-            <p class="d" data-i18n="post3.desc">先查正式截止日和提交窗口，再给选题、研究、制作、排版与检查留出各自的时间</p>
-            <div class="card-meta"><span class="date">2026-08-30 · 8 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/study-planning-5588404.jpg" alt="学生在桌前安排学习进度" width="1600" height="2400" loading="lazy">
+            <span class="card-cat">作品集</span>
+            <h2>留学作品集要做多久，从学校截止日倒排时间</h2>
+            <p class="d">先查正式截止日和提交窗口，再给选题、研究、制作、排版与检查留出各自的时间</p>
+            <div class="card-meta"><span class="date">2026-08-30 · 8 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="design-agency-how-to-choose" class="card" data-category="abroad">
-            <img class="card-image" src="../images/blog/photos/creative-team-15380346.jpg" alt="创意团队围桌讨论方案" width="1600" height="2400" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.abroad">留学选校</span>
-            <h2 data-i18n="post4.title">设计留学机构怎么选，第一次咨询先核对这些事</h2>
-            <p class="d" data-i18n="post4.desc">从案例原始过程、导师匹配、合同边界到试课反馈，逐项验证一家机构是否适合你的方向</p>
-            <div class="card-meta"><span class="date">2026-08-30 · 9 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/creative-team-15380346.jpg" alt="创意团队围桌讨论方案" width="1600" height="2400" loading="lazy">
+            <span class="card-cat">留学选校</span>
+            <h2>设计留学机构怎么选，第一次咨询先核对这些事</h2>
+            <p class="d">从案例原始过程、导师匹配、合同边界到试课反馈，逐项验证一家机构是否适合你的方向</p>
+            <div class="card-meta"><span class="date">2026-08-30 · 9 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
         <a href="portfolio-how-to-build" class="card" data-category="portfolio">
-            <img class="card-image" src="../images/blog/photos/student-drawing-4499469.jpg" alt="学生在画室里专注绘图" width="1600" height="1067" loading="lazy">
-            <span class="card-cat" data-i18n="blog.cat.portfolio">作品集</span>
-            <h2 data-i18n="post5.title">设计留学作品集怎么做，从选项目到排页面</h2>
-            <p class="d" data-i18n="post5.desc">围绕观察、研究、试验和结果组织项目，让评审看见设计决定是怎么一步步形成的</p>
-            <div class="card-meta"><span class="date">2026-08-30 · 9 min</span><span class="more" data-i18n="blog.read">阅读 →</span></div>
+            <img class="card-image" src="/images/blog/photos/student-drawing-4499469.jpg" alt="学生在画室里专注绘图" width="1600" height="1067" loading="lazy">
+            <span class="card-cat">作品集</span>
+            <h2>设计留学作品集怎么做，从选项目到排页面</h2>
+            <p class="d">围绕观察、研究、试验和结果组织项目，让评审看见设计决定是怎么一步步形成的</p>
+            <div class="card-meta"><span class="date">2026-08-30 · 9 分钟</span><span class="more">阅读 →</span></div>
         </a>
 
-        <p class="empty" id="emptyState" data-i18n="blog.empty">这个分类下还没有文章</p>
+        <p class="empty" id="emptyState">这个分类下还没有文章</p>
     </div>
 
     <section class="cta">
         <div class="cta-box">
             <div class="cta-text">
-                <h3 data-i18n="cta.title">准备好开始你的作品集了吗？</h3>
-                <p data-i18n="cta.desc">先用作品集诊断找出叙事、过程和视觉里最需要改的一项，也可以预约一对一咨询</p>
+                <h3>准备好开始你的作品集了吗？</h3>
+                <p>先用作品集诊断找出叙事、过程和视觉里最需要改的一项，也可以预约一对一咨询</p>
             </div>
             <div class="cta-btns">
-                <a href="../tools/portfolio-reviewer" class="btn btn-primary" data-i18n="cta.primary">免费作品集诊断</a>
-                <a href="../#contact" data-consult data-from="page" class="btn btn-ghost" data-i18n="cta.ghost">预约咨询</a>
+                <a href="../tools/portfolio-reviewer" class="btn btn-primary">免费作品集诊断</a>
+                <a href="../#contact" data-consult data-from="page" class="btn btn-ghost">预约咨询</a>
             </div>
         </div>
     </section>
 
-    <script>
-        // Filter
-        const filterBar = document.getElementById('filterBar');
-        const cards = document.querySelectorAll('#postGrid .card');
-        const emptyState = document.getElementById('emptyState');
-        filterBar.addEventListener('click', e => {
-            const btn = e.target.closest('.filter-btn');
-            if(!btn) return;
-            filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const f = btn.dataset.filter;
-            let visible = 0;
-            cards.forEach(c => {
-                const show = f === 'all' || c.dataset.category === f;
-                c.style.display = show ? 'flex' : 'none';
-                if(show) visible++;
-            });
-            emptyState.style.display = visible === 0 ? 'block' : 'none';
-        });
-
-        // i18n
-        const I18N = {
-            zh: {
-                'blog.back':'← 返回首页','blog.eyebrow':'BLOG · 深度指南',
-                'blog.title':'设计留学与作品集 <span class="accent">深度指南</span>',
-                'blog.subtitle':'对照院校、UCAS、教育部等一手页面，写清选校、费用、作品集和申请节奏。每篇文章标出核对日期，也保留图片与资料来源。',
-                'blog.cat.all':'全部','blog.cat.abroad':'留学选校','blog.cat.portfolio':'作品集','blog.cat.pricing':'价格指南',
-                'blog.read':'阅读 →','blog.empty':'这个分类下还没有文章。',
-                'post1.title':'设计留学去哪个国家好，英国、美国、意大利、荷兰怎么选',
-                'post1.desc':'从课程长度、官方费用、申请入口和毕业后安排出发，找到适合自己专业目标与预算的国家。',
-                'post2.title':'作品集辅导要花多少钱，先看服务范围，再看报价',
-                'post2.desc':'把项目数量、指导深度、修改边界和交付责任拆开，判断一份报价到底买到了什么。',
-                'post3.title':'留学作品集要做多久，从学校截止日倒排时间',
-                'post3.desc':'先查正式截止日和提交窗口，再给选题、研究、制作、排版与检查留出各自的时间。',
-                'post4.title':'设计留学机构怎么选，第一次咨询先核对这些事',
-                'post4.desc':'从案例原始过程、导师匹配、合同边界到试课反馈，逐项验证一家机构是否适合你的方向。',
-                'post5.title':'设计留学作品集怎么做，从选项目到排页面',
-                'post5.desc':'围绕观察、研究、试验和结果组织项目，让评审看见设计决定是怎么一步步形成的。',
-                'post6.title':'2027艺术设计留学作品集要求，四所院校官网核对',
-                'post6.desc':'UAL、RCA、UCL Bartlett与RISD要求逐条核对，讲清页数、过程稿、项目选择、AI使用说明与提交方式。',
-                'post7.title':'2027英国艺术本科申请时间线',
-                'post7.desc':'按UCAS官方日期倒排作品集、文书和语言准备，也解释UAL收到作品集邀请后常见的短提交窗口。',
-                'post8.title':'建筑留学作品集怎么做，UCL官网要求与10页组织方法',
-                'post8.desc':'从UCL Bartlett当前10页、5MB规则出发，讲清项目筛选、过程页、非建筑作品与逐页编辑方法。',
-                'post9.title':'美国设计留学一年多少钱，三所院校官方预算核对',
-                'post9.desc':'按学年核对 RISD、ArtCenter 和 CMU 的学费与生活费，含 ArtCenter 2027–28 学年两学期和三学期预算。',
-                'post10.title':'中外合作办学设计项目值不值，先查这三件事',
-                'post10.desc':'从教育部平台出发，逐项核对批准书、招生年份、所发证书和培养路径，再决定项目是否适合自己。',
-                'cta.title':'准备好开始你的作品集了吗？',
-                'cta.desc':'先用作品集诊断找出叙事、过程和视觉里最需要改的一项，也可以预约一对一咨询。',
-                'cta.primary':'免费作品集诊断','cta.ghost':'预约咨询',
-                'footer.copy':'© 2026 1% Design Lab 梦想管理局 · 覆盖设计到交付'
-            },
-            en: {
-                'blog.back':'← Back to Home','blog.eyebrow':'BLOG · In-Depth Guides',
-                'blog.title':'Study-Abroad & Portfolio <span class="accent">Deep Guides</span>',
-                'blog.subtitle':'Source-checked guides to school selection, costs, portfolios and application planning, with review dates and links back to primary sources.',
-                'blog.cat.all':'All','blog.cat.abroad':'Study Abroad','blog.cat.portfolio':'Portfolio','blog.cat.pricing':'Pricing',
-                'blog.read':'Read →','blog.empty':'No posts in this category yet.',
-                'post1.title':'Choosing Between the UK, US, Italy and Netherlands for Design Study',
-                'post1.desc':'Compare program length, published costs, application routes and post-study options against your discipline and budget.',
-                'post2.title':'What Portfolio Guidance Costs Should Actually Cover',
-                'post2.desc':'Separate project scope, depth of critique, revision boundaries and delivery responsibility before comparing quotes.',
-                'post3.title':'Planning a Portfolio Backwards from the School Deadline',
-                'post3.desc':'Confirm the official deadline and upload window, then reserve time for topics, research, making, layout and final checks.',
-                'post4.title':'How to Evaluate a Design Study-Abroad Agency',
-                'post4.desc':'Review original project evidence, tutor fit, contract boundaries and trial feedback before making a decision.',
-                'post5.title':'Building a Design Portfolio from Project Selection to Page Editing',
-                'post5.desc':'Organize observation, research, experiments and outcomes so reviewers can follow how each design decision developed.',
-                'post6.title':'2027 Art and Design Portfolio Requirements, Verified on Four School Websites',
-                'post6.desc':'A source-checked comparison of UAL, RCA, UCL Bartlett and RISD covering page limits, process work, project selection, AI disclosure and submission.',
-                'post7.title':'2027 UK Art Undergraduate Application Timeline',
-                'post7.desc':'Plan portfolio, personal statement and English preparation around official UCAS dates, including UAL\'s commonly short portfolio submission window.',
-                'post8.title':'How to Build an Architecture Portfolio, UCL Rules and a 10-Page Structure',
-                'post8.desc':'A practical editing method based on UCL Bartlett\'s current 10-page and 5MB requirements, with process work and non-architecture examples.',
-                'post9.title':'The Published Cost of Studying Design in the US',
-                'post9.desc':'Compare tuition and living costs at RISD, ArtCenter and Carnegie Mellon, including ArtCenter’s two- and three-term estimates for 2027–28.',
-                'post10.title':'How to Check a Sino-Foreign Design Program',
-                'post10.desc':'Use China\'s Ministry of Education platform to verify approval, enrollment years, awarded credentials and the study pathway.',
-                'cta.title':'Ready to start your portfolio?',
-                'cta.desc':'Use the portfolio audit to identify the most urgent issue in narrative, process or visual presentation, or book a one-to-one consultation.',
-                'cta.primary':'Free Portfolio Audit','cta.ghost':'Book Consultation',
-                'footer.copy':'© 2026 1% Design Lab Dream Bureau · Full-chain design-to-delivery team'
-            }
-        };
-        function switchLang(lang){
-            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-            const dict = I18N[lang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const k = el.getAttribute('data-i18n');
-                if(dict[k] !== undefined) el.innerHTML = dict[k];
-            });
-            document.querySelectorAll('[data-lang]').forEach(b => b.toggleAttribute('aria-current', b.dataset.lang === lang));
-                        try{ localStorage.setItem('lang', lang); }catch(e){}
-        }
-        (function(){
-            let saved = 'zh';
-            try{ saved = localStorage.getItem('lang') || 'zh'; }catch(e){}
-            if(saved === 'en') switchLang('en');
-        })();
-    </script>
+    <script src="/assets/site/directory-filter.js" defer></script>
 <!--dl:ftr-->
 <footer class="ftr dl-c">
   <div class="wrap">
     <div class="ftr-cols">
       <div class="ftr-intro"><h3>1% Design Lab · 梦想管理局</h3><p>上海光有序科技有限公司旗下的设计与创意技术品牌。我们帮创业者把产品做上线，也帮申请者把作品集做出来。</p><p class="muted" style="margin-top:18px">上海市黄浦区北京东路 668 号裙楼<br>黄浦汇数智心城</p></div>
-      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">LOGO / 品牌 VI</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">Landing Page 审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/">English</a></li></ul></div>
+      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">标志与品牌识别</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">落地页诊断</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/blog/" hreflang="en">英文版</a></li></ul></div>
       <div><h3>联系</h3><ul>
       <li><button data-consult data-from="footer">微信咨询</button></li>
       <li><a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu">小红书 ↗</a></li>
       <li><a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop">淘宝店铺 ↗</a></li>
-      <li><a href="mailto:super666joey@gmail.com">Email</a></li>
+      <li><a href="mailto:super666joey@gmail.com">电子邮箱</a></li>
     </ul></div>
     </div>
     <p class="ftr-wm" aria-hidden="true">1%<span> </span>Design Lab</p>
@@ -410,7 +234,7 @@
   <div class="ftr-base"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
     <span class="label">© 2026 上海光有序科技有限公司</span>
     <span class="label"><a class="link" href="https://joeyzhao.cc" target="_blank" rel="noopener">joeyzhao.cc</a> · <a class="link" href="https://finfold.app" target="_blank" rel="noopener">Finfold</a> · <a class="link" href="https://billvampire.com" target="_blank" rel="noopener">BillVampire</a> · <a class="link" href="https://github.com/joeymilano" target="_blank" rel="noopener">GitHub</a></span>
-    <span class="label" data-clock>SHA 00:00 GMT+8</span>
+    <span class="label" data-clock>上海 00:00</span>
   </div></div>
 </footer>
 <dialog id="consult" class="consult dl-c" aria-label="咨询">
@@ -423,14 +247,14 @@
     </div>
   </div>
   <div class="c-body" data-pane="studio" hidden style="--accent:var(--studio)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>PRODUCT STUDIO</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>产品工作室</p>
     <h2>聊聊你的产品</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，发来一句话需求，写清做什么、给谁用、希望什么时候上线，我们看完给出方案和报价区间。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>电子邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -439,14 +263,14 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
   <div class="c-body" data-pane="academy" hidden style="--accent:var(--academy)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>PORTFOLIO ACADEMY</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>作品集学院</p>
     <h2>聊聊你的作品集</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，告诉我们你的专业方向、目标院校和截止时间，我们先帮你评估手头的素材。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>电子邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -455,10 +279,10 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
 </dialog>
-<script src="/assets/site/site.js?v=20260927" defer></script>
+<script src="/assets/site/site.js?v=20261210" defer></script>
 <!--/dl:ftr-->
 <link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
 <script src="/assets/site/agent-config.js" defer></script>
-<script src="/assets/site/agent.js?v=20260928-3" defer></script>
+<script src="/assets/site/agent.js?v=20261210" defer></script>
 </body>
 </html>

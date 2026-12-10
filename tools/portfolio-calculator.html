@@ -6,6 +6,9 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="renderer" content="webkit">
     <link rel="canonical" href="https://1-design-lab.com/tools/portfolio-calculator">
+    <link rel="alternate" hreflang="zh-CN" href="https://1-design-lab.com/tools/portfolio-calculator">
+    <link rel="alternate" hreflang="en" href="https://1-design-lab.com/en/tools/portfolio-calculator">
+    <link rel="alternate" hreflang="x-default" href="https://1-design-lab.com/tools/portfolio-calculator">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="../favicon-180x180.png" sizes="180x180">
@@ -44,7 +47,7 @@
         {
           "@type": "Question",
           "name": "作品集设计费用受什么因素影响？",
-          "acceptedAnswer": { "@type": "Answer", "text": "主要影响因素有5个。1）目标院校层级（QS Top 50要求更高，费用相应更高）；2）专业方向（建筑出图量大费用高，视觉/平面相对低）；3）当前基础（零基础转专业工作量更大）；4）时间紧迫度（加急需要密集排期，费用上浮）；5）服务模式（纯辅导vs全包差异3-5倍）。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "主要影响因素有5个。1）目标院校层级（QS 前 50要求更高，费用相应更高）；2）专业方向（建筑出图量大费用高，视觉/平面相对低）；3）当前基础（零基础转专业工作量更大）；4）时间紧迫度（加急需要密集排期，费用上浮）；5）服务模式（纯辅导vs全包差异3-5倍）。" }
         },
         {
           "@type": "Question",
@@ -76,88 +79,7 @@
 
     <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
     <link href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root{--bg-base:#151515;--bg-elev-1:#1c1c1c;--bg-elev-2:#232323;--mint:hsl(159,100%,67%);--mint-soft:rgba(87,255,195,0.15);--text-primary:rgb(250,250,250);--text-muted:rgb(166,166,176);--text-body:rgb(218,218,222);--border-subtle:rgba(82,82,91,0.55);--sans:'Noto Sans SC','Inter',-apple-system,BlinkMacSystemFont,sans-serif}
-        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{font-family:var(--sans);color:var(--text-primary);line-height:1.7;background:var(--bg-base);-webkit-font-smoothing:antialiased;min-height:100vh}
-        .container{max-width:640px;margin:0 auto;padding:0 20px}
-
-        /* Header */
-        .tool-header{padding:100px 0 32px;text-align:center}
-        .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;text-decoration:none;margin-bottom:24px;transition:color .2s}
-        .back-link:hover{color:var(--mint)}
-        .tool-header h1{font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-0.03em;line-height:1.3;margin-bottom:10px}
-        .tool-header p{color:var(--text-muted);font-size:14px}
-
-        /* Progress */
-        .progress-bar{display:flex;gap:6px;margin-bottom:32px}
-        .progress-step{flex:1;height:4px;border-radius:2px;background:var(--bg-elev-2);transition:background .3s}
-        .progress-step.active{background:var(--mint)}
-        .progress-step.done{background:rgba(87,255,195,0.5)}
-
-        /* Steps */
-        .step{display:none;animation:fadeIn .3s ease}
-        .step.active{display:block}
-        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-        .step-label{font-size:12px;font-weight:500;color:var(--mint);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
-        .step-question{font-size:18px;font-weight:600;margin-bottom:20px}
-
-        /* Options */
-        .options{display:flex;flex-direction:column;gap:10px}
-        .option{padding:16px 20px;background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:12px;cursor:pointer;transition:all .2s;font-size:14px;color:var(--text-body)}
-        .option:hover{border-color:var(--mint);background:var(--bg-elev-2)}
-        .option.selected{border-color:var(--mint);background:var(--mint-soft);color:var(--text-primary)}
-        .option-title{font-weight:600;color:var(--text-primary);margin-bottom:2px}
-        .option-desc{font-size:12px;color:var(--text-muted)}
-
-        /* Result */
-        .result-card{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:28px;margin-bottom:20px}
-        .result-label{font-size:12px;color:var(--text-muted);margin-bottom:4px;font-weight:500}
-        .result-value{font-size:28px;font-weight:700;color:var(--mint)}
-        .result-value small{font-size:14px;color:var(--text-muted);font-weight:400}
-        .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-        .result-item{padding:16px;background:var(--bg-elev-2);border-radius:10px}
-        .result-item .result-label{margin-bottom:2px}
-        .result-item .result-value{font-size:18px}
-        .result-note{font-size:13px;color:var(--text-muted);margin-top:16px;padding-top:16px;border-top:1px solid var(--border-subtle)}
-
-        .timeline-list{margin-top:20px}
-        .timeline-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-subtle)}
-        .timeline-item:last-child{border:none}
-        .timeline-month{font-size:12px;font-weight:600;color:var(--mint);min-width:50px}
-        .timeline-task{font-size:13px;color:var(--text-body)}
-
-        .case-links{margin-top:24px}
-        .case-links h4{font-size:14px;font-weight:600;margin-bottom:10px}
-        .case-link{display:block;padding:10px 14px;background:var(--bg-elev-2);border-radius:8px;margin-bottom:8px;text-decoration:none;color:var(--mint);font-size:13px;transition:background .2s}
-        .case-link:hover{background:var(--bg-elev-1)}
-
-        /* Buttons */
-        .btn-next{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--mint);color:#111;font-size:15px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-top:20px}
-        .btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(87,255,195,0.25)}
-        .btn-next:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none}
-
-        .btn-reset{display:inline-block;padding:10px 20px;border:1px solid var(--border-subtle);border-radius:8px;background:transparent;color:var(--text-muted);font-size:13px;cursor:pointer;transition:color .2s;margin-top:12px}
-        .btn-reset:hover{color:var(--text-primary);border-color:var(--text-muted)}
-
-        .cta-box{background:var(--bg-elev-1);border:1px solid var(--border-subtle);border-radius:16px;padding:28px;text-align:center;margin-top:28px}
-        .cta-box h3{font-size:18px;margin-bottom:8px}
-        .cta-box p{color:var(--text-muted);font-size:13px;margin-bottom:16px}
-        .cta-btn{display:inline-block;padding:12px 28px;border-radius:999px;background:var(--mint);color:#111;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s,box-shadow .2s}
-        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(87,255,195,0.25)}
-
-        /* Footer */
-        .tool-footer{border-top:1px solid var(--border-subtle);padding:24px 0;text-align:center;color:var(--text-muted);font-size:12px;margin-top:48px}
-        .tool-footer a{color:var(--mint);text-decoration:none}
-
-        @media(max-width:480px){
-            .tool-header{padding:72px 0 24px}
-            .result-grid{grid-template-columns:1fr}
-            .result-card{padding:20px}
-        }
-    </style>
+    <link rel="stylesheet" href="/tools/portfolio-calculator.css">
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
@@ -174,8 +96,8 @@
       <a href="/academy/" aria-current="page"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
     </nav>
     <div class="hdr-r">
-      <span class="clock mono" data-clock>SHA 00:00 GMT+8</span>
-      <span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span>
+      <span class="clock mono" data-clock>上海 00:00</span>
+      <span class="lang"><span aria-current="true">中</span> / <a href="/en/tools/portfolio-calculator" hreflang="en" aria-label="英文版">英</a></span>
       <button class="btn btn-solid" data-consult data-from="header">聊聊 <span class="arr">↗</span></button>
       <button class="burger" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
     </div>
@@ -183,7 +105,7 @@
 </header>
 <nav class="mnav dl-c" aria-label="移动导航">
   <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
-  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
+  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/tools/portfolio-calculator" hreflang="en" aria-label="英文版">英</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
 </nav>
 <!--/dl:hdr-->
     <div class="container">
@@ -201,29 +123,29 @@
             <div class="progress-step"></div>
         </div>
 
-        <!-- Step 1: Target School Tier -->
+        <!-- 第 1: Target School Tier -->
         <div class="step active" id="step1">
-            <p class="step-label">Step 1 / 5</p>
+            <p class="step-label">第 1 步，共 5 步</p>
             <h2 class="step-question">目标院校是哪个层级？</h2>
             <div class="options" data-step="1">
                 <div class="option" data-value="top50">
-                    <div class="option-title">QS Top 50</div>
+                    <div class="option-title">QS 前 50</div>
                     <div class="option-desc">RCA、CSM、MIT、CMU、米兰理工、哥大、UCL等</div>
                 </div>
                 <div class="option" data-value="top100">
-                    <div class="option-title">QS Top 100</div>
+                    <div class="option-title">QS 前 100</div>
                     <div class="option-desc">格拉斯哥、爱丁堡、代尔夫特、宾大、UCLA等</div>
                 </div>
                 <div class="option" data-value="top200">
-                    <div class="option-title">QS Top 200 / 保底校</div>
+                    <div class="option-title">QS 前 200 / 保底校</div>
                     <div class="option-desc">金斯顿、考文垂、布莱顿、都灵理工等</div>
                 </div>
             </div>
         </div>
 
-        <!-- Step 2: Major -->
+        <!-- 第 2: Major -->
         <div class="step" id="step2">
-            <p class="step-label">Step 2 / 5</p>
+            <p class="step-label">第 2 步，共 5 步</p>
             <h2 class="step-question">你的专业方向？</h2>
             <div class="options" data-step="2">
                 <div class="option" data-value="interaction">
@@ -244,9 +166,9 @@
             </div>
         </div>
 
-        <!-- Step 3: Current Level -->
+        <!-- 第 3: Current Level -->
         <div class="step" id="step3">
-            <p class="step-label">Step 3 / 5</p>
+            <p class="step-label">第 3 步，共 5 步</p>
             <h2 class="step-question">你的基础怎么样？</h2>
             <div class="options" data-step="3">
                 <div class="option" data-value="strong">
@@ -264,10 +186,10 @@
             </div>
         </div>
 
-        <!-- Step 4: Timeline -->
+        <!-- 第 4: Timeline -->
         <div class="step" id="step4">
-            <p class="step-label">Step 4 / 5</p>
-            <h2 class="step-question">距离申请Deadline还有多久？</h2>
+            <p class="step-label">第 4 步，共 5 步</p>
+            <h2 class="step-question">距离申请截止日期还有多久？</h2>
             <div class="options" data-step="4">
                 <div class="option" data-value="urgent">
                     <div class="option-title">3个月以内（时间很紧）</div>
@@ -281,9 +203,9 @@
             </div>
         </div>
 
-        <!-- Step 5: Service Type -->
+        <!-- 第 5: Service Type -->
         <div class="step" id="step5">
-            <p class="step-label">Step 5 / 5</p>
+            <p class="step-label">第 5 步，共 5 步</p>
             <h2 class="step-question">你需要什么类型的服务？</h2>
             <div class="options" data-step="5">
                 <div class="option" data-value="guidance">
@@ -351,231 +273,7 @@
         <footer class="tool-footer"><p>数据基于6000+案例统计，仅供参考</p></footer>
     </div>
 
-    <script>
-    const state = { step: 1, answers: {} };
-    const totalSteps = 5;
-
-    document.querySelectorAll('.options').forEach(container => {
-        container.addEventListener('click', e => {
-            const option = e.target.closest('.option');
-            if (!option) return;
-            const step = container.dataset.step;
-            container.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-            option.classList.add('selected');
-            state.answers[step] = option.dataset.value;
-
-            gtag('event', 'calculator_step_complete', {
-                step_number: step,
-                step_value: option.dataset.value
-            });
-
-            setTimeout(() => nextStep(), 300);
-        });
-    });
-
-    function nextStep() {
-        if (state.step >= totalSteps) {
-            showResult();
-            return;
-        }
-        document.getElementById('step' + state.step).classList.remove('active');
-        state.step++;
-        document.getElementById('step' + state.step).classList.add('active');
-        updateProgress();
-    }
-
-    function updateProgress() {
-        document.querySelectorAll('.progress-step').forEach((el, i) => {
-            el.classList.remove('active', 'done');
-            if (i < state.step - 1) el.classList.add('done');
-            else if (i === state.step - 1) el.classList.add('active');
-        });
-    }
-
-    function showResult() {
-        document.getElementById('step' + state.step).classList.remove('active');
-        document.getElementById('stepResult').classList.add('active');
-        document.querySelectorAll('.progress-step').forEach(el => el.classList.add('done'));
-
-        const { 1: tier, 2: major, 3: level, 4: timeline, 5: service } = state.answers;
-
-        const calc = calculateEstimate(tier, major, level, timeline, service);
-
-        document.getElementById('resultMarketPrice').innerHTML = calc.marketPrice;
-        document.getElementById('resultOurPrice').innerHTML = calc.ourPrice;
-        document.getElementById('resultProjects').innerHTML = calc.projects + ' <small>个</small>';
-        document.getElementById('resultTime').innerHTML = calc.time;
-        document.getElementById('resultDifficulty').innerHTML = calc.difficulty;
-        document.getElementById('resultNote').textContent = calc.note;
-        document.getElementById('resultTimeline').innerHTML = calc.timeline.map(t =>
-            `<div class="timeline-item"><span class="timeline-month">${t.month}</span><span class="timeline-task">${t.task}</span></div>`
-        ).join('');
-
-        const casesHtml = calc.cases.length > 0 ? `<h4>同类成功案例</h4>${calc.cases.map(c =>
-            `<a href="${c.url}" class="case-link">${c.title}</a>`
-        ).join('')}` : '';
-        document.getElementById('resultCases').innerHTML = casesHtml;
-
-        // Update URL hash for shareability
-        const params = Object.values(state.answers).join('-');
-        history.replaceState(null, '', '#' + params);
-
-        gtag('event', 'calculator_result_shown', {
-            tier, major, level, timeline, service,
-            market_price: calc.marketPriceRaw,
-            our_price: calc.ourPriceRaw
-        });
-    }
-
-    function calculateEstimate(tier, major, level, timeline, service) {
-        // Base price matrix (market average, in RMB thousands)
-        let baseMin = 15, baseMax = 40;
-
-        // Tier multiplier
-        const tierMult = { top50: 1.4, top100: 1.0, top200: 0.7 };
-        // Major multiplier
-        const majorMult = { interaction: 1.0, industrial: 1.15, architecture: 1.3, fashion: 1.1, visual: 0.85 };
-        // Level multiplier
-        const levelMult = { strong: 0.7, some: 1.0, zero: 1.3 };
-        // Service multiplier
-        const serviceMult = { guidance: 0.6, hybrid: 1.0, full: 1.6 };
-        // Timeline urgency
-        const timelineMult = { urgent: 1.2, normal: 1.0, relaxed: 0.9 };
-
-        const mult = tierMult[tier] * majorMult[major] * levelMult[level] * serviceMult[service] * timelineMult[timeline];
-        let marketMin = Math.round(baseMin * mult);
-        let marketMax = Math.round(baseMax * mult);
-
-        // Our price — competitive but not cheap; per-project min ¥4-5k
-        let ourMin = Math.max(5, Math.round(marketMin * 0.4));
-        let ourMax = Math.round(marketMax * 0.5);
-
-        // Project count
-        let projects = 4;
-        if (tier === 'top50') projects = 5;
-        if (tier === 'top200') projects = 3;
-        if (level === 'zero') projects = Math.min(projects, 4);
-        if (timeline === 'urgent') projects = Math.max(3, projects - 1);
-
-        // Time estimate
-        let timeMonths;
-        if (level === 'strong') timeMonths = timeline === 'urgent' ? 3 : 4;
-        else if (level === 'some') timeMonths = timeline === 'urgent' ? 3 : 5;
-        else timeMonths = timeline === 'urgent' ? 3 : 7;
-
-        // Difficulty
-        let diffScore = 0;
-        if (tier === 'top50') diffScore += 2;
-        else if (tier === 'top100') diffScore += 1;
-        if (level === 'zero') diffScore += 2;
-        else if (level === 'some') diffScore += 1;
-        if (timeline === 'urgent') diffScore += 1;
-        if (major === 'architecture') diffScore += 1;
-
-        let difficulty, diffColor;
-        if (diffScore <= 2) { difficulty = '适中'; diffColor = '#57ffc3'; }
-        else if (diffScore <= 4) { difficulty = '较高'; diffColor = '#ffd700'; }
-        else { difficulty = '很高'; diffColor = '#ff6b6b'; }
-
-        // Note
-        let note = '';
-        if (timeline === 'urgent' && level === 'zero') {
-            note = '时间很紧加上零基础，难度很高，建议找有经验的导师带。项目要做取舍，3个做扎实的项目好过5个平庸的。';
-        } else if (tier === 'top50' && service === 'guidance') {
-            note = '冲Top 50院校只报纯辅导也有机会，前提是你执行力够，每周能投入20+小时。';
-        } else if (service === 'full') {
-            note = '全包服务适合时间紧迫的情况。但好的作品集需要有你自己的思考，完全代做的部分在面试环节可能被看出来。';
-        } else {
-            note = '费用仅供参考，实际取决于你选的具体机构/导师。判断报价时算一下导师1对1小时数 ÷ 总费用，看每小时的实际费用。';
-        }
-
-        // Timeline plan
-        let timelinePlan = [];
-        if (timeMonths <= 3) {
-            timelinePlan = [
-                { month: '第1周', task: '确定选校和项目方向，开始第1个项目' },
-                { month: '第2-4周', task: '完成核心项目1' },
-                { month: '第5-7周', task: '完成核心项目2，启动项目3' },
-                { month: '第8-10周', task: '完成项目3，有时间再加一个快项目4' },
-                { month: '第11-12周', task: '统一排版并定稿，提交' }
-            ];
-        } else if (timeMonths <= 5) {
-            timelinePlan = [
-                { month: '第1月', task: '做完选校分析和项目规划，盘点手头素材' },
-                { month: '第2月', task: '完成核心项目1' },
-                { month: '第3月', task: '完成核心项目2' },
-                { month: '第4月', task: '补充项目3-4，开始排版' },
-                { month: '第5月', task: '排版定稿，提交（留出缓冲时间）' }
-            ];
-        } else {
-            timelinePlan = [
-                { month: '第1月', task: '研究选校，确定方向并规划项目' },
-                { month: '第2-3月', task: '完成2个核心大项目' },
-                { month: '第4-5月', task: '补充2-3个项目，修改打磨' },
-                { month: '第6月', task: '统一排版风格，导出' },
-                { month: '第7月', task: '检查终稿，准备不同版本并提交' }
-            ];
-        }
-
-        // Related cases
-        let cases = [];
-        if (major === 'interaction') {
-            cases = [{ title: 'L同学：二本→米兰理工+代尔夫特 交互设计', url: '../cases/interaction-design-milano' }];
-        } else if (major === 'industrial') {
-            cases = [{ title: 'C同学：零基础→皇艺RCA 工业设计', url: '../cases/industrial-design-rca' }];
-        } else if (major === 'architecture') {
-            cases = [
-                { title: 'W同学：二本→UCL 建筑设计', url: '../cases/architecture-ucl' },
-                { title: 'H同学：考研转留学3个月→哥大+宾大', url: '../cases/architecture-columbia-upenn' }
-            ];
-        } else if (major === 'fashion') {
-            cases = [{ title: '品牌LOGO+VI设计案例', url: '../cases/branding-fashion' }];
-        }
-
-        return {
-            marketPrice: `¥${marketMin},000 - ${marketMax},000`,
-            marketPriceRaw: `${marketMin}k-${marketMax}k`,
-            ourPrice: `¥${ourMin},000 - ${ourMax},000`,
-            ourPriceRaw: `${ourMin}k-${ourMax}k`,
-            projects,
-            time: `${timeMonths}个月`,
-            difficulty: `<span style="color:${diffColor}">${difficulty}</span>`,
-            note,
-            timeline: timelinePlan,
-            cases
-        };
-    }
-
-    function resetCalculator() {
-        state.step = 1;
-        state.answers = {};
-        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-        document.getElementById('step1').classList.add('active');
-        document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
-        updateProgress();
-        history.replaceState(null, '', window.location.pathname);
-        gtag('event', 'calculator_reset');
-    }
-
-    // Load from hash if present
-    (function() {
-        const hash = window.location.hash.slice(1);
-        if (hash && hash.split('-').length === 5) {
-            const [tier, major, level, timeline, service] = hash.split('-');
-            const valid = ['top50','top100','top200'].includes(tier) &&
-                          ['interaction','industrial','architecture','fashion','visual'].includes(major) &&
-                          ['strong','some','zero'].includes(level) &&
-                          ['urgent','normal','relaxed'].includes(timeline) &&
-                          ['guidance','hybrid','full'].includes(service);
-            if (valid) {
-                state.answers = { 1: tier, 2: major, 3: level, 4: timeline, 5: service };
-                state.step = 5;
-                document.getElementById('step1').classList.remove('active');
-                showResult();
-            }
-        }
-    })();
-    </script>
+    <script src="/tools/portfolio-calculator.js"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){
@@ -595,12 +293,12 @@
   <div class="wrap">
     <div class="ftr-cols">
       <div class="ftr-intro"><h3>1% Design Lab · 梦想管理局</h3><p>上海光有序科技有限公司旗下的设计与创意技术品牌。我们帮创业者把产品做上线，也帮申请者把作品集做出来。</p><p class="muted" style="margin-top:18px">上海市黄浦区北京东路 668 号裙楼<br>黄浦汇数智心城</p></div>
-      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">LOGO / 品牌 VI</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">Landing Page 审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/">English</a></li></ul></div>
+      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">标志与品牌视觉</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">落地页审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/tools/portfolio-calculator" hreflang="en">英文版</a></li></ul></div>
       <div><h3>联系</h3><ul>
       <li><button data-consult data-from="footer">微信咨询</button></li>
       <li><a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu">小红书 ↗</a></li>
       <li><a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop">淘宝店铺 ↗</a></li>
-      <li><a href="mailto:super666joey@gmail.com">Email</a></li>
+      <li><a href="mailto:super666joey@gmail.com">邮箱</a></li>
     </ul></div>
     </div>
     <p class="ftr-wm" aria-hidden="true">1%<span> </span>Design Lab</p>
@@ -608,7 +306,7 @@
   <div class="ftr-base"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
     <span class="label">© 2026 上海光有序科技有限公司</span>
     <span class="label"><a class="link" href="https://joeyzhao.cc" target="_blank" rel="noopener">joeyzhao.cc</a> · <a class="link" href="https://finfold.app" target="_blank" rel="noopener">Finfold</a> · <a class="link" href="https://billvampire.com" target="_blank" rel="noopener">BillVampire</a> · <a class="link" href="https://github.com/joeymilano" target="_blank" rel="noopener">GitHub</a></span>
-    <span class="label" data-clock>SHA 00:00 GMT+8</span>
+    <span class="label" data-clock>上海 00:00</span>
   </div></div>
 </footer>
 <dialog id="consult" class="consult dl-c" aria-label="咨询">
@@ -621,14 +319,14 @@
     </div>
   </div>
   <div class="c-body" data-pane="studio" hidden style="--accent:var(--studio)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>PRODUCT STUDIO</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>产品工作室</p>
     <h2>聊聊你的产品</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，发来一句话需求，写清做什么、给谁用、希望什么时候上线，我们看完给出方案和报价区间。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -637,14 +335,14 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
   <div class="c-body" data-pane="academy" hidden style="--accent:var(--academy)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>PORTFOLIO ACADEMY</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>作品集学院</p>
     <h2>聊聊你的作品集</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，告诉我们你的专业方向、目标院校和截止时间，我们先帮你评估手头的素材。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -653,10 +351,10 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
 </dialog>
-<script src="/assets/site/site.js?v=20260927" defer></script>
+<script src="/assets/site/site.js?v=20261210" defer></script>
 <!--/dl:ftr-->
 <link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
 <script src="/assets/site/agent-config.js" defer></script>
-<script src="/assets/site/agent.js?v=20260928-3" defer></script>
+<script src="/assets/site/agent.js?v=20261210" defer></script>
 </body>
 </html>

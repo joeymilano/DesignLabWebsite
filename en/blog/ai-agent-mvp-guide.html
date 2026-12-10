@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="applicable-device" content="pc,mobile">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://1-design-lab.com/en/blog/ai-agent-mvp-guide">
+    <link rel="alternate" hreflang="zh-CN" href="https://1-design-lab.com/blog/ai-agent-mvp-guide">
+    <link rel="alternate" hreflang="en" href="https://1-design-lab.com/en/blog/ai-agent-mvp-guide">
+    <link rel="alternate" hreflang="x-default" href="https://1-design-lab.com/blog/ai-agent-mvp-guide">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/favicon-180x180.png" sizes="180x180">
+
+    <title>How to build an AI agent MVP around one complete task | 1% Design Lab</title>
+    <meta name="description" content="Start with a job that one person can hand over in full. If they can check the result, follow the steps and recover when something goes wrong, the next version is worth exploring.">
+    <meta name="keywords" content="AI agents, minimum viable product, workflow design, human approval">
+
+    <meta property="og:title" content="How to build an AI agent MVP around one complete task">
+    <meta property="og:description" content="Start with a job that one person can hand over in full. If they can check the result, follow the steps and recover when something goes wrong, the next version is worth exploring.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://1-design-lab.com/en/blog/ai-agent-mvp-guide">
+    <meta property="og:image" content="https://1-design-lab.com/logo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to build an AI agent MVP around one complete task",
+      "description": "Start with a job that one person can hand over in full. If they can check the result, follow the steps and recover when something goes wrong, the next version is worth exploring.",
+      "datePublished": "2026-08-25",
+      "dateModified": "2026-08-25",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://1-design-lab.com/en/blog/ai-agent-mvp-guide",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://1-design-lab.com/#organization",
+        "name": "1% Design Lab"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://1-design-lab.com/#organization",
+        "name": "1% Design Lab",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://1-design-lab.com/logo.jpg"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should an AI agent MVP validate first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Find out whether a specific user will hand over a recurring task and can accept its steps, approvals and outcome."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an agent MVP need real data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Connect at least the data or tool required for the core task. Static examples cannot test permissions, failure recovery or completion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does an AI agent need human approval?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Show the target and impact before sending messages, changing records, publishing, paying or taking another action that is hard to reverse."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://1-design-lab.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Journal",
+          "item": "https://1-design-lab.com/en/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to build an AI agent MVP around one complete task",
+          "item": "https://1-design-lab.com/en/blog/ai-agent-mvp-guide"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K0742RTMPL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-K0742RTMPL');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+    <link href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/blog/article-evidence.css?v=20260825">
+
+    <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
+<meta name="twitter:title" content="How to build an AI agent MVP around one complete task">
+<meta name="twitter:description" content="Start with a job that one person can hand over in full. If they can check the result, follow the steps and recover when something goes wrong, the next version is worth exploring.">
+<meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
+</head>
+<body data-biz="home">
+<!--dl:hdr-->
+<header class="hdr dl-c">
+  <div class="wrap hdr-in">
+    <a class="wm" href="/en/" >1% Design Lab<small>SHANGHAI</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/en/academy/"><span class="dot a"></span>Portfolio Academy</a><a href="/en/studio/"><span class="dot s"></span>Product Studio</a><a href="/en/#work">Work</a><a href="/en/#people">People</a><a href="/en/blog/" aria-current="page">Journal</a>
+    </nav>
+    <div class="hdr-r">
+      <span class="clock mono" data-clock>SHA 00:00 GMT+8</span>
+      <span class="lang"><a href="/blog/ai-agent-mvp-guide" hreflang="zh-CN" aria-label="Chinese edition">ZH</a> / <span aria-current="true">EN</span></span>
+      <button class="btn btn-solid" data-consult data-from="header">Let's talk <span class="arr">↗</span></button>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav dl-c" aria-label="Mobile">
+  <a href="/en/academy/"><span class="dot a"></span>Portfolio Academy</a><a href="/en/studio/"><span class="dot s"></span>Product Studio</a><a href="/en/#work">Work</a><a href="/en/#people">People</a><a href="/en/blog/" aria-current="page">Journal</a>
+  <div class="mnav-foot"><span class="lang"><a href="/blog/ai-agent-mvp-guide" hreflang="zh-CN" aria-label="Chinese edition">ZH</a> / <span aria-current="true">EN</span></span><button class="btn btn-solid" data-consult data-from="menu">Let's talk <span class="arr">↗</span></button></div>
+</nav>
+<!--/dl:hdr-->
+    <article class="article-shell">
+        <header class="article-header">
+            <a href="/en/blog/" class="back-link">← Back to the journal</a>
+            <span class="article-kicker">AI products · MVPs</span>
+            <h1>How to build an AI agent MVP around one complete task</h1>
+            <p class="article-deck">Start with a job that one person can hand over in full. If they can check the result, follow the steps and recover when something goes wrong, the next version is worth exploring.</p>
+            <p class="article-meta">August 25, 2026 · 10 min read · Product planning and development</p>
+        </header>
+
+        <main class="article-content">
+            <p>An agent can look clever in a demo. Someone types a goal, the screen shows searches and tool calls, and an answer appears. In production the questions get more specific. What data can it see? What can it change? How does it tell someone it is stuck, and can they see what it has already done?</p>
+
+            <p>Define the first release around a task with a clear beginning and end. Give the user a way to judge the outcome. A broad brief sends the team chasing missing capabilities. A task that a single chat response could handle gives the agent little real work.</p>
+
+            <div class="lead-note">
+                <p>Look for two things. Someone already does the job repeatedly, and they can check the result. Get that working before adding several agents, long-term memory or more complex automation.</p>
+            </div>
+
+            <h2>Who hands over which job?</h2>
+            <p>Describe a person at work. An operations lead collating a week of feedback, a salesperson preparing a customer brief for tomorrow and a founder turning interview notes into research questions each have identifiable inputs and outputs. A goal such as “improve efficiency” tells the team little about the data it needs.</p>
+
+            <p>Watch how the person works today. Which pages do they open? What do they copy? Where do they exercise judgment, and who receives the result? Start with the time-consuming part whose output they can check. Keep the remaining steps manual for now.</p>
+
+            <h2>When does a fixed workflow make sense?</h2>
+            <p>A conventional workflow is usually reliable when the steps and input fields are stable. An agent earns its place when the material determines the next step or which tool to use. That choice affects cost, testing and how much people trust the result.</p>
+
+            <div class="comparison">
+                <div class="comparison-row">
+                    <strong>Fixed workflow</strong>
+                    <p>Write the steps and rules in advance for repeatable tasks such as processing forms or sending standard notifications.</p>
+                </div>
+                <div class="comparison-row">
+                    <strong>Agent task</strong>
+                    <p>The agent reads material, selects tools or adjusts the next step as intermediate results change.</p>
+                </div>
+                <div class="comparison-row">
+                    <strong>A combination</strong>
+                    <p>Let the agent interpret and choose. Use predictable routines for payments, publishing and database writes.</p>
+                </div>
+            </div>
+
+            <h2>Connect the tools and data the first task needs</h2>
+            <p>Static samples are good for discussing the interface. To test the job itself, connect the necessary tool or data source. Missing permissions, incomplete fields, timeouts and changing responses all affect the experience.</p>
+
+            <p>Show the source and date of the material the agent actually received. Identify anything it could not retrieve, and distinguish inferences from recorded facts. The user can then accept the result, edit it or go back to the original.</p>
+
+            <h2>Keep people in control of actions</h2>
+            <p>Sending a message, editing a customer record, publishing and paying have consequences. In the first release, let the agent prepare the action and show its destination, content and impact before the user confirms. This catches misunderstandings while the user can still act on them.</p>
+
+            <p>Explain whether the action can be undone. Provide the control after completion when reversal is possible, and make the scope particularly clear beforehand when it is final. Break a sequence of external actions into stages people can inspect.</p>
+
+            <h2>Design what happens when a step fails</h2>
+            <p>A lone “try again” leaves the user guessing. Save completed steps, show where the task stopped and offer a way to continue, change the input or ask a person to take over. Prevent retries from submitting the same action twice when it has side effects.</p>
+
+            <div class="fact-grid">
+                <div class="fact-card">
+                    <strong>Visible progress</strong>
+                    <p>Show what the agent is reading, what it plans to do and where the user needs to decide.</p>
+                </div>
+                <div class="fact-card">
+                    <strong>A record of the outcome</strong>
+                    <p>Keep the inputs, tool responses, confirmations and final actions so the team can review and correct them.</p>
+                </div>
+            </div>
+
+            <h2>Test the MVP on real tasks</h2>
+            <p>Use ordinary inputs, missing information and tool failures. Record where people take over, what they edit and whether they finish. A fluent answer makes for a smooth demo. A product starts to prove itself when people entrust it with the task and can recover when it fails.</p>
+
+            <p>Expand in response to a recurring obstacle. Perhaps users supply the same missing detail every time or repeatedly take over at one step. These patterns give the team a concrete reason to build the next feature.</p>
+
+            <div class="related-links">
+                <h2>From prototype to product</h2>
+                <a href="/en/blog/vibe-coding-to-production">Turning a vibe-coded prototype into a live product →</a>
+                <a href="/en/blog/ai-app-builder-vs-custom-development">Choosing between an AI app builder and custom development →</a>
+                <a href="/en/services/ai-app-development">Explore AI application development →</a>
+                <a href="/en/tools/landing-page-audit">Check the conversion path on an existing product page →</a>
+            </div>
+        </main>
+
+        <section class="article-cta">
+            <h2>Bring one task to an MVP discussion</h2>
+            <p>Bring the target user, current workflow, tools to connect and actions a person must approve. Together we can scope the first release.</p>
+            <a href="/en/services/ai-app-development" class="cta-button">See scope and pricing for a single-feature AI app</a>
+            <a href="/en/#contact" data-consult="studio" data-from="page" class="cta-button">Discuss your requirements</a>
+        </section>
+
+        <footer class="article-footer"><p>Use real tasks and verifiable outcomes to set the product scope.</p></footer>
+    </article>
+<!--dl:ftr-->
+<footer class="ftr dl-c">
+  <div class="wrap">
+    <div class="ftr-cols">
+      <div class="ftr-intro"><h3>1% Design Lab · Dream Bureau</h3><p>A design and creative-technology studio in Shanghai. One team, two deliverables: products that go live for founders, portfolios that get remembered for applicants.</p><p class="muted" style="margin-top:18px">668 East Beijing Rd, Huangpu<br>Shanghai, China</p></div>
+      <div><h3><span class="dot a"></span>Portfolio Academy</h3><ul><li><a href="/en/services/portfolio-design">Portfolio design</a></li><li><a href="/en/services/phd-research-proposal">PhD proposal</a></li><li><a href="/en/academy/#stories">Admission stories</a></li><li><a href="/en/design-portfolio/">Portfolio cases</a></li><li><a href="/en/tools/portfolio-reviewer">AI portfolio review</a></li></ul></div><div><h3><span class="dot s"></span>Product Studio</h3><ul><li><a href="/en/services/ai-app-development">AI app development</a></li><li><a href="/en/studio/#services">Product × full-stack</a></li><li><a href="/en/services/logo-branding">Brand identity</a></li><li><a href="/en/services/industrial-design">Industrial / 3D</a></li><li><a href="/en/tools/landing-page-audit">Landing page audit</a></li></ul></div><div><h3>Resources</h3><ul><li><a href="/en/blog/">Journal</a></li><li><a href="/en/tools/">Free tools</a></li><li><a href="/en/careers/">Projects &amp; internships</a></li><li><a href="/blog/ai-agent-mvp-guide" hreflang="zh-CN">Chinese edition</a></li></ul></div>
+      <div><h3>Contact</h3><ul>
+      <li><button data-consult data-from="footer">WeChat</button></li>
+      <li><a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu">Xiaohongshu ↗</a></li>
+      <li><a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop">Taobao shop ↗</a></li>
+      <li><a href="mailto:super666joey@gmail.com">Email</a></li>
+    </ul></div>
+    </div>
+    <p class="ftr-wm" aria-hidden="true">1%<span> </span>Design Lab</p>
+  </div>
+  <div class="ftr-base"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
+    <span class="label">© 2026 Shanghai LightOrder Technology Co., Ltd.</span>
+    <span class="label"><a class="link" href="https://joeyzhao.cc" target="_blank" rel="noopener">joeyzhao.cc</a> · <a class="link" href="https://finfold.app" target="_blank" rel="noopener">Finfold</a> · <a class="link" href="https://billvampire.com" target="_blank" rel="noopener">BillVampire</a> · <a class="link" href="https://github.com/joeymilano" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="label" data-clock>SHA 00:00 GMT+8</span>
+  </div></div>
+</footer>
+<dialog id="consult" class="consult dl-c" aria-label="Contact">
+  <div class="c-top"><span class="label">1% Design Lab · Contact</span><button class="c-x" aria-label="Close">✕</button></div>
+  <div class="c-body" data-pane="choose">
+    <h2>What are you working on?</h2>
+    <div class="c-choices">
+      <button class="pick" data-go="studio" style="--pc:var(--studio)"><span class="label"><span class="dot s"></span>Product Studio</span><strong>I want to build a product <span class="arr">→</span></strong></button>
+      <button class="pick" data-go="academy" style="--pc:var(--academy)"><span class="label"><span class="dot a"></span>Portfolio Academy</span><strong>I need a portfolio <span class="arr">→</span></strong></button>
+    </div>
+  </div>
+  <div class="c-body" data-pane="studio" hidden style="--accent:var(--studio)">
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>PRODUCT STUDIO</p>
+    <h2>Tell us about your product</h2>
+    <div class="c-detail">
+      <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="WeChat QR code" loading="lazy">
+      <div>
+        <p>Scan to add us on WeChat, or email a one-line brief: what it is, who it's for, when it should launch. We'll reply with a plan and a price range.</p>
+        <div class="c-links">
+          <a href="mailto:super666joey@gmail.com?subject=[Studio] Project enquiry"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>Xiaohongshu</span><span>↗</span></a>
+          <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>Taobao shop</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+    <button class="c-back" data-go="choose">← Choose another</button>
+  </div>
+  <div class="c-body" data-pane="academy" hidden style="--accent:var(--academy)">
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>PORTFOLIO ACADEMY</p>
+    <h2>Tell us about your portfolio</h2>
+    <div class="c-detail">
+      <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="WeChat QR code" loading="lazy">
+      <div>
+        <p>Scan to add us on WeChat, or email your discipline, target schools and deadline. We'll start by reviewing what you already have.</p>
+        <div class="c-links">
+          <a href="mailto:super666joey@gmail.com?subject=[Academy] Portfolio enquiry"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>Xiaohongshu</span><span>↗</span></a>
+          <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>Taobao shop</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+    <button class="c-back" data-go="choose">← Choose another</button>
+  </div>
+</dialog>
+<script src="/assets/site/site.js?v=20261210" defer></script>
+<!--/dl:ftr-->
+<link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
+<script src="/assets/site/agent-config.js" defer></script>
+<script src="/assets/site/agent.js?v=20261210" defer></script>
+</body>
+</html>

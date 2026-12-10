@@ -17,7 +17,7 @@ async function walk(directory) {
   for (const entry of entries) {
     if (entry.name === '.git' || entry.name === '_archive') continue;
     const absolute = path.join(directory, entry.name);
-    if (absolute === path.join(root, '404.html')) continue;
+    if (entry.name === '404.html') continue;
     if (entry.isDirectory()) files.push(...await walk(absolute));
     if (entry.isFile() && entry.name.endsWith('.html')) files.push(absolute);
   }
@@ -123,17 +123,27 @@ for (const url of sitemapUrls) {
 for (const [url, { source, relative }] of pages) {
   const alternates = [...source.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)];
   const language = source.match(/<html lang="([^"]+)"/i)?.[1];
-  if (alternates.length && !alternates.some(([, lang, href]) => lang === language && href === url)) errors.push(`${relative}: hreflang missing self reference`);
+  const expectedLanguage = new URL(url).pathname.startsWith('/en/') ? 'en' : 'zh-CN';
+  if (language !== expectedLanguage) errors.push(`${relative}: page language must match its URL`);
+  if (!alternates.some(([, lang, href]) => lang === language && href === url)) errors.push(`${relative}: hreflang missing self reference`);
+  const otherLanguage = language === 'en' ? 'zh-CN' : 'en';
+  const otherEdition = alternates.find(([, lang]) => lang === otherLanguage)?.[2];
+  if (!otherEdition) errors.push(`${relative}: missing ${otherLanguage} edition`);
   for (const [, lang, href] of alternates) {
     const target = pages.get(href);
     if (!target) { errors.push(`${relative}: hreflang target is not canonical: ${href}`); continue; }
     if (lang !== 'x-default' && !target.source.includes(`hreflang="${language}" href="${url}"`)) errors.push(`${relative}: non-reciprocal hreflang ${href}`);
     if (lang !== 'x-default' && target.source.match(/<html lang="([^"]+)"/i)?.[1] !== lang) errors.push(`${relative}: hreflang language mismatch ${href}`);
   }
-  for (const [, href] of source.matchAll(/<a\b[^>]*href="([^"]+)"/gi)) {
+  for (const [tag, href] of source.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/gi)) {
     const target = new URL(href, url);
     if (target.origin !== origin) continue;
     const base = `${target.origin}${target.pathname}`;
+    if (pages.has(base) && target.pathname.startsWith('/en/') !== (language === 'en')) {
+      if (base !== otherEdition || !tag.includes(`hreflang="${otherLanguage}"`)) {
+        errors.push(`${relative}: ordinary link changes language: ${href}`);
+      }
+    }
     if (base !== url) inbound.add(base);
     if (target.hash && pages.has(base)) {
       const id = decodeURIComponent(target.hash.slice(1));

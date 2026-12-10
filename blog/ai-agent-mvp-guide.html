@@ -6,6 +6,9 @@
     <meta name="applicable-device" content="pc,mobile">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://1-design-lab.com/blog/ai-agent-mvp-guide">
+    <link rel="alternate" hreflang="zh-CN" href="https://1-design-lab.com/blog/ai-agent-mvp-guide">
+    <link rel="alternate" hreflang="en" href="https://1-design-lab.com/en/blog/ai-agent-mvp-guide">
+    <link rel="alternate" hreflang="x-default" href="https://1-design-lab.com/blog/ai-agent-mvp-guide">
     <link rel="icon" href="../favicon.ico" sizes="48x48">
     <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="../favicon-180x180.png" sizes="180x180">
@@ -94,8 +97,8 @@
       <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/" aria-current="page">文章</a>
     </nav>
     <div class="hdr-r">
-      <span class="clock mono" data-clock>SHA 00:00 GMT+8</span>
-      <span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span>
+      <span class="clock mono" data-clock>上海 00:00</span>
+      <span class="lang"><span aria-current="true">中</span> / <a href="/en/blog/ai-agent-mvp-guide" hreflang="en" aria-label="英文版">英</a></span>
       <button class="btn btn-solid" data-consult data-from="header">聊聊 <span class="arr">↗</span></button>
       <button class="burger" aria-label="菜单" aria-expanded="false"><i></i><i></i></button>
     </div>
@@ -103,34 +106,34 @@
 </header>
 <nav class="mnav dl-c" aria-label="移动导航">
   <a href="/academy/"><span class="dot a"></span>作品集学院</a><a href="/studio/"><span class="dot s"></span>产品工作室</a><a href="/#work">作品</a><a href="/#people">团队</a><a href="/blog/">文章</a>
-  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/" hreflang="en">EN</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
+  <div class="mnav-foot"><span class="lang"><span aria-current="true">中</span> / <a href="/en/blog/ai-agent-mvp-guide" hreflang="en" aria-label="英文版">英</a></span><button class="btn btn-solid" data-consult data-from="menu">聊聊 <span class="arr">↗</span></button></div>
 </nav>
 <!--/dl:hdr-->
     <article class="article-shell">
         <header class="article-header">
             <a href="../blog/" class="back-link">← 返回博客</a>
-            <span class="article-kicker">AI PRODUCT · MVP</span>
-            <h1>AI Agent MVP怎么做，从一项完整任务开始</h1>
-            <p class="article-deck">先让一名具体用户把一件事交给Agent完成。任务能跑通，过程看得见，出错有退路，这个版本才有继续投入的价值。</p>
+            <span class="article-kicker">人工智能产品 · 原型验证</span>
+            <h1>智能体 MVP怎么做，从一项完整任务开始</h1>
+            <p class="article-deck">先让一名具体用户把一件事交给智能体完成。任务能跑通，过程看得见，出错有退路，这个版本才有继续投入的价值。</p>
             <p class="article-meta">2026年8月25日 · 阅读约10分钟 · 产品规划与开发指南</p>
         </header>
 
         <main class="article-content">
-            <p>AI Agent很容易在演示里显得聪明。用户写一句目标，屏幕上连续出现思考、搜索和调用工具，最后得到一份结果。产品真正上线以后，问题会落到更具体的地方。它拿什么数据，能改哪些东西，卡住以后怎样告诉用户，已经做过的动作能不能查到。</p>
+            <p>智能体很容易在演示里显得聪明。用户写一句目标，屏幕上连续出现思考、搜索和调用工具，最后得到一份结果。产品真正上线以后，问题会落到更具体的地方。它拿什么数据，能改哪些东西，卡住以后怎样告诉用户，已经做过的动作能不能查到。</p>
 
-            <p>所以Agent的最小版本要围绕一项完整任务来定。选一个有明确开始和结束的场景，让用户能够判断结果是否有用。任务太宽，团队会把时间花在补能力。任务太轻，一次普通问答就能完成，Agent没有承担实际工作。</p>
+            <p>所以智能体的最小版本要围绕一项完整任务来定。选一个有明确开始和结束的场景，让用户能够判断结果是否有用。任务太宽，团队会把时间花在补能力。任务太轻，一次普通问答就能完成，智能体没有承担实际工作。</p>
 
             <div class="lead-note">
-                <p>一个合适的MVP任务通常具备两个条件。用户现在已经在重复做它，完成后能检查结果。先让这项任务跑通，再考虑多Agent协作、长期记忆和更复杂的自动化。</p>
+                <p>一个合适的MVP任务通常具备两个条件。用户现在已经在重复做它，完成后能检查结果。先让这项任务跑通，再考虑多个智能体协作、长期记忆和更复杂的自动化。</p>
             </div>
 
-            <h2>先写清谁把什么交给Agent</h2>
+            <h2>先写清谁把什么交给智能体</h2>
             <p>用户角色要具体到工作情境。运营人员整理一周反馈，销售人员为明天的会议准备客户摘要，创始人把访谈笔记变成待验证的问题，这些任务都能看见输入和结果。写成提升效率或帮助决策，团队很难知道第一版该接什么数据。</p>
 
-            <p>接着找出用户目前怎样完成这件事。他打开哪些页面，复制哪些内容，在哪一步需要判断，最后把结果交给谁。Agent需要接住其中最费时间、也最适合检查的一段。其余步骤可以先保留人工处理。</p>
+            <p>接着找出用户目前怎样完成这件事。他打开哪些页面，复制哪些内容，在哪一步需要判断，最后把结果交给谁。智能体需要接住其中最费时间、也最适合检查的一段。其余步骤可以先保留人工处理。</p>
 
-            <h2>Agent与固定工作流怎样选</h2>
-            <p>步骤稳定、输入字段明确的任务，用普通工作流通常更可靠。每次都要根据材料选择下一步，或需要从多个工具里挑一个时，Agent才有更明显的价值。这个判断会影响成本、测试量和用户对结果的信任。</p>
+            <h2>智能体与固定工作流怎样选</h2>
+            <p>步骤稳定、输入字段明确的任务，用普通工作流通常更可靠。每次都要根据材料选择下一步，或需要从多个工具里挑一个时，智能体才有更明显的价值。这个判断会影响成本、测试量和用户对结果的信任。</p>
 
             <div class="comparison">
                 <div class="comparison-row">
@@ -138,24 +141,24 @@
                     <p>步骤可以提前写死，规则明确，结果容易复现，适合表单处理和标准通知。</p>
                 </div>
                 <div class="comparison-row">
-                    <strong>Agent任务</strong>
+                    <strong>智能体任务</strong>
                     <p>需要读材料、选择工具或根据中间结果调整下一步，执行路径会随任务变化。</p>
                 </div>
                 <div class="comparison-row">
                     <strong>混合方式</strong>
-                    <p>让Agent负责理解和选择，把付款、发布、写入数据库等关键动作交给确定的流程。</p>
+                    <p>让智能体负责理解和选择，把付款、发布、写入数据库等关键动作交给确定的流程。</p>
                 </div>
             </div>
 
             <h2>第一版要接真实工具和数据</h2>
-            <p>静态样例能帮助团队讨论界面，无法验证产品能不能工作。Agent要完成核心任务，至少要接通必要的数据源或工具。权限不足、字段缺失、接口超时和返回内容变化，都会影响用户体验。</p>
+            <p>静态样例能帮助团队讨论界面，无法验证产品能不能工作。智能体要完成核心任务，至少要接通必要的数据源或工具。权限不足、字段缺失、接口超时和返回内容变化，都会影响用户体验。</p>
 
-            <p>数据接入以后，界面要把来源和时间交代清楚。用户需要知道Agent看到了哪些材料，哪些内容没有拿到。结果里如果包含推断，也要让它与已有事实分开。这样用户才能决定接下来是接受、修改，还是回到原始材料。</p>
+            <p>数据接入以后，界面要把来源和时间交代清楚。用户需要知道智能体看到了哪些材料，哪些内容没有拿到。结果里如果包含推断，也要让它与已有事实分开。这样用户才能决定接下来是接受、修改，还是回到原始材料。</p>
 
             <h2>写操作要留在人手里</h2>
-            <p>发送消息、修改客户记录、发布内容和付款都会影响外部世界。第一版可以让Agent准备动作，在执行前展示目标、内容和影响，再让用户确认。这个确认不是多余的一步，它让团队更容易发现理解偏差，也给用户保留控制。</p>
+            <p>发送消息、修改客户记录、发布内容和付款都会影响外部世界。第一版可以让智能体准备动作，在执行前展示目标、内容和影响，再让用户确认。这个确认不是多余的一步，它让团队更容易发现理解偏差，也给用户保留控制。</p>
 
-            <p>确认页还应说明能否撤回。能够撤回的动作，完成后给出入口。不能撤回的动作，在确认前把范围写得更清楚。Agent若需要连续执行多个外部动作，最好拆成可以检查的阶段。</p>
+            <p>确认页还应说明能否撤回。能够撤回的动作，完成后给出入口。不能撤回的动作，在确认前把范围写得更清楚。智能体若需要连续执行多个外部动作，最好拆成可以检查的阶段。</p>
 
             <h2>失败路径要与成功路径一起设计</h2>
             <p>工具调用失败以后，只显示请重试，用户很难判断刚才发生了什么。产品要保存已完成的步骤，说明停在哪里，并给出继续、修改输入或转人工的选择。重复执行可能造成副作用时，系统还要避免同一动作被再次提交。</p>
@@ -178,8 +181,8 @@
 
             <div class="related-links">
                 <h2>继续把原型做成产品</h2>
-                <a href="vibe-coding-to-production">vibe coding原型怎样变成可上线产品 →</a>
-                <a href="ai-app-builder-vs-custom-development">AI app builder与定制开发怎样选 →</a>
+                <a href="vibe-coding-to-production">人工智能辅助编程原型怎样变成可上线产品 →</a>
+                <a href="ai-app-builder-vs-custom-development">人工智能应用搭建工具与定制开发怎样选 →</a>
                 <a href="../services/ai-app-development">查看AI应用开发服务 →</a>
                 <a href="../tools/landing-page-audit">先检查现有产品页的转化路径 →</a>
             </div>
@@ -199,12 +202,12 @@
   <div class="wrap">
     <div class="ftr-cols">
       <div class="ftr-intro"><h3>1% Design Lab · 梦想管理局</h3><p>上海光有序科技有限公司旗下的设计与创意技术品牌。我们帮创业者把产品做上线，也帮申请者把作品集做出来。</p><p class="muted" style="margin-top:18px">上海市黄浦区北京东路 668 号裙楼<br>黄浦汇数智心城</p></div>
-      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">LOGO / 品牌 VI</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">Landing Page 审计</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/">English</a></li></ul></div>
+      <div><h3><span class="dot a"></span>作品集学院</h3><ul><li><a href="/services/portfolio-design">作品集设计</a></li><li><a href="/services/phd-research-proposal">博士研究计划</a></li><li><a href="/academy/#stories">录取故事</a></li><li><a href="/portfolio/">作品集案例</a></li><li><a href="/tools/portfolio-reviewer">AI 作品集诊断</a></li></ul></div><div><h3><span class="dot s"></span>产品工作室</h3><ul><li><a href="/services/ai-app-development">AI 应用开发</a></li><li><a href="/studio/#services">产品设计 × 全栈</a></li><li><a href="/services/logo-branding">标志与品牌视觉</a></li><li><a href="/services/industrial-design">工业设计 / 3D</a></li><li><a href="/tools/landing-page-audit">落地页诊断</a></li></ul></div><div><h3>资源</h3><ul><li><a href="/blog/">文章</a></li><li><a href="/tools/">免费工具</a></li><li><a href="/careers/">项目实践与实习</a></li><li><a href="/en/blog/ai-agent-mvp-guide" hreflang="en">英文版</a></li></ul></div>
       <div><h3>联系</h3><ul>
       <li><button data-consult data-from="footer">微信咨询</button></li>
       <li><a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu">小红书 ↗</a></li>
       <li><a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop">淘宝店铺 ↗</a></li>
-      <li><a href="mailto:super666joey@gmail.com">Email</a></li>
+      <li><a href="mailto:super666joey@gmail.com">电子邮箱</a></li>
     </ul></div>
     </div>
     <p class="ftr-wm" aria-hidden="true">1%<span> </span>Design Lab</p>
@@ -212,7 +215,7 @@
   <div class="ftr-base"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
     <span class="label">© 2026 上海光有序科技有限公司</span>
     <span class="label"><a class="link" href="https://joeyzhao.cc" target="_blank" rel="noopener">joeyzhao.cc</a> · <a class="link" href="https://finfold.app" target="_blank" rel="noopener">Finfold</a> · <a class="link" href="https://billvampire.com" target="_blank" rel="noopener">BillVampire</a> · <a class="link" href="https://github.com/joeymilano" target="_blank" rel="noopener">GitHub</a></span>
-    <span class="label" data-clock>SHA 00:00 GMT+8</span>
+    <span class="label" data-clock>上海 00:00</span>
   </div></div>
 </footer>
 <dialog id="consult" class="consult dl-c" aria-label="咨询">
@@ -225,14 +228,14 @@
     </div>
   </div>
   <div class="c-body" data-pane="studio" hidden style="--accent:var(--studio)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>PRODUCT STUDIO</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot s"></span>产品工作室</p>
     <h2>聊聊你的产品</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，发来一句话需求，写清做什么、给谁用、希望什么时候上线，我们看完给出方案和报价区间。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[产品工作室] 项目咨询"><span>电子邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -241,14 +244,14 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
   <div class="c-body" data-pane="academy" hidden style="--accent:var(--academy)">
-    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>PORTFOLIO ACADEMY</p>
+    <p class="label" style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="dot a"></span>作品集学院</p>
     <h2>聊聊你的作品集</h2>
     <div class="c-detail">
       <img src="/assets/site/img/wechat-qr-code.png" width="150" height="150" alt="微信二维码" loading="lazy">
       <div>
         <p>微信扫码，告诉我们你的专业方向、目标院校和截止时间，我们先帮你评估手头的素材。</p>
         <div class="c-links">
-          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>Email</span><span class="muted">super666joey@gmail.com</span></a>
+          <a href="mailto:super666joey@gmail.com?subject=[作品集学院] 申请咨询"><span>电子邮箱</span><span class="muted">super666joey@gmail.com</span></a>
           <a href="https://xhslink.com/m/3SgVLnRsIGw" target="_blank" rel="noopener" data-label="xiaohongshu"><span>小红书</span><span>↗</span></a>
           <a href="https://m.tb.cn/h.7JpsJZMWJLsNTwq" target="_blank" rel="noopener" data-label="taobao-shop"><span>淘宝店铺 · 旺旺客服</span><span>↗</span></a>
         </div>
@@ -257,10 +260,10 @@
     <button class="c-back" data-go="choose">← 换一个方向</button>
   </div>
 </dialog>
-<script src="/assets/site/site.js?v=20260927" defer></script>
+<script src="/assets/site/site.js?v=20261210" defer></script>
 <!--/dl:ftr-->
 <link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
 <script src="/assets/site/agent-config.js" defer></script>
-<script src="/assets/site/agent.js?v=20260928-3" defer></script>
+<script src="/assets/site/agent.js?v=20261210" defer></script>
 </body>
 </html>
