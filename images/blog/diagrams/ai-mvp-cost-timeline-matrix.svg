@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="mvp-svg-title mvp-svg-desc">
+  <title id="mvp-svg-title">AI应用与MVP四种开发方式费用与周期对照</title>
+  <desc id="mvp-svg-desc">对比欧美大型设计机构、传统软件外包、自由开发者拼盘与设计全栈一体工作室的费用、周期及14天冲刺节点。</desc>
+  <defs>
+    <style>
+      .bg { fill: #151517; }
+      .box { fill: #1d1d21; stroke: #34343c; stroke-width: 1.5; }
+      .box-mint { fill: #172320; stroke: #57ffc3; stroke-width: 1.5; }
+      .bar-bg { fill: #26262e; }
+      .bar-mint { fill: #57ffc3; }
+      .kicker { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #57ffc3; }
+      .h1 { font: 700 24px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .sub { font: 400 14px 'Noto Sans SC', 'Inter', sans-serif; fill: #a6a6b0; }
+      .th { font: 700 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .title { font: 700 16px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .price { font: 700 18px 'Inter', monospace; fill: #57ffc3; }
+      .price-muted { font: 700 17px 'Inter', monospace; fill: #e4e4ec; }
+      .body { font: 400 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #d4d4dc; }
+      .muted { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .step-day { font: 700 12px 'Inter', monospace; fill: #111; }
+      .foot { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #8a8a96; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="680" rx="16"/>
+
+  <text x="48" y="52" class="kicker">2027 AI APP &amp; MVP COST BENCHMARK</text>
+  <text x="48" y="86" class="h1">把一个 AI 产品做出可收款线上版本，四种合作路径的真实账单</text>
+  <text x="48" y="112" class="sub">参考海外一线工作室（Clay、Ramotion、Clutch 公开区间）与国内实际交付口径整理</text>
+
+  <!-- 4 comparison rows -->
+  <!-- Row 1 -->
+  <rect x="48" y="138" width="1104" height="74" rx="12" class="box"/>
+  <text x="72" y="170" class="title">欧美一线数字产品机构</text>
+  <text x="72" y="193" class="muted">Clay / Ramotion 同级大型团队</text>
+  <text x="360" y="181" class="price-muted">$50,000 至 $150,000+</text>
+  <text x="620" y="181" class="body">8 至 20 周</text>
+  <text x="760" y="172" class="body">含品牌体系、多角色架构与完整设计系统</text>
+  <text x="760" y="194" class="muted">适合已拿融资、需要合规与跨端体系的成熟团队</text>
+
+  <!-- Row 2 -->
+  <rect x="48" y="224" width="1104" height="74" rx="12" class="box"/>
+  <text x="72" y="256" class="title">传统软件外包公司</text>
+  <text x="72" y="279" class="muted">销售、产品、UI、前后端多层转手</text>
+  <text x="360" y="267" class="price-muted">¥80,000 至 ¥300,000</text>
+  <text x="620" y="267" class="body">2 至 5 个月</text>
+  <text x="760" y="258" class="body">按功能点列长清单计价，改需求往往重新走变更单</text>
+  <text x="760" y="280" class="muted">早期方向还没测准时，很容易花大钱做出没人用的后台</text>
+
+  <!-- Row 3 -->
+  <rect x="48" y="310" width="1104" height="74" rx="12" class="box"/>
+  <text x="72" y="342" class="title">自由职业者分开拼盘</text>
+  <text x="72" y="365" class="muted">单独找兼职 UI 再找兼职全栈开发</text>
+  <text x="360" y="353" class="price-muted">¥15,000 至 ¥60,000</text>
+  <text x="620" y="353" class="body">3 至 10 周</text>
+  <text x="760" y="344" class="body">单价看着低，但创始人自己得兼任产品经理和测试</text>
+  <text x="760" y="366" class="muted">海外 AI 自由工程师时薪约 $100 至 $250，中途换人最伤进度</text>
+
+  <!-- Row 4: Highlighted -->
+  <rect x="48" y="396" width="1104" height="82" rx="12" class="box-mint"/>
+  <text x="72" y="431" class="title">设计加全栈一体精品工作室</text>
+  <text x="72" y="454" class="muted">1% Design Lab 公开套餐（设计师即开发者）</text>
+  <text x="360" y="432" class="price">¥18,000 单核心 / ¥38,000 完整版</text>
+  <text x="360" y="455" class="muted">展示官网 ¥5,000 起 · 迭代订阅 ¥8,000/月</text>
+  <text x="620" y="441" class="body">14 天 / 30 天</text>
+  <text x="760" y="432" class="body">砍到一条核心流程先上线验证，Figma 与 GitHub 源码全移交</text>
+  <text x="760" y="454" class="muted">省掉设计与开发互相扯皮，适合急着拿真实用户测付费的创始人</text>
+
+  <!-- Bottom: 14-day sprint breakdown -->
+  <rect x="48" y="498" width="1104" height="124" rx="14" class="box"/>
+  <text x="72" y="528" class="kicker">SINGLE-CORE AI MVP · 14 天交付排期与上线后固定月开销</text>
+
+  <rect x="72" y="544" width="188" height="28" rx="6" class="bar-mint"/>
+  <text x="84" y="563" class="step-day">D1-2 砍范围定单路径</text>
+
+  <rect x="272" y="544" width="198" height="28" rx="6" class="bar-mint"/>
+  <text x="284" y="563" class="step-day">D3-5 Figma 高保真稿</text>
+
+  <rect x="482" y="544" width="228" height="28" rx="6" class="bar-mint"/>
+  <text x="494" y="563" class="step-day">D6-10 Next.js 前端与适配</text>
+
+  <rect x="722" y="544" width="204" height="28" rx="6" class="bar-mint"/>
+  <text x="734" y="563" class="step-day">D11-12 模型与数据库鉴权</text>
+
+  <rect x="938" y="544" width="190" height="28" rx="6" class="bar-mint"/>
+  <text x="950" y="563" class="step-day">D13-14 部署与仓库移交</text>
+
+  <text x="72" y="601" class="muted">上线后别漏算月度运行账单 · 云托管与数据库初期约 $20 至 $150/月，大模型 API 与向量检索视用量约 $50 至 $500/月，年度维护约占首期 15% 至 30%</text>
+
+  <text x="48" y="652" class="foot">1% Design Lab 产品工作室制图 · 站内套餐为公开起步价，最终排期按功能边界与第三方接口条件确认</text>
+</svg>

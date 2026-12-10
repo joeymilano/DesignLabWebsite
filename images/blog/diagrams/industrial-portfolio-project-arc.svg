@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="id-svg-title id-svg-desc">
+  <title id="id-svg-title">工业设计作品集单项目七页物理证据链</title>
+  <desc id="id-svg-desc">从尺寸痛点测绘、草图分叉、粗模推翻、爆炸结构到真实使用测试的七页工业设计项目排布图。</desc>
+  <defs>
+    <style>
+      .bg { fill: #151517; }
+      .card { fill: #1d1d21; stroke: #34343c; stroke-width: 1.5; }
+      .card-hi { fill: #182320; stroke: #57ffc3; stroke-width: 1.5; }
+      .badge { fill: rgba(87,255,195,0.14); stroke: rgba(87,255,195,0.45); stroke-width: 1; }
+      .kicker { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #57ffc3; }
+      .h1 { font: 700 24px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .sub { font: 400 14px 'Noto Sans SC', 'Inter', sans-serif; fill: #a6a6b0; }
+      .step { font: 700 12px 'Inter', monospace; fill: #57ffc3; }
+      .title { font: 700 16px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .body { font: 400 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #d4d4dc; }
+      .note { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .foot { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #8a8a96; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="660" rx="16"/>
+
+  <text x="48" y="54" class="kicker">INDUSTRIAL &amp; PRODUCT DESIGN PORTFOLIO</text>
+  <text x="48" y="88" class="h1">工业设计单项目七页证据链（对标 RCA Design Products 与 ArtCenter 评审重点）</text>
+  <text x="48" y="114" class="sub">发光渲染图只能证明你会调材质，把粗模失败记录、内部约束和人机测试摆上版面，方案才立得住</text>
+
+  <!-- Row 1: 4 cards -->
+  <rect x="48" y="148" width="261" height="205" rx="14" class="card"/>
+  <text x="68" y="178" class="step">SPREAD 01 · 问题与尺度</text>
+  <text x="68" y="206" class="title">现场照片与尺寸限制</text>
+  <text x="68" y="236" class="body">拍下真实使用环境里的别扭动作</text>
+  <text x="68" y="260" class="body">标出重量、握持半径或空间死角</text>
+  <text x="68" y="284" class="body">写明现有市售产品卡在哪一步</text>
+  <text x="68" y="324" class="note">少放宏观市场报告，多放一手测绘</text>
+
+  <rect x="329" y="148" width="261" height="205" rx="14" class="card-hi"/>
+  <text x="349" y="178" class="step">SPREAD 02 · 形态与机构发散</text>
+  <text x="349" y="206" class="title">带结构思考的手绘草图</text>
+  <text x="349" y="236" class="body">围绕铰链、配重与拆装方式画方案</text>
+  <text x="349" y="260" class="body">用简短批注标出保留与淘汰理由</text>
+  <text x="349" y="284" class="body">像 ScanGo 过程板那样画出双态切换</text>
+  <text x="349" y="324" class="note">TU Delft 要求手绘稿署申请人姓名</text>
+
+  <rect x="610" y="148" width="261" height="205" rx="14" class="card-hi"/>
+  <text x="630" y="178" class="step">SPREAD 03 · 动手试错</text>
+  <text x="630" y="206" class="title">粗模验证与尺寸推翻</text>
+  <text x="630" y="236" class="body">瓦楞纸、发泡胶或 3D 打印早期白模</text>
+  <text x="630" y="260" class="body">真人上手抓握、承重或角度测试照</text>
+  <text x="630" y="284" class="body">写清哪次失败逼你改了半径或重心</text>
+  <text x="630" y="324" class="note">RCA 明确欢迎放进失败与未完成实验</text>
+
+  <rect x="891" y="148" width="261" height="205" rx="14" class="card"/>
+  <text x="911" y="178" class="step">SPREAD 04 · 工程与工艺</text>
+  <text x="911" y="206" class="title">内部排布、分件与材料</text>
+  <text x="911" y="236" class="body">主板、电池、电机或卡扣放到真实体积</text>
+  <text x="911" y="260" class="body">克制使用一张爆炸图讲清装配关系</text>
+  <text x="911" y="284" class="body">交代注塑拔模、钣金折弯或表面处理</text>
+  <text x="911" y="324" class="note">拒绝外壳里面空无一物的悬浮概念</text>
+
+  <!-- Row 2: 3 wider cards -->
+  <rect x="48" y="376" width="354" height="205" rx="14" class="card"/>
+  <text x="68" y="406" class="step">SPREAD 05 · 人机交互流程</text>
+  <text x="68" y="434" class="title">连续动作分镜与反馈状态</text>
+  <text x="68" y="464" class="body">拆解取出、开启、工作、收纳与维护全过程</text>
+  <text x="68" y="488" class="body">如果带硬件算力（如 RDK X5 端侧识别），写清</text>
+  <text x="68" y="512" class="body">传感器视野、指示灯状态与机械动作怎么配合</text>
+  <text x="68" y="552" class="note">让评审看懂人和这件器物怎么相处</text>
+
+  <rect x="423" y="376" width="354" height="205" rx="14" class="card"/>
+  <text x="443" y="406" class="step">SPREAD 06 · 最终呈现</text>
+  <text x="443" y="434" class="title">一张主视觉配两三处关键细节</text>
+  <text x="443" y="464" class="body">选一张光影干净的主图交代整体比例与姿态</text>
+  <text x="443" y="488" class="body">局部特写只拍真正做过设计推敲的接缝、按键或夹爪</text>
+  <text x="443" y="512" class="body">三张角度近似的大图挤在一页只会互相抢视线</text>
+  <text x="443" y="552" class="note">横版 16 比 9 或 A4 横排最利于屏幕审阅</text>
+
+  <rect x="798" y="376" width="354" height="205" rx="14" class="card-hi"/>
+  <text x="818" y="406" class="step">SPREAD 07 · 现实检验</text>
+  <text x="818" y="434" class="title">真实人群与真实场地使用记录</text>
+  <text x="818" y="464" class="body">把样机带出渲染软件，放回车间、医院、厨房或户外</text>
+  <text x="818" y="488" class="body">记录使用者第一反应、磨损位置以及下一版修改计划</text>
+  <text x="818" y="512" class="body">申请 RISD 等院校若用过生成式 AI，在此处如实说明</text>
+  <text x="818" y="552" class="note">一张真机实测照片往往顶得上五页棚拍渲染</text>
+
+  <text x="48" y="628" class="foot">1% Design Lab 整理制图 · 结合 Core77 作品集评图标准、RCA Design Products MA、ArtCenter Grad ID 及工作室硬件打样流程</text>
+</svg>

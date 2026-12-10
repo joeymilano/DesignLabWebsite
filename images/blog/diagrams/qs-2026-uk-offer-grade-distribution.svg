@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="qs-svg-title qs-svg-desc">
+  <title id="qs-svg-title">2026 QS艺术设计四类院校通道与英国创意硕士真实录取均分分布</title>
+  <desc id="qs-svg-desc">左半部分展示QS艺术设计榜单四类截然不同的招生通道，右半部分展示站内248条英国综合大学创意与设计硕士录取记录的百分制均分分布。</desc>
+  <defs>
+    <style>
+      .bg { fill: #151517; }
+      .panel { fill: #1d1d21; stroke: #34343c; stroke-width: 1.5; }
+      .panel-hi { fill: #182320; stroke: #57ffc3; stroke-width: 1.5; }
+      .bar-track { fill: #282830; }
+      .bar-fill { fill: #57ffc3; }
+      .bar-soft { fill: #3ab88c; }
+      .kicker { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #57ffc3; }
+      .h1 { font: 700 24px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .sub { font: 400 14px 'Noto Sans SC', 'Inter', sans-serif; fill: #a6a6b0; }
+      .title { font: 700 16px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .body { font: 400 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #d4d4dc; }
+      .muted { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .num { font: 700 22px 'Inter', monospace; fill: #57ffc3; }
+      .bar-label { font: 600 13.5px 'Inter', 'Noto Sans SC', sans-serif; fill: #fafafa; }
+      .foot { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #8a8a96; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="680" rx="16"/>
+
+  <text x="48" y="52" class="kicker">QS ART &amp; DESIGN 2026 · ADMISSIONS REALITY CHECK</text>
+  <text x="48" y="86" class="h1">同一张 QS 艺术设计榜单背后是四条不同通道，附 248 条英国真实录取均分分布</text>
+  <text x="48" y="112" class="sub">数据取自 1% Design Lab 2026 年 11 月核验的 64 所 QS 院校库，以及英国 11 所综合大学 2026 至 2027 秋季录取库</text>
+
+  <!-- Left column: 4 institution tracks -->
+  <rect x="48" y="142" width="540" height="476" rx="14" class="panel"/>
+  <text x="72" y="176" class="kicker">TRACKS IN ONE RANKING · 别把四类学校混成同一种准备法</text>
+
+  <rect x="72" y="196" width="492" height="92" rx="10" class="panel-hi"/>
+  <text x="90" y="222" class="title">1. 独立艺术设计学院（RCA / UAL / RISD / Parsons / Pratt）</text>
+  <text x="90" y="246" class="body">作品集权重最高，RISD 本科收 12 至 20 件，RCA 硕士须针对具体专业重编</text>
+  <text x="90" y="268" class="muted">注意 RCA 2027 新开联合本科在 Norwich 校区授课，与伦敦硕士分属两套体系</text>
+
+  <rect x="72" y="302" width="492" height="92" rx="10" class="panel"/>
+  <text x="90" y="328" class="title">2. 欧洲与亚洲理工设计强校（米理 #7 / 代尔夫特 #13 / NUS #19）</text>
+  <text x="90" y="352" class="body">既审作品集也卡本科课程匹配度，TU Delft 交互硕士要求工业设计或相近背景</text>
+  <text x="90" y="374" class="muted">NUS 工业设计本科入围后另有设计能力测试，NTU 本科要求非 AI 辅助原创稿</text>
+
+  <rect x="72" y="408" width="492" height="92" rx="10" class="panel"/>
+  <text x="90" y="434" class="title">3. 美国顶尖综合大学（MIT #6 / 耶鲁 #33 / 斯坦福）</text>
+  <text x="90" y="458" class="body">本科走全校统一招生，MIT 必交 SAT 或 ACT，作品集只算可选补充材料</text>
+  <text x="90" y="480" class="muted">硕士阶段规则反转，例如 MIT 建筑系 MArch 明确接收无建筑本科背景申请人</text>
+
+  <rect x="72" y="514" width="492" height="84" rx="10" class="panel"/>
+  <text x="90" y="540" class="title">4. 英国综合名校设计传媒硕士（布里斯托 / 利兹 / 格拉斯哥 / 南安等）</text>
+  <text x="90" y="564" class="body">看重本科院校名单与百分制均分，但对跨专业友好（如交互、设计管理、游戏叙事）</text>
+  <text x="90" y="584" class="muted">很多双非和转专业申请人靠这一档拿到高综排录取</text>
+
+  <!-- Right column: Verified 248 UK creative offer grade chart -->
+  <rect x="612" y="142" width="540" height="476" rx="14" class="panel"/>
+  <text x="636" y="176" class="kicker">VERIFIED OFFER DATA · 英国综合大学创意设计相关录取均分（n=248）</text>
+  <text x="636" y="204" class="muted">涵盖布里斯托、利兹、格拉斯哥、谢菲尔德、南安普顿、华威、曼大、伯明翰等校百分制记录</text>
+
+  <!-- Stat summary pills -->
+  <rect x="636" y="222" width="150" height="68" rx="10" class="panel-hi"/>
+  <text x="652" y="245" class="muted">录取均分中位数</text>
+  <text x="652" y="274" class="num">85.41%</text>
+
+  <rect x="802" y="222" width="150" height="68" rx="10" class="panel"/>
+  <text x="818" y="245" class="muted">最低获录均分</text>
+  <text x="818" y="274" class="num">74.30%</text>
+
+  <rect x="968" y="222" width="160" height="68" rx="10" class="panel"/>
+  <text x="984" y="245" class="muted">85% 以下获录占比</text>
+  <text x="984" y="274" class="num">43.95%</text>
+
+  <!-- Horizontal bars -->
+  <!-- >=90%: 19 -->
+  <text x="636" y="334" class="bar-label">90% 及以上</text>
+  <rect x="760" y="316" width="290" height="24" rx="6" class="bar-track"/>
+  <rect x="760" y="316" width="46" height="24" rx="6" class="bar-soft"/>
+  <text x="1062" y="334" class="body">19 条（7.7%）</text>
+
+  <!-- 85-89.9%: 120 -->
+  <text x="636" y="388" class="bar-label">85% 至 89.9%</text>
+  <rect x="760" y="370" width="290" height="24" rx="6" class="bar-track"/>
+  <rect x="760" y="370" width="290" height="24" rx="6" class="bar-fill"/>
+  <text x="1062" y="388" class="body">120 条（48.4%）</text>
+
+  <!-- 80-84.9%: 87 -->
+  <text x="636" y="442" class="bar-label">80% 至 84.9%</text>
+  <rect x="760" y="424" width="290" height="24" rx="6" class="bar-track"/>
+  <rect x="760" y="424" width="210" height="24" rx="6" class="bar-fill"/>
+  <text x="1062" y="442" class="body">87 条（35.1%）</text>
+
+  <!-- <80%: 22 -->
+  <text x="636" y="496" class="bar-label">74.3% 至 79.9%</text>
+  <rect x="760" y="478" width="290" height="24" rx="6" class="bar-track"/>
+  <rect x="760" y="478" width="53" height="24" rx="6" class="bar-soft"/>
+  <text x="1062" y="496" class="body">22 条（8.9%）</text>
+
+  <text x="636" y="544" class="body">跨专业真实切片 · 汉语言文学 78.36% 录布里斯托游戏设计叙事方向；应用化学</text>
+  <text x="636" y="568" class="body">78.59% 录利兹可持续纺织；会计学 82.9% 与 84.78% 录利兹全球时尚管理</text>
+  <text x="636" y="594" class="muted">注 · 1,400 条总库中创意相关共 290 条，此处统计其中 248 条带百分制均分的记录</text>
+
+  <text x="48" y="652" class="foot">1% Design Lab 制图 · 原始记录可在站内 /academy/ 案例库与全球院校榜单中按年份、学校与专业逐条检索核对</text>
+</svg>
