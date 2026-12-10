@@ -216,7 +216,7 @@
     dlg.addEventListener('click', event => {
       const link = event.target.closest('.c-links a');
       const biz = link?.closest('[data-pane]')?.dataset.pane;
-      if (biz !== 'academy' && biz !== 'studio') return;
+      if (!biz || biz === 'choose') return;
       const channel = link.protocol === 'mailto:' ? 'email' : link.dataset.label;
       if (channel) track('consult_channel_clicked', { ...contactContext(biz), contact_channel: channel });
     });
