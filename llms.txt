@@ -15,7 +15,7 @@ Overview: [Product Studio](https://1-design-lab.com/studio/) ([English](https://
 - [AI app development](https://1-design-lab.com/services/ai-app-development): Product logic, UI/UX, frontend, API integration and deployment, delivered in about 14 days; listed from ¥18,000.
 - Product design and full-stack development: AI products, SaaS, mini-programs and websites; listed on Taobao from ¥100.
 - [Logo and brand identity](https://1-design-lab.com/services/logo-branding): Marks, identity systems, print and packaging; from ¥100.
-- [Industrial design and 3D](https://1-design-lab.com/services/industrial-design): Modelling, sketching, rendering and CMF in Rhino, Blender and KeyShot; from ¥50.
+- [Industrial design and 3D](https://1-design-lab.com/services/industrial-design): The [studio overview](https://1-design-lab.com/studio/) lists industrial design work from ¥50. The service page lists modelling from an existing design plus 3–5 renders from ¥500.
 - Self-built products: [Finfold](https://finfold.app) (AI marketing SaaS), [BillVampire](https://billvampire.com) (AI bill splitting), [joeyzhao.cc](https://joeyzhao.cc) (3D interactive site).
 
 ## Portfolio Academy — for art and design applicants
@@ -46,6 +46,9 @@ Student work shown on the site is labelled by discipline only; it is not tied to
 
 ## Evidence and examples
 
+- [Honghu Mark1 eVTOL](https://1-design-lab.com/studio/honghu-mark1/) ([English](https://1-design-lab.com/en/studio/honghu-mark1/)): Aircraft exterior, cabin design and 3D renders.
+- [TESSERAX Rocket Gripper](https://1-design-lab.com/studio/tesserax/) ([English](https://1-design-lab.com/en/studio/tesserax/)): A four-finger aerial gripper prototype. The product film combines hackathon footage with an animated ground-arm handoff.
+- [ScanGo](https://1-design-lab.com/studio/scango/) ([English](https://1-design-lab.com/en/studio/scango/)): Sketches and renders of a drone concept for ground and air travel.
 - [UCL architecture portfolio case](https://1-design-lab.com/cases/architecture-ucl)
 - [RCA industrial design portfolio case](https://1-design-lab.com/cases/industrial-design-rca)
 - [Politecnico di Milano and TU Delft interaction design case](https://1-design-lab.com/cases/interaction-design-milano)

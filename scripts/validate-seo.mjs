@@ -81,6 +81,15 @@ for (const file of await walk(root)) {
     try {
       const data = JSON.parse(match[1]);
       const graph = data['@graph'] ?? [];
+      for (const node of data['@graph'] ?? [data]) {
+        if (node['@type'] !== 'BreadcrumbList') continue;
+        for (const crumb of node.itemListElement ?? []) {
+          const item = typeof crumb.item === 'string' ? crumb.item : crumb.item?.['@id'];
+          if (item?.startsWith(`${origin}/`) && !sitemapSet.has(item)) {
+            errors.push(`${relative}: breadcrumb does not point to a canonical page: ${item}`);
+          }
+        }
+      }
       const org = graph.find((node) => node['@id'] === `${origin}/#organization`);
       if (org?.legalName) {
         if (org.sameAs?.some((url) => /joeyzhao|finfold|billvampire|joeymilano/.test(url))) errors.push(`${relative}: organization sameAs conflates personal or product identities`);
