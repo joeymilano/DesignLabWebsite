@@ -1,6 +1,6 @@
 # 1% Design Lab 梦想管理局
 
-> 1% Design Lab is a Shanghai-based design and creative-technology studio operated by 上海光有序科技有限公司. It runs two distinct businesses under one brand: a Product Studio that designs and builds products for founders and companies, and a Portfolio Academy that mentors art and design applicants. The brand pages are bilingual (Chinese and English); detailed service, guide, case and tool pages are primarily in Simplified Chinese.
+> 1% Design Lab is a Shanghai-based design and creative-technology studio operated by 上海光有序科技有限公司. It runs two distinct businesses under one brand: a Product Studio that designs and builds products for founders and companies, and a Portfolio Academy that mentors art and design applicants. Chinese and English editions are available for the studio, its AI app development service, and the guides and cases linked below where an English edition is listed.
 
 Canonical site: https://1-design-lab.com/
 English: https://1-design-lab.com/en/
@@ -12,7 +12,7 @@ Studio address: 668 East Beijing Road, Huangpu District, Shanghai
 
 Overview: [Product Studio](https://1-design-lab.com/studio/) ([English](https://1-design-lab.com/en/studio/))
 
-- [AI app development](https://1-design-lab.com/services/ai-app-development): Product logic, UI/UX, frontend, API integration and deployment, delivered in about 14 days; listed from ¥18,000.
+- [AI app development](https://1-design-lab.com/services/ai-app-development) ([English](https://1-design-lab.com/en/services/ai-app-development)): Product logic, UI/UX, frontend, API integration and deployment, delivered in about 14 days; listed from ¥18,000.
 - Product design and full-stack development: AI products, SaaS, mini-programs and websites; listed on Taobao from ¥100.
 - [Logo and brand identity](https://1-design-lab.com/services/logo-branding): Marks, identity systems, print and packaging; from ¥100.
 - [Industrial design and 3D](https://1-design-lab.com/services/industrial-design): The [studio overview](https://1-design-lab.com/studio/) lists industrial design work from ¥50. The service page lists modelling from an existing design plus 3–5 renders from ¥500.
@@ -37,7 +37,9 @@ Student work shown on the site is labelled by discipline only; it is not tied to
 - [Industrial and product design portfolio guide (2027)](https://1-design-lab.com/blog/industrial-design-portfolio-guide-2027) ([English](https://1-design-lab.com/en/blog/industrial-design-portfolio-guide-2027)): Verified 2027 criteria for RCA Design Products, ArtCenter Graduate ID, RISD and NUS, illustrated with ScanGo sketch boards and the TESSERAX Rocket Gripper hardware prototype.
 - [QS Art & Design ranking school selection & UK offer grades](https://1-design-lab.com/blog/qs-art-design-ranking-school-selection-2027) ([English](https://1-design-lab.com/en/blog/qs-art-design-ranking-school-selection-2027)): Separates four admissions tracks across 64 QS-ranked institutions (including MIT unified admissions and RCA's 2027 Norwich undergraduate route) and reports the grade distribution of 248 verified UK creative master's offers (median 85.41%, minimum 74.3%).
 - [AI app and MVP development cost guide (2027)](https://1-design-lab.com/blog/ai-app-mvp-development-cost-2027) ([English](https://1-design-lab.com/en/blog/ai-app-mvp-development-cost-2027)): Compares flagship agencies ($50k+), traditional outsourcing shops, freelancers and 1% Design Lab's published packages (¥5,000 launch site in 7 days; ¥18,000 single-core AI app in 14 days; ¥38,000 multi-module product in 30 days), plus monthly cloud and LLM API costs.
-- [Published cost of studying design in the US](https://1-design-lab.com/blog/us-design-school-cost-2027): 2026–27 tuition and living budgets for RISD, ArtCenter and Carnegie Mellon, plus ArtCenter’s official 2027–28 estimates for two and three terms.
+- [Planning an AI agent MVP](https://1-design-lab.com/blog/ai-agent-mvp-guide#review-examples) ([English](https://1-design-lab.com/en/blog/ai-agent-mvp-guide#review-examples)): First-party examples of content approval in Finfold and subscription bill review in Bill Vampire.
+
+- [US design school budgets and ArtCenter tuition](https://1-design-lab.com/blog/us-design-school-cost-2027) ([English](https://1-design-lab.com/en/blog/us-design-school-cost-2027)): 2026–27 tuition and living budgets for RISD, ArtCenter and Carnegie Mellon, plus ArtCenter’s official 2027–28 estimates for two and three terms.
 - [How to check a Sino-foreign design program](https://1-design-lab.com/blog/sino-foreign-design-program-guide): Ministry of Education approval, enrollment years, credentials, and study-path checks.
 - [How long does a study-abroad portfolio take?](https://1-design-lab.com/blog/portfolio-timeline): A deadline-first planning method for research, making, editing, and submission.
 - [Design study-abroad country guide](https://1-design-lab.com/blog/design-study-abroad-guide): UK, US, Italy, and Netherlands comparison using published costs, application routes, and post-study options.
