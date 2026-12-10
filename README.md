@@ -16,7 +16,7 @@ Source of **[1-design-lab.com](https://1-design-lab.com)** — the official bili
 ## Self-built products
 
 - [Finfold](https://finfold.app) — AI marketing SaaS
-- [BillVampire](https://billvampire.com) — AI bill splitting
+- [BillVampire](https://billvampire.com) — subscription audits and cancellation guidance
 - [joeyzhao.cc](https://joeyzhao.cc) — 3D interactive portfolio
 
 ## Tech
