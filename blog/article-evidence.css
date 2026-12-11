@@ -115,6 +115,42 @@ h1 {
     color: var(--text-muted);
 }
 
+.photo-pair {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    left: 50%;
+    margin: 32px 0 12px;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1040px, calc(100vw - 32px));
+}
+
+.photo-pair figure {
+    margin: 0;
+}
+
+.photo-pair img {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+}
+
+.photo-pair figcaption {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 8px;
+    padding: 0 2px;
+}
+
+.photo-pair a {
+    color: var(--text-muted);
+}
+
 .article-content {
     padding: 44px 0 18px;
 }
@@ -393,6 +429,10 @@ h1 {
 
     .photo-figure img {
         aspect-ratio: 4 / 3;
+    }
+
+    .photo-pair {
+        grid-template-columns: 1fr;
     }
 
     .article-content h2 {

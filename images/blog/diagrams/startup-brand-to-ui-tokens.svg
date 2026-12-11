@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="brand-flow-title brand-flow-desc">
+  <title id="brand-flow-title">创业品牌视觉从核心识别到前端代码变量的完整交付路径</title>
+  <desc id="brand-flow-desc">展示现代消费与科技创业品牌如何把标志、色彩、字体同时落地到印刷物料、Figma组件与前端CSS设计变量。</desc>
+  <defs>
+    <style>
+      .bg { fill: #151517; }
+      .card { fill: #1d1d21; stroke: #34343c; stroke-width: 1.5; }
+      .card-hi { fill: #182320; stroke: #57ffc3; stroke-width: 1.5; }
+      .card-pink { fill: #231920; stroke: #ec4899; stroke-width: 1.5; }
+      .kicker { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #57ffc3; }
+      .kicker-pink { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #f472b6; }
+      .h1 { font: 700 24px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .sub { font: 400 14px 'Noto Sans SC', 'Inter', sans-serif; fill: #a6a6b0; }
+      .step { font: 700 12px 'Inter', monospace; fill: #57ffc3; }
+      .title { font: 700 16px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .body { font: 400 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #d4d4dc; }
+      .code { font: 500 12.5px 'SF Mono', 'Inter', monospace; fill: #57ffc3; }
+      .note { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .foot { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #8a8a96; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="660" rx="16"/>
+
+  <text x="48" y="52" class="kicker">BRAND IDENTITY TO PRODUCT UI HANDOFF</text>
+  <text x="48" y="86" class="h1">为什么很多创业公司做完 VI 手册，一画网页和印包装还是全乱套</text>
+  <text x="48" y="112" class="sub">参考 Ramotion、Collins 数字品牌交付框架整理，一套能干活的品牌资产必须同时接住线下印刷与线上组件</text>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="146" width="258" height="310" rx="14" class="card"/>
+  <text x="68" y="176" class="step">01 · 调性与语言锚点</text>
+  <text x="68" y="204" class="title">先定气质再动笔</text>
+  <line x1="68" y1="220" x2="286" y2="220" stroke="#32323a" stroke-width="1"/>
+  <text x="68" y="248" class="body">锁定直接竞品的视觉盲区</text>
+  <text x="68" y="274" class="body">选定三五个形容词控制分寸</text>
+  <text x="68" y="300" class="body">区分官网口吻与报错提示语</text>
+  <text x="68" y="326" class="body">首轮拿三至五个方向试真实场景</text>
+  <text x="68" y="388" class="note">懂行业的设计师第一次聊就能</text>
+  <text x="68" y="408" class="note">对准感觉，省掉无效返工</text>
+
+  <!-- Stage 2 -->
+  <rect x="330" y="146" width="258" height="310" rx="14" class="card-hi"/>
+  <text x="350" y="176" class="step">02 · 响应式标志家族</text>
+  <text x="350" y="204" class="title">拒绝只交一张大图</text>
+  <line x1="350" y1="220" x2="568" y2="220" stroke="#2d3f39" stroke-width="1"/>
+  <text x="350" y="248" class="body">主标志横版与竖版组合制图</text>
+  <text x="350" y="274" class="body">16 像素浏览器图标极简缩略版</text>
+  <text x="350" y="300" class="body">深色背景反白稿与单色钢印稿</text>
+  <text x="350" y="326" class="body">最小安全留白与禁止变形红线</text>
+  <text x="350" y="388" class="note">很多漂亮复杂图形缩到手机</text>
+  <text x="350" y="408" class="note">头像尺寸就会糊成一团墨点</text>
+
+  <!-- Stage 3 -->
+  <rect x="612" y="146" width="258" height="310" rx="14" class="card"/>
+  <text x="632" y="176" class="step">03 · 实体与社媒触点</text>
+  <text x="632" y="204" class="title">拿可印刷文件交付</text>
+  <line x1="632" y1="220" x2="850" y2="220" stroke="#32323a" stroke-width="1"/>
+  <text x="632" y="248" class="body">潘通专色、CMYK 与屏幕色值对照</text>
+  <text x="632" y="274" class="body">商用中英文字体授权范围核查</text>
+  <text x="632" y="300" class="body">买手店包装袋、吊牌与名片刀版</text>
+  <text x="632" y="326" class="body">小红书封面、公众号与融资讲稿母版</text>
+  <text x="632" y="388" class="note">跳过字体版权核查，产品火了</text>
+  <text x="632" y="408" class="note">收到律师函换字成本极高</text>
+
+  <!-- Stage 4 -->
+  <rect x="894" y="146" width="258" height="310" rx="14" class="card-pink"/>
+  <text x="914" y="176" class="kicker-pink">04 · 产品 UI 变量衔接</text>
+  <text x="914" y="204" class="title">直接喂给前端代码</text>
+  <line x1="914" y1="220" x2="1132" y2="220" stroke="#47283b" stroke-width="1"/>
+  <text x="914" y="248" class="body">明暗双模式背景色与文字对比度</text>
+  <text x="914" y="274" class="body">成功、警告、报错功能语义色盘</text>
+  <text x="914" y="300" class="body">Figma 组件库按钮、输入框与卡片</text>
+  <text x="914" y="328" class="code">--brand-accent / --bg-elev-1</text>
+  <text x="914" y="352" class="code">--radius-card / --font-sans</text>
+  <text x="914" y="388" class="note">让品牌官网与 SaaS 工作台</text>
+  <text x="914" y="408" class="note">一眼看出是一家公司做的</text>
+
+  <!-- Bottom warning strip -->
+  <rect x="48" y="480" width="1104" height="118" rx="14" class="card"/>
+  <text x="72" y="512" class="kicker">STARTUP BUDGET RULE · 早期团队最划算的砍法</text>
+  <text x="72" y="542" class="body">把八十页没人翻的品牌故事长篇大论砍成十页活页规范，省下来的预算拿去把响应式图标、包装打样色差、社媒发帖母版和</text>
+  <text x="72" y="568" class="body">Figma 首屏核心界面组件一次做扎实。团队招进第一个市场运营或前端程序员时，打开链接就能直接复用。</text>
+
+  <text x="48" y="632" class="foot">1% Design Lab 产品工作室制图 · 融合品牌识别与全栈数字产品交付经验</text>
+</svg>

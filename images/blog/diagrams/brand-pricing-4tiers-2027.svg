@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-labelledby="brand-price-title brand-price-desc">
+  <title id="brand-price-title">2027标志与品牌视觉识别四档市场报价对照</title>
+  <desc id="brand-price-desc">对比电商低价模板、独立设计工作室、国内4A广告公司与欧美一线品牌科技机构的费用区间、周期与交付边界。</desc>
+  <defs>
+    <style>
+      .bg { fill: #151517; }
+      .row { fill: #1d1d21; stroke: #34343c; stroke-width: 1.5; }
+      .row-hi { fill: #172320; stroke: #57ffc3; stroke-width: 1.5; }
+      .kicker { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #57ffc3; }
+      .h1 { font: 700 24px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .sub { font: 400 14px 'Noto Sans SC', 'Inter', sans-serif; fill: #a6a6b0; }
+      .title { font: 700 16px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .price { font: 700 18px 'Inter', monospace; fill: #57ffc3; }
+      .price-reg { font: 700 17px 'Inter', monospace; fill: #e4e4ec; }
+      .body { font: 400 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #d4d4dc; }
+      .muted { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .foot { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #8a8a96; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="650" rx="16"/>
+
+  <text x="48" y="52" class="kicker">2027 BRANDING &amp; VI PRICING TIERS</text>
+  <text x="48" y="86" class="h1">做一个标志和整套视觉识别要花多少钱，四档报价买到的东西差在哪</text>
+  <text x="48" y="112" class="sub">对照海外机构（Ramotion、Clay 公开品牌包）与国内零售消费、SaaS 创业项目实际成交区间</text>
+
+  <!-- Tier 1 -->
+  <rect x="48" y="142" width="1104" height="82" rx="12" class="row"/>
+  <text x="72" y="175" class="title">电商走量模板店</text>
+  <text x="72" y="198" class="muted">现成图库拼接或人工智能批量出图</text>
+  <text x="348" y="186" class="price-reg">¥200 至 ¥800</text>
+  <text x="580" y="186" class="body">1 至 3 天</text>
+  <text x="718" y="175" class="body">给两三张改字贴图，几乎不做竞品排查与商标近似检索</text>
+  <text x="718" y="198" class="muted">最大隐患是撞标无法注册商标，印到门头和包装上容易透出廉价感</text>
+
+  <!-- Tier 2: Highlighted -->
+  <rect x="48" y="238" width="1104" height="96" rx="12" class="row-hi"/>
+  <text x="72" y="274" class="title">设计师直连精品工作室</text>
+  <text x="72" y="297" class="muted">如 1% Design Lab（LVMH 背景主理）</text>
+  <text x="348" y="275" class="price">¥2,000 至 ¥15,000</text>
+  <text x="348" y="299" class="muted">基础体验款 ¥100 起 · 全套 VI ¥5,000 起</text>
+  <text x="580" y="285" class="body">2 至 6 周</text>
+  <text x="718" y="274" class="body">主创直接沟通调性，首轮给 3 至 5 个原创方向，覆盖印刷与社媒规范</text>
+  <text x="718" y="298" class="muted">费用约为 4A 公司的三分之一，还能顺手把官网与产品 UI 一起接上</text>
+
+  <!-- Tier 3 -->
+  <rect x="48" y="348" width="1104" height="82" rx="12" class="row"/>
+  <text x="72" y="381" class="title">国内 4A 与大型品牌全案公司</text>
+  <text x="72" y="404" class="muted">含策略总监、客户经理与多层提案团队</text>
+  <text x="348" y="392" class="price-reg">¥50,000 至 ¥500,000</text>
+  <text x="580" y="392" class="body">2 至 4 个月</text>
+  <text x="718" y="381" class="body">包含消费者访谈、品牌定位报告、详尽品牌手册与线下导视体系</text>
+  <text x="718" y="404" class="muted">适合成熟连锁企业集团换标，早期小团队很难承受其中的流程溢价</text>
+
+  <!-- Tier 4 -->
+  <rect x="48" y="444" width="1104" height="82" rx="12" class="row"/>
+  <text x="72" y="477" class="title">欧美一线品牌与数字产品机构</text>
+  <text x="72" y="500" class="muted">Ramotion / Clay / 纽约旧金山工作室</text>
+  <text x="348" y="488" class="price-reg">$25,000 至 $85,000+</text>
+  <text x="580" y="488" class="body">6 至 16 周</text>
+  <text x="718" y="477" class="body">初创品牌包约 $25k 至 $60k，品牌加官网打包常在 $60k 左右</text>
+  <text x="718" y="500" class="muted">适合面向北美市场融资或销售企业级软件的出海团队</text>
+
+  <!-- Timeline strip -->
+  <rect x="48" y="544" width="1104" height="54" rx="10" class="row"/>
+  <text x="72" y="576" class="body">标准 3 至 5 周节奏参考 · 第 1 周竞品排查与调性定锚 → 第 2 周 3 至 5 套首轮方向提案 → 第 3 周选定深化与标准制图 → 第 4 至 5 周物料与 UI 延展交付</text>
+
+  <text x="48" y="626" class="foot">1% Design Lab 整理制图 · 站内 ¥100 / ¥2,000 / ¥5,000 均为公开起步价，具体按物料数量与复杂度锁定</text>
+</svg>

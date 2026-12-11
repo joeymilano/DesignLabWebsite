@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="phd-fund-title phd-fund-desc">
+  <title id="phd-fund-title">香港政府博士奖学金HKPFS港理工资助账单与套磁时间线</title>
+  <desc id="phd-fund-desc">展示2027至2028学年香港HKPFS与香港理工大学叠加资助金额明细，以及从读文献套磁到十二月截止的完整申请时间线。</desc>
+  <defs>
+    <style>
+      .bg { fill: #151517; }
+      .card { fill: #1d1d21; stroke: #34343c; stroke-width: 1.5; }
+      .card-hi { fill: #182320; stroke: #57ffc3; stroke-width: 1.5; }
+      .card-p { fill: #1f1b29; stroke: #a78bfa; stroke-width: 1.5; }
+      .kicker { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #57ffc3; }
+      .kicker-p { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #c4b5fd; }
+      .h1 { font: 700 24px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .sub { font: 400 14px 'Noto Sans SC', 'Inter', sans-serif; fill: #a6a6b0; }
+      .big { font: 700 26px 'Inter', monospace; fill: #57ffc3; }
+      .big-p { font: 700 24px 'Inter', monospace; fill: #c4b5fd; }
+      .title { font: 700 15.5px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .body { font: 400 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #d4d4dc; }
+      .muted { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .foot { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #8a8a96; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="660" rx="16"/>
+
+  <text x="48" y="52" class="kicker">HKPFS &amp; DESIGN PHD TIMELINE · 2027/28 官方数字</text>
+  <text x="48" y="86" class="h1">全奖读设计学博士能拿多少资助，以及提前八个月倒排的套磁日历</text>
+  <text x="48" y="112" class="sub">依据香港研资局（RGC）与香港理工大学（PolyU）2027/28 学年公开奖学金条款核对</text>
+
+  <!-- Top 4 stat cards -->
+  <rect x="48" y="142" width="261" height="148" rx="14" class="card-hi"/>
+  <text x="68" y="172" class="muted">HKPFS 年度津贴（RGC 标准）</text>
+  <text x="68" y="210" class="big">HK$344,400 / 年</text>
+  <text x="68" y="238" class="body">折合约每月 28,700 港币</text>
+  <text x="68" y="262" class="muted">按常规修业期持续资助</text>
+
+  <rect x="329" y="142" width="261" height="148" rx="14" class="card"/>
+  <text x="349" y="172" class="muted">国际学术会议差旅津贴</text>
+  <text x="349" y="210" class="big">HK$14,400 / 年</text>
+  <text x="349" y="238" class="body">支持赴海外发表 CHI / DRS 论文</text>
+  <text x="349" y="262" class="muted">最长覆盖三年差旅开支</text>
+
+  <rect x="610" y="142" width="261" height="148" rx="14" class="card-p"/>
+  <text x="630" y="172" class="muted">港理工叠加学费与现金奖励</text>
+  <text x="630" y="210" class="big-p">学费全免 + 现金奖</text>
+  <text x="630" y="238" class="body">首年 40,000 港币，次年起每年 2 万</text>
+  <text x="630" y="262" class="muted">另保前两年校内宿舍宿位</text>
+
+  <rect x="891" y="142" width="261" height="148" rx="14" class="card"/>
+  <text x="911" y="172" class="muted">双系统硬性截止时间（参考）</text>
+  <text x="911" y="210" class="big">12 月 1 日</text>
+  <text x="911" y="238" class="body">正午 12 点先拿 RGC 编号</text>
+  <text x="911" y="262" class="muted">同日 23 点 59 分交齐港理工网申</text>
+
+  <!-- Timeline box -->
+  <rect x="48" y="314" width="1104" height="284" rx="14" class="card"/>
+  <text x="72" y="348" class="kicker">SUPERVISOR OUTREACH &amp; APPLICATION CALENDAR · 全奖博士准备顺序</text>
+
+  <!-- 4 timeline columns -->
+  <rect x="72" y="370" width="248" height="204" rx="12" class="card"/>
+  <text x="90" y="398" class="kicker-p">4 月至 6 月 · 锁定真导师</text>
+  <text x="90" y="424" class="title">按近三年论文筛实验室</text>
+  <text x="90" y="452" class="body">别按大学综排海投，直接去查</text>
+  <text x="90" y="476" class="body">教授最近带哪些博士生、手头</text>
+  <text x="90" y="500" class="body">有没有在研经费与招生名额</text>
+  <text x="90" y="544" class="muted">读完对方三篇代表作再动手写提纲</text>
+
+  <rect x="340" y="370" width="248" height="204" rx="12" class="card-hi"/>
+  <text x="358" y="398" class="kicker">7 月至 8 月 · 首轮学术套磁</text>
+  <text x="358" y="424" class="title">带着一页研究摘要发信</text>
+  <text x="358" y="452" class="body">邮件控制在三百词内，附上学术</text>
+  <text x="358" y="476" class="body">CV 与一页研究问题加方法草案</text>
+  <text x="358" y="500" class="body">约到 20 分钟视频面谈就算破冰成功</text>
+  <text x="358" y="544" class="muted">群发夸奖模板信基本石沉大海</text>
+
+  <rect x="608" y="370" width="248" height="204" rx="12" class="card"/>
+  <text x="626" y="398" class="kicker-p">9 月至 11 月 · 磨出终稿 RP</text>
+  <text x="626" y="424" class="title">按博导反馈迭代三至五轮</text>
+  <text x="626" y="452" class="body">把导师在意的实验边界写进方案</text>
+  <text x="626" y="476" class="body">同步找好两三位熟悉你研究能力</text>
+  <text x="626" y="500" class="body">的学术推荐人，备妥语言成绩单</text>
+  <text x="626" y="544" class="muted">全奖提名极度依赖导师内部背书</text>
+
+  <rect x="876" y="370" width="252" height="204" rx="12" class="card"/>
+  <text x="894" y="398" class="kicker">12 月至次年春 · 网申与答辩</text>
+  <text x="894" y="424" class="title">完成双系统与委员会面试</text>
+  <text x="894" y="452" class="body">12 月初交齐香港全奖与英国首轮</text>
+  <text x="894" y="476" class="body">准备十页学术 PPT 应对系委会追问</text>
+  <text x="894" y="500" class="body">港理工未中 HKPFS 者可自动转评校奖</text>
+  <text x="894" y="544" class="muted">英国与欧洲部分岗位制博士全年滚动</text>
+
+  <text x="48" y="632" class="foot">1% Design Lab 制图 · 奖学金金额与截止时间每年可能微调，提交前请以 RGC 与各校研究生院当季公告为准</text>
+</svg>

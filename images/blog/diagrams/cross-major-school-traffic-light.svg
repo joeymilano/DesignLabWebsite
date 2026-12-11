@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="cross-light-title cross-light-desc">
+  <title id="cross-light-title">跨专业申请设计硕士院校红绿灯分流与真实录取路径</title>
+  <desc id="cross-light-desc">左列展示欢迎零基础跨专业的绿灯院校与限制严格的红灯项目，右列展示站内录取库中不同非设计本科成功跨申的真实对应方向。</desc>
+  <defs>
+    <style>
+      .bg { fill: #151517; }
+      .panel { fill: #1d1d21; stroke: #34343c; stroke-width: 1.5; }
+      .green { fill: #172320; stroke: #57ffc3; stroke-width: 1.5; }
+      .red { fill: #24191c; stroke: #f87171; stroke-width: 1.5; }
+      .kicker { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #57ffc3; }
+      .kicker-red { font: 700 12px 'Inter', 'Noto Sans SC', sans-serif; letter-spacing: 0.08em; fill: #fca5a5; }
+      .h1 { font: 700 24px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .sub { font: 400 14px 'Noto Sans SC', 'Inter', sans-serif; fill: #a6a6b0; }
+      .title { font: 700 15.5px 'Noto Sans SC', 'Inter', sans-serif; fill: #fafafa; }
+      .body { font: 400 13px 'Noto Sans SC', 'Inter', sans-serif; fill: #d4d4dc; }
+      .muted { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #9c9ca8; }
+      .foot { font: 400 12px 'Noto Sans SC', 'Inter', sans-serif; fill: #8a8a96; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="680" rx="16"/>
+
+  <text x="48" y="52" class="kicker">CAREER-CHANGER ADMISSIONS FILTER · 2027 官网核验</text>
+  <text x="48" y="86" class="h1">跨专业转设计留学先分清红绿灯，别把半年时间砸在卡本科背景的项目上</text>
+  <text x="48" y="112" class="sub">汇总 64 所 QS 院校招生条款与站内 1,400 条英国录取库中的 97 条跨专业获录记录</text>
+
+  <!-- Left column: Green light vs Red light -->
+  <rect x="48" y="140" width="552" height="282" rx="14" class="green"/>
+  <text x="72" y="172" class="kicker">GREEN LIGHT · 官网明确欢迎跨专业或设专属通道</text>
+  <text x="72" y="202" class="title">皇艺 RCA Design Products MA · 伦敦</text>
+  <text x="72" y="224" class="body">官方写明接受非设计背景项目，重点看问题定义、实物测试与研究计划</text>
+  <text x="72" y="256" class="title">CMU MA Design / MHCI · 匹兹堡</text>
+  <text x="72" y="278" class="body">设计学院 MA 专为外专业转行设立（不收作品集）；计算机学院 MHCI 跨科招收</text>
+  <text x="72" y="310" class="title">MIT 建筑系 MArch / 米兰理工设计硕士</text>
+  <text x="72" y="332" class="body">MIT MArch 不要求建筑本科学位；米理允许部分工程计算机背景交论文摘要</text>
+  <text x="72" y="364" class="title">港理工 Smart Service Design / 南洋理工 GDAT</text>
+  <text x="72" y="386" class="body">公开招收商科、人文、计算机与工程学士，看重跨学科视角与个人贡献说明</text>
+
+  <rect x="48" y="438" width="552" height="178" rx="14" class="red"/>
+  <text x="72" y="470" class="kicker-red">RED LIGHT · 严格卡相关本科学位或工作年限（外专业慎投）</text>
+  <text x="72" y="500" class="title">代尔夫特理工 TU Delft MSc Design for Interaction</text>
+  <text x="72" y="522" class="body">要求工业设计或密切相关本科学历，且必须具备实体产品设计与用研基础</text>
+  <text x="72" y="556" class="title">卡内基梅隆 CMU MDes Design for Interactions</text>
+  <text x="72" y="578" class="body">要求设计或相近学位，并硬性规定本科毕业后满 1 年以上全职工作经历</text>
+
+  <!-- Right column: Real verified cross-major pathways -->
+  <rect x="624" y="140" width="528" height="476" rx="14" class="panel"/>
+  <text x="648" y="172" class="kicker">VERIFIED PIVOT PATHS · 站内跨专业真实获录嫁接样本</text>
+  <text x="648" y="198" class="muted">保留原专业的知识壁垒，往往比抹掉履历去模仿科班生更容易打动评审</text>
+
+  <rect x="648" y="216" width="480" height="72" rx="10" class="panel"/>
+  <text x="666" y="242" class="title">计算机 / 物联网工程 → HCI 与沉浸式技术（VR/AR）</text>
+  <text x="666" y="266" class="body">天津中德物联网工程 86.1% 录诺丁汉 HCI；首师大计算机 82.2% 录布里斯托 VR</text>
+
+  <rect x="648" y="300" width="480" height="72" rx="10" class="panel"/>
+  <text x="666" y="326" class="title">汉语言文学 / 新闻传播 → 游戏叙事与广告交互</text>
+  <text x="666" y="350" class="body">浙大汉语言 78.36% 录布里斯托游戏设计叙事；上外贤达新闻学 84.68% 录利兹广告设计</text>
+
+  <rect x="648" y="384" width="480" height="72" rx="10" class="panel"/>
+  <text x="666" y="410" class="title">应用化学 / 材料理工 → 可持续产品与材料创新</text>
+  <text x="666" y="434" class="body">成都理工应用化学 78.59% 录利兹可持续纺织创新 MSc（最终均分条件仅 75%）</text>
+
+  <rect x="648" y="468" width="480" height="72" rx="10" class="panel"/>
+  <text x="666" y="494" class="title">会计学 / 国贸商科 → 服务设计、时尚与数字媒体管理</text>
+  <text x="666" y="518" class="body">上大国贸 78.66% 录布里斯托数字媒体创新；徐州工程会计 82.9% 录利兹全球时尚管理</text>
+
+  <text x="648" y="572" class="body">纯零基础直冲硬核工业设计 · C 同学非设计本科用 6 个月从原专业挖选题，</text>
+  <text x="648" y="594" class="body">补齐结构草图、三维建模与版式节奏，拿下皇艺 RCA 工业设计硕士录取</text>
+
+  <text x="48" y="648" class="foot">1% Design Lab 制图 · 全部英国院校样本均可在站内 /academy/ 案例库核查原始年份、学校与换无条件要求</text>
+</svg>
