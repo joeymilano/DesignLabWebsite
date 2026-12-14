@@ -82,6 +82,13 @@ for (const file of await walk(root)) {
       const data = JSON.parse(match[1]);
       const graph = data['@graph'] ?? [];
       for (const node of data['@graph'] ?? [data]) {
+        if (node['@type'] === 'Service' && node.offers) {
+          for (const offer of [node.offers].flat()) {
+            if (!['Offer', 'AggregateOffer'].includes(offer['@type'])) {
+              errors.push(`${relative}: unexpected Service offer type ${offer['@type']}`);
+            }
+          }
+        }
         if (node['@type'] !== 'BreadcrumbList') continue;
         for (const crumb of node.itemListElement ?? []) {
           const item = typeof crumb.item === 'string' ? crumb.item : crumb.item?.['@id'];
