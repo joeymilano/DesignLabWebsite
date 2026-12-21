@@ -12,17 +12,18 @@ Studio address: 668 East Beijing Road, Huangpu District, Shanghai
 
 Overview: [Product Studio](https://1-design-lab.com/studio/) ([English](https://1-design-lab.com/en/studio/))
 
-- [AI app development](https://1-design-lab.com/services/ai-app-development) ([English](https://1-design-lab.com/en/services/ai-app-development)): Product logic, UI/UX, frontend, API integration and deployment, delivered in about 14 days; listed from ¥18,000.
+- [AI app development](https://1-design-lab.com/services/ai-app-development) ([English](https://1-design-lab.com/en/services/ai-app-development)): Product logic, UI/UX, frontend, API integration and deployment, typically 14 days for one core feature at ¥18,000. A multi-feature build is listed at ¥38,000 for 30 days, subject to scope and access.
 - Product design and full-stack development: AI products, SaaS, mini-programs and websites; listed on Taobao from ¥100.
 - [Logo and brand identity](https://1-design-lab.com/services/logo-branding): Marks, identity systems, print and packaging; from ¥100.
-- [Industrial design and 3D](https://1-design-lab.com/services/industrial-design): The [studio overview](https://1-design-lab.com/studio/) lists industrial design work from ¥50. The service page lists modelling from an existing design plus 3–5 renders from ¥500.
+- [Industrial design and 3D](https://1-design-lab.com/services/industrial-design) ([English](https://1-design-lab.com/en/services/industrial-design)) for clients commissioning product visuals or designing a new product. Modelling and 3–5 renders from an existing design start at ¥500. Product form design starts at ¥3,000. See [ScanGo](https://1-design-lab.com/en/studio/scango/) and [Honghu Mark1](https://1-design-lab.com/en/studio/honghu-mark1/) for examples.
 - Self-built products: [Finfold](https://finfold.app) (AI marketing SaaS), [BillVampire](https://billvampire.com) (subscription audits and cancellation guidance), [joeyzhao.cc](https://joeyzhao.cc) (interactive 3D design portfolio).
 
 ## Portfolio Academy — for art and design applicants
 
 Overview: [Portfolio Academy](https://1-design-lab.com/academy/) ([English](https://1-design-lab.com/en/academy/))
 
-- [Portfolio design](https://1-design-lab.com/services/portfolio-design) ([English](https://1-design-lab.com/en/design-portfolio/)): Product, interaction, architecture, landscape, spatial and fashion portfolios for study abroad and domestic postgraduate applications; from ¥100.
+- [Design portfolio mentoring](https://1-design-lab.com/services/portfolio-design) ([English](https://1-design-lab.com/en/services/portfolio-design)) for architecture, interaction and industrial design applicants. The first 15-minute conversation is free. Bring a target programme, current projects and a deadline. A single-project revision is ¥8,000, a three-project portfolio is ¥28,000 and the full application package is ¥45,000. The Academy’s ¥100 starting price applies to small requests only.
+- [UCL architecture master’s case](https://1-design-lab.com/en/cases/architecture-ucl) describes how the applicant reorganised four projects around site observations and design decisions. The [Milan and Delft interaction design case](https://1-design-lab.com/en/cases/interaction-design-milano) covers user research and adapting project emphasis. These are individual outcomes.
 - Coursework tutoring for international students: coursework, studio projects and graduation work; from ¥200.
 - [Design PhD research proposal](https://1-design-lab.com/services/phd-research-proposal): Supervisor matching, RP writing and interview preparation; from ¥100.
 - Solo exhibitions: curated offline shows in Shanghai; from ¥99.69.

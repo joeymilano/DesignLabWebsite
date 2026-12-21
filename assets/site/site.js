@@ -198,8 +198,56 @@
     const panes = $$('[data-pane]', dlg);
     const go = pane => panes.forEach(p => { p.hidden = p.dataset.pane !== pane; });
     const pageBiz = document.body.dataset.biz;
+    const zh = root.lang.startsWith('zh');
+    // Use only a fixed service label and the public canonical. Never include search parameters or form input.
+    const topics = {
+      studio: ['项目委托', 'Project brief'],
+      academy: ['留学作品集咨询', 'Portfolio mentoring'],
+      ai: ['AI 应用开发询价', 'AI app quote'],
+      industrial: ['工业设计询价', 'Industrial design quote'],
+      branding: ['品牌设计询价', 'Brand design quote'],
+      architecture: ['建筑作品集咨询', 'Architecture portfolio review'],
+      interaction: ['交互作品集咨询', 'UX portfolio review'],
+      product: ['工业设计作品集咨询', 'Product design portfolio review'],
+      phd: ['博士研究计划咨询', 'PhD proposal mentoring'],
+      course: ['课程作业咨询', 'Coursework support'],
+      final: ['毕业设计咨询', 'Final project support']
+    };
+    let intent;
+    const prepare = (biz, topic) => {
+      intent = biz;
+      if (!['studio', 'academy'].includes(biz)) return;
+      if (Object.prototype.hasOwnProperty.call(topics, topic)) intent = topic;
+      const pane = panes.find(p => p.dataset.pane === biz);
+      const mail = pane && $('.c-links a[href^="mailto:"]', pane);
+      if (!mail) return;
+      const isCourse = intent === 'course' || intent === 'final';
+      const heading = $('h2', pane);
+      if (heading) heading.textContent = topics[intent][zh ? 0 : 1];
+      const questions = biz === 'studio'
+        ? ['产品和使用人群 / 现有进度 / 希望交付什么 / 目标日期 / 预算（选填）',
+           'Product and users / Current stage / Deliverables / Target date / Budget (optional)']
+        : isCourse
+          ? ['专业与课程要求 / 已完成的部分 / 需要的帮助 / 截止日期',
+             'Discipline and brief / Progress / What I need help with / Deadline']
+          : ['目标院校和专业 / 申请阶段 / 已有材料 / 想解决的问题 / 截止日期',
+             'Target course and school / Degree level / Work so far / Main question / Deadline'];
+      const fields = questions[zh ? 0 : 1].split(' / ');
+      const prompt = $('.c-detail p', pane);
+      if (prompt) prompt.textContent = zh
+        ? '微信或邮件都可以。请简单说明' + fields.join('、') + '。'
+        : 'Email us or message us on WeChat. Include your ' + fields.slice(0, -1).join(', ').toLowerCase()
+          + ' and ' + fields[fields.length - 1].toLowerCase() + '.';
+      const subject = '[1% Design Lab] ' + topics[intent][zh ? 0 : 1];
+      const source = $('link[rel="canonical"]')?.href;
+      const lines = fields.map(label => label + (zh ? '：' : ': '));
+      if (source) lines.push('', source);
+      mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(lines.join('\r\n'));
+    };
     const contactContext = biz => ({
       biz,
+      service_intent: intent || biz,
       page_path: location.pathname,
       locale: document.documentElement.lang
     });
@@ -209,11 +257,13 @@
     $$('[data-consult]').forEach(b => b.addEventListener('click', e => {
       e.preventDefault();
       const biz = b.dataset.consult || (pageBiz !== 'home' ? pageBiz : '');
+      prepare(biz, b.dataset.intent || (biz === pageBiz ? document.body.dataset.intent : ''));
       go(biz || 'choose');
       typeof dlg.showModal === 'function' ? dlg.showModal() : dlg.setAttribute('open', '');
       trackConsult(biz, b.dataset.from || 'cta');
     }));
     $$('[data-go]', dlg).forEach(b => b.addEventListener('click', () => {
+      prepare(b.dataset.go, b.dataset.go === pageBiz ? document.body.dataset.intent : '');
       go(b.dataset.go);
       if (b.dataset.go !== 'choose') trackConsult(b.dataset.go, 'dialog');
     }));

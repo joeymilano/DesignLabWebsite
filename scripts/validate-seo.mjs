@@ -42,6 +42,8 @@ function localFileFor(url) {
 const sitemapSource = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemapSource.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const sitemapSet = new Set(sitemapUrls);
+// Applicants can still reach our talent network from the footer. Student services stay indexed.
+const recruitment = new Set([`${origin}/join/`, `${origin}/en/join/`]);
 
 if (sitemapSet.size !== sitemapUrls.length) errors.push('sitemap.xml contains duplicate URLs');
 if (sitemapUrls.some((url) => url.endsWith('.html'))) errors.push('sitemap.xml contains redirecting .html URLs');
@@ -60,7 +62,12 @@ for (const file of await walk(root)) {
     else seen.set(value, relative);
   }
   if ([...source.matchAll(/<h1\b/gi)].length !== 1) errors.push(`${relative}: expected one H1`);
-  if (source.match(/<meta name="robots" content="[^"]*noindex/i)) errors.push(`${relative}: sitemap page is noindex`);
+  const noindex = /<meta name="robots" content="[^"]*\bnoindex\b/i.test(source);
+  if (noindex !== recruitment.has(expectedCanonical)) errors.push(`${relative}: unexpected robots indexing policy`);
+  if (noindex && sitemapSet.has(expectedCanonical)) errors.push(`${relative}: noindex page included in sitemap`);
+  if (/<a\b[^>]*href="(?:\.\.\/|\/(?:en\/)?)"[^>]*>\s*(?:免费咨询|Free consultation)/i.test(source)) {
+    errors.push(`${relative}: consultation link sends customers back to the homepage`);
+  }
   if (source.match(/<meta property="og:url" content="([^"]+)"/i)?.[1] !== expectedCanonical) errors.push(`${relative}: og:url differs from canonical`);
   for (const key of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image', 'og:image']) {
     const value = source.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]+)"`, 'i'))?.[1];
@@ -75,7 +82,7 @@ for (const file of await walk(root)) {
   }
 
   if (canonical !== expectedCanonical) errors.push(`${relative}: canonical should be ${expectedCanonical}`);
-  if (!sitemapSet.has(expectedCanonical)) errors.push(`${relative}: canonical is missing from sitemap.xml`);
+  if (!noindex && !sitemapSet.has(expectedCanonical)) errors.push(`${relative}: canonical is missing from sitemap.xml`);
   if (!description || Array.from(description).length < 70) errors.push(`${relative}: meta description is missing or shorter than 70 characters`);
   for (const match of source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
     try {
