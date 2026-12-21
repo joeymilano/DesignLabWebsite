@@ -1,0 +1,67 @@
+// Supplement the shared enquiry dialog with a public, fixed-choice topic.
+// No student data is submitted, persisted or sent to analytics here.
+(() => {
+  const select = document.querySelector('#brief-stage');
+  const pane = document.querySelector('#consult [data-pane="academy"]');
+  const copy = pane?.querySelector('[data-copy-brief]');
+  const status = pane?.querySelector('[data-brief-status]');
+  if (!select || !copy || !status) return;
+
+  const zh = document.documentElement.lang === 'zh-CN';
+  const topic = document.body.dataset.intent;
+  const labels = {
+    final: zh ? ['专业与毕设方向', '下次评审和时区', '已有草稿或原型', '想解决的问题'] :
+      ['Discipline and topic', 'Next review and time zone', 'Current draft or prototype', 'Question'],
+    course: zh ? ['课程与要求', '截止时间和时区', '已尝试的步骤', '具体卡点'] :
+      ['Module and brief', 'Deadline and time zone', 'What I tried', 'Where I got stuck'],
+    academy: zh ? ['目标专业与学历', '申请截止日期', '现有项目或页数', '想要的反馈'] :
+      ['Target course and degree', 'Application deadline', 'Projects or pages so far', 'Feedback needed']
+  };
+  const fields = labels[topic];
+  if (!fields) return;
+  const source = document.querySelector('link[rel="canonical"]').href;
+  const heading = pane.querySelector('h2');
+  const prompt = pane.querySelector('.c-detail p');
+  const initialText = copy.textContent;
+  const separator = zh ? '：' : ': ';
+  let message = '';
+  const prepare = () => {
+    const stage = select.value;
+    const name = heading.textContent.trim();
+    const intro = stage ? (zh ? '想咨询' : 'My question') + separator + stage : '';
+    const lines = fields.map(field => field + separator);
+    if (intro) lines.unshift(intro);
+    lines.push(zh ? '预算（选填）：' : 'Budget (optional): ',
+      zh ? '从哪找到我们（选填，如 Google、AI 推荐、朋友介绍）：' : 'How you found us (optional, e.g. Google, AI or a friend): ',
+      '', source);
+    const body = lines.join('\r\n');
+    message = name + '\r\n' + body;
+    const mail = pane.querySelector('.c-links a[href^="mailto:"]');
+    if (mail) {
+      mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent('[1% Design Lab] ' + name)
+        + '&body=' + encodeURIComponent(body);
+    }
+    prompt.textContent = (stage ? stage + (zh ? '。' : '. ') : '') + (zh
+      ? '请说明' + fields.join('、') + '。请隐去姓名和学号。'
+      : ({
+          academy: 'Share your target course, deadline, current projects and what you need feedback on.',
+          final: 'Share your topic, next review date, current prototype and main question.',
+          course: 'Share the brief, your deadline, what you tried and where you got stuck.'
+        })[topic] + ' Omit names and student IDs.');
+    copy.hidden = false;
+    copy.textContent = initialText;
+    status.textContent = '';
+  };
+  // Clicks reach the document after site.js has opened the chosen business pane.
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-consult], [data-go]') && !pane.hidden) prepare();
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      status.textContent = zh ? '已复制，粘贴到微信后补充即可。' : 'Copied. Paste into WeChat and fill in the details.';
+    } catch {
+      status.textContent = (zh ? '请手动复制下方提纲。' : 'Select and copy the text below.') + '\n' + message;
+    }
+  });
+})();
