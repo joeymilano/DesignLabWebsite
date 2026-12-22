@@ -10,7 +10,7 @@
   const zh = document.documentElement.lang === 'zh-CN';
   const topic = document.body.dataset.intent;
   const labels = {
-    final: zh ? ['专业与毕设方向', '下次评审和时区', '已有草稿或原型', '想解决的问题'] :
+    final: zh ? ['专业与毕设方向', '交稿或答辩时间和时区', '已有草稿或原型', '想解决的问题'] :
       ['Discipline and topic', 'Next review and time zone', 'Current draft or prototype', 'Question'],
     course: zh ? ['课程与要求', '截止时间和时区', '已尝试的步骤', '具体卡点'] :
       ['Module and brief', 'Deadline and time zone', 'What I tried', 'Where I got stuck'],

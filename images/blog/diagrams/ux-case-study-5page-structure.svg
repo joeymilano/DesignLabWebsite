@@ -24,14 +24,14 @@
   <rect class="bg" width="1200" height="660" rx="16"/>
 
   <text x="48" y="54" class="t-kicker">UX / INTERACTION CASE STUDY STRUCTURE</text>
-  <text x="48" y="88" class="t-h1">交互设计单项目五页编辑法（对照 NUS 单案例 5 页上限与 NN/g 评审调研）</text>
-  <text x="48" y="114" class="t-sub">评审平均花在单个项目上的首轮浏览时间不到两分钟，先删掉凑页数的模板动作，把版面留给取舍过程</text>
+  <text x="48" y="88" class="t-h1">交互设计单项目五页编辑法（对照 NUS 单案例 5 页上限与 NN/g 招聘调研）</text>
+  <text x="48" y="114" class="t-sub">招聘方平均花在单个项目上的首轮浏览时间不到两分钟，先删掉凑页数的模板动作，把版面留给取舍过程</text>
 
   <!-- Rejected row -->
   <rect x="48" y="140" width="1104" height="106" rx="14" class="panel-warn"/>
   <rect x="68" y="158" width="150" height="24" rx="12" class="tag-warn"/>
   <text x="82" y="174" class="t-warn">低效流水账排法</text>
-  <text x="234" y="175" class="t-card-title">按教科书顺序平铺八大步骤，评审翻三页还看不到你的判断</text>
+  <text x="234" y="175" class="t-card-title">按教科书顺序平铺八大步骤，读者翻三页还看不到你的判断</text>
 
   <text x="68" y="206" class="t-card-body">第 1 页 宏大行业背景与泛泛痛点</text>
   <text x="315" y="206" class="t-card-body">第 2 页 虚构用户画像与大段问卷饼图</text>
@@ -42,7 +42,7 @@
   <!-- Recommended label -->
   <rect x="48" y="270" width="168" height="26" rx="13" class="tag-mint"/>
   <text x="64" y="287" class="t-kicker">决策驱动五页排法</text>
-  <text x="232" y="288" class="t-sub">每一页只回答评审最关心的一个问题，五页即可讲透一个重度交互项目</text>
+  <text x="232" y="288" class="t-sub">每一页只回答读者最关心的一个问题，五页即可讲透一个重度交互项目</text>
 
   <!-- 5 cards -->
   <!-- Page 1 -->
@@ -103,7 +103,7 @@
   <text x="962" y="462" class="t-card-body">坦白当前方案尚未解决的局限</text>
   <text x="962" y="486" class="t-card-body">交代如果继续做下一轮测什么</text>
   <text x="962" y="534" class="t-card-muted">诚实交代局限比硬编漂亮转化率</text>
-  <text x="962" y="554" class="t-card-muted">在学院评审眼里可信得多</text>
+  <text x="962" y="554" class="t-card-muted">在招生老师眼里可信得多</text>
 
   <text x="48" y="628" class="t-foot">1% Design Lab 整理制图 · 综合 Nielsen Norman Group 招聘调研及 NUS MDes、TU Delft DfI、米兰理工 2027 申请规范</text>
 </svg>

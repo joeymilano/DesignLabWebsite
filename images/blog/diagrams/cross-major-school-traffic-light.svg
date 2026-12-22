@@ -46,7 +46,7 @@
   <!-- Right column: Real verified cross-major pathways -->
   <rect x="624" y="140" width="528" height="476" rx="14" class="panel"/>
   <text x="648" y="172" class="kicker">VERIFIED PIVOT PATHS · 站内跨专业真实获录嫁接样本</text>
-  <text x="648" y="198" class="muted">保留原专业的知识壁垒，往往比抹掉履历去模仿科班生更容易打动评审</text>
+  <text x="648" y="198" class="muted">保留原专业的知识壁垒，往往比抹掉履历去模仿科班生更容易打动老师</text>
 
   <rect x="648" y="216" width="480" height="72" rx="10" class="panel"/>
   <text x="666" y="242" class="title">计算机 / 物联网工程 → HCI 与沉浸式技术（VR/AR）</text>
