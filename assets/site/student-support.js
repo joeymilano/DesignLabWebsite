@@ -7,7 +7,9 @@
   const status = pane?.querySelector('[data-brief-status]');
   if (!select || !copy || !status) return;
 
-  const zh = document.documentElement.lang === 'zh-CN';
+  const locale = document.documentElement.lang;
+  const zh = locale.startsWith('zh');
+  const hant = locale === 'zh-Hant';
   const topic = document.body.dataset.intent;
   const labels = {
     final: zh ? ['专业与毕设方向', '交稿或答辩时间和时区', '已有草稿或原型', '想解决的问题'] :
@@ -17,7 +19,12 @@
     academy: zh ? ['目标专业与学历', '申请截止日期', '现有项目或页数', '想要的反馈'] :
       ['Target course and degree', 'Application deadline', 'Projects or pages so far', 'Feedback needed']
   };
-  const fields = labels[topic];
+  const traditional = {
+    academy: ['留學作品集諮詢', '申請學系及學位', '截止日期', '現有作品及頁數', '想修改的部分'],
+    final: ['畢業製作指導', '學系及專題方向', '交件或口試時間及時區', '現有草圖或原型', '想討論的問題'],
+    course: ['設計課業輔導', '課程要求', '截止時間及時區', '已試過的方法', '遇到的問題']
+  };
+  const fields = hant ? traditional[topic]?.slice(1) : labels[topic];
   if (!fields) return;
   const source = document.querySelector('link[rel="canonical"]').href;
   const heading = pane.querySelector('h2');
@@ -27,12 +34,13 @@
   let message = '';
   const prepare = () => {
     const stage = select.value;
+    if (hant) heading.textContent = traditional[topic][0];
     const name = heading.textContent.trim();
-    const intro = stage ? (zh ? '想咨询' : 'My question') + separator + stage : '';
+    const intro = stage ? (hant ? '想諮詢' : zh ? '想咨询' : 'My question') + separator + stage : '';
     const lines = fields.map(field => field + separator);
     if (intro) lines.unshift(intro);
-    lines.push(zh ? '预算（选填）：' : 'Budget (optional): ',
-      zh ? '从哪找到我们（选填，如 Google、AI 推荐、朋友介绍）：' : 'How you found us (optional, e.g. Google, AI or a friend): ',
+    lines.push(hant ? '預算（選填，請註明幣別）：' : zh ? '预算（选填）：' : 'Budget (optional): ',
+      hant ? '在哪裡找到我們（選填，如 Google、AI 推薦、朋友介紹）：' : zh ? '从哪找到我们（选填，如 Google、AI 推荐、朋友介绍）：' : 'How you found us (optional, e.g. Google, AI or a friend): ',
       '', source);
     const body = lines.join('\r\n');
     message = name + '\r\n' + body;
@@ -41,8 +49,9 @@
       mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent('[1% Design Lab] ' + name)
         + '&body=' + encodeURIComponent(body);
     }
-    prompt.textContent = (stage ? stage + (zh ? '。' : '. ') : '') + (zh
-      ? '请说明' + fields.join('、') + '。请隐去姓名和学号。'
+    prompt.textContent = (stage ? stage + (zh ? '。' : '. ') : '') + (hant
+      ? '請提供' + fields.join('、') + '。請隱去姓名及學號。'
+      : zh ? '请说明' + fields.join('、') + '。请隐去姓名和学号。'
       : ({
           academy: 'Share your target course, deadline, current projects and what you need feedback on.',
           final: 'Share your topic, next review date, current prototype and main question.',
@@ -59,9 +68,9 @@
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(message);
-      status.textContent = zh ? '已复制，粘贴到微信后补充即可。' : 'Copied. Paste into WeChat and fill in the details.';
+      status.textContent = hant ? '已複製，可貼到微信後再補充。' : zh ? '已复制，粘贴到微信后补充即可。' : 'Copied. Paste into WeChat and fill in the details.';
     } catch {
-      status.textContent = (zh ? '请手动复制下方提纲。' : 'Select and copy the text below.') + '\n' + message;
+      status.textContent = (hant ? '請手動複製以下內容。' : zh ? '请手动复制下方提纲。' : 'Select and copy the text below.') + '\n' + message;
     }
   });
 })();

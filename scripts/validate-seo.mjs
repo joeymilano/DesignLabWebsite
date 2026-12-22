@@ -137,12 +137,22 @@ for (const url of sitemapUrls) {
 for (const [url, { source, relative }] of pages) {
   const alternates = [...source.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)];
   const language = source.match(/<html lang="([^"]+)"/i)?.[1];
-  const expectedLanguage = new URL(url).pathname.startsWith('/en/') ? 'en' : 'zh-CN';
+  const pathName = new URL(url).pathname;
+  const expectedLanguage = pathName.startsWith('/en/') ? 'en' :
+    pathName.startsWith('/zh-hant/') ? 'zh-Hant' : 'zh-CN';
   if (language !== expectedLanguage) errors.push(`${relative}: page language must match its URL`);
   if (!alternates.some(([, lang, href]) => lang === language && href === url)) errors.push(`${relative}: hreflang missing self reference`);
-  const otherLanguage = language === 'en' ? 'zh-CN' : 'en';
-  const otherEdition = alternates.find(([, lang]) => lang === otherLanguage)?.[2];
-  if (!otherEdition) errors.push(`${relative}: missing ${otherLanguage} edition`);
+  const basePath = pathName.replace(/^\/(?:en|zh-hant)\//, '/');
+  const required = [['zh-CN', ''], ['en', '/en']];
+  if (language === 'zh-Hant' || pages.has(origin + '/zh-hant' + basePath)) {
+    required.push(['zh-Hant', '/zh-hant']);
+  }
+  for (const [locale, prefix] of required) {
+    const entries = alternates.filter(([, lang]) => lang === locale);
+    if (entries.length !== 1 || (required.length === 3 && entries[0][2] !== origin + prefix + basePath)) {
+      errors.push(`${relative}: missing or incorrect ${locale} alternate`);
+    }
+  }
   for (const [, lang, href] of alternates) {
     const target = pages.get(href);
     if (!target) { errors.push(`${relative}: hreflang target is not canonical: ${href}`); continue; }
@@ -154,7 +164,9 @@ for (const [url, { source, relative }] of pages) {
     if (target.origin !== origin) continue;
     const base = `${target.origin}${target.pathname}`;
     if (pages.has(base) && target.pathname.startsWith('/en/') !== (language === 'en')) {
-      if (base !== otherEdition || !tag.includes(`hreflang="${otherLanguage}"`)) {
+      const isSwitcher = alternates.some(([, lang, dest]) =>
+        dest === base && lang !== 'x-default' && tag.includes(`hreflang="${lang}"`));
+      if (!isSwitcher) {
         errors.push(`${relative}: ordinary link changes language: ${href}`);
       }
     }
