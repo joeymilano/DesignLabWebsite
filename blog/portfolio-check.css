@@ -1,0 +1,75 @@
+.article-header .back-link { margin-right: 14px; }
+.article-header a[href^="#"] { color: var(--mint); text-underline-offset: 4px; }
+.article-shell [id] { scroll-margin-top: 90px; }
+.article-shell .photo-figure img { height: auto; }
+.article-content .edit-plan {
+    list-style: none;
+    margin: 24px 0 32px;
+    counter-reset: slot;
+    border-top: 1px solid var(--border-subtle);
+}
+.edit-plan li {
+    counter-increment: slot;
+    display: grid;
+    grid-template-columns: 2.2em minmax(0,1fr);
+    gap: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 13px 0;
+    margin: 0;
+    line-height: 1.65;
+}
+.edit-plan li::before {
+    content: counter(slot, decimal-leading-zero);
+    color: var(--mint);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .03em;
+}
+.edit-plan li.study::before, .edit-plan li.study strong { color: #ffca80; }
+.count-check {
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elev-1);
+    border-radius: 16px;
+    padding: clamp(16px, 4vw, 28px);
+    margin: 20px 0 28px;
+}
+.count-check label {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 5em;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.count-check input {
+    padding: 9px;
+    width: 100%;
+    background: var(--bg-base);
+    border: 1px solid #76767b;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 16px;
+    color: inherit;
+    color-scheme: dark;
+}
+.count-check input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.count-check output {
+    display: block;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 16px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+    color: #ffca80;
+}
+.count-check output[data-ok="true"] { color: var(--mint); }
+.article-shell h1, .article-shell h2 { text-wrap: balance; }
+.study-figure { margin: 28px 0; }
+.study-figure > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(8px, 2vw, 16px);
+}
+.study-figure svg { display: block; width: 100%; border-radius: 8px; }
+.study-figure span { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; }
+.study-figure figcaption { margin-top: 6px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
