@@ -35,27 +35,36 @@
     }
     </script>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "作品集设计一般多少钱？",
-          "acceptedAnswer": { "@type": "Answer", "text": "作品集设计的费用主要看服务类型。单项目辅导通常4000-8000元/项目；完整作品集（4-5个项目）通常15000-40000元；全包（从零到成品+文书+申请）通常30000-80000元。费用还取决于目标院校层级、专业方向和时间紧迫程度。大型机构通常5-15万，小工作室通常是大机构的1/3-1/2。" }
-        },
-        {
-          "@type": "Question",
-          "name": "作品集设计费用受什么因素影响？",
-          "acceptedAnswer": { "@type": "Answer", "text": "主要影响因素有5个。1）目标院校层级（QS 前 50要求更高，费用相应更高）；2）专业方向（建筑出图量大费用高，视觉/平面相对低）；3）当前基础（零基础转专业工作量更大）；4）时间紧迫度（加急需要密集排期，费用上浮）；5）服务模式（纯辅导vs全包差异3-5倍）。" }
-        },
-        {
-          "@type": "Question",
-          "name": "怎么判断作品集报价是否合理？",
-          "acceptedAnswer": { "@type": "Answer", "text": "主要看三个指标。1）导师1对1小时数÷总费用=每小时实际费用（合理范围200-600元/小时）；2）有没有隐藏费用（材料费、修改费、加急费）；3）同等服务在市场上的价格区间。本计算器基于6000+案例数据给出市场均价参考。" }
-        }
-      ]
+      "@type": "Question",
+      "name": "计算器显示的是正式报价吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这里估算的是预算范围。目标院校、专业、现有作品、剩余时间和辅导方式都会影响估算。询价时请注明项目数量、希望获得几轮反馈和截止日期，最终以书面报价为准。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "三种辅导有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "项目评审侧重选稿和修改顺序，技术答疑针对排版、建模或渲染的具体难点，全程申请指导覆盖选校、作品反馈和面试练习。三种方式都由申请者本人完成调研、创作和修改。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎样比较两份按小时计费的报价？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每小时辅导费＝辅导总费用 ÷ 一对一辅导总小时数。比如 8 小时共 2,400 元，平均每小时 300 元。先扣除材料费等非辅导项目，再比较反馈次数和加急费用。"
+      }
     }
+  ]
+}
     </script>
     <script type="application/ld+json">
     {
@@ -79,7 +88,7 @@
 
     <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
     <link href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/tools/portfolio-calculator.css">
+    <link rel="stylesheet" href="/tools/portfolio-calculator.css?v=20261224">
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
@@ -209,16 +218,16 @@
             <h2 class="step-question">你需要什么类型的服务？</h2>
             <div class="options" data-step="5">
                 <div class="option" data-value="guidance">
-                    <div class="option-title">纯辅导（导师指导，自己执行）</div>
-                    <div class="option-desc">适合能自己推进、只需要有人把握方向的学员</div>
+                    <div class="option-title">项目评审</div>
+                    <div class="option-desc">我有初稿，想请导师帮我判断先改哪几页。</div>
                 </div>
                 <div class="option" data-value="hybrid">
-                    <div class="option-title">辅导 + 部分代做</div>
-                    <div class="option-desc">核心思路自己做，技术执行（排版/建模/渲染）导师帮忙</div>
+                    <div class="option-title">技术答疑</div>
+                    <div class="option-desc">我自己做排版、建模或渲染，需要导师讲解卡住的步骤。</div>
                 </div>
                 <div class="option" data-value="full">
-                    <div class="option-title">全包（从策略到成品）</div>
-                    <div class="option-desc">适合时间很紧，或者跨专业幅度大的情况</div>
+                    <div class="option-title">全程申请指导</div>
+                    <div class="option-desc">我自己完成作品，希望从选校、项目修改到面试都有导师反馈。</div>
                 </div>
             </div>
         </div>
@@ -233,7 +242,7 @@
                 <div class="result-value" id="resultMarketPrice">-</div>
                 <div class="result-grid">
                     <div class="result-item">
-                        <div class="result-label">1% Design Lab 价格</div>
+                        <div class="result-label">1% Design Lab 费用估算</div>
                         <div class="result-value" id="resultOurPrice">-</div>
                     </div>
                     <div class="result-item">
@@ -270,10 +279,16 @@
             <button class="btn-reset" onclick="resetCalculator()">重新计算</button>
         </div>
 
+        <section class="estimate-help">
+            <h2>如何看懂预算</h2>
+            <details><summary>计算器显示的是正式报价吗？</summary><p>这里估算的是预算范围。目标院校、专业、现有作品、剩余时间和辅导方式都会影响估算。询价时请注明项目数量、希望获得几轮反馈和截止日期，最终以书面报价为准。</p></details>
+            <details><summary>三种辅导有什么区别？</summary><p>项目评审侧重选稿和修改顺序，技术答疑针对排版、建模或渲染的具体难点，全程申请指导覆盖选校、作品反馈和面试练习。三种方式都由申请者本人完成调研、创作和修改。</p></details>
+            <details><summary>怎样比较两份按小时计费的报价？</summary><p>每小时辅导费＝辅导总费用 ÷ 一对一辅导总小时数。比如 8 小时共 2,400 元，平均每小时 300 元。先扣除材料费等非辅导项目，再比较反馈次数和加急费用。</p></details>
+        </section>
         <footer class="tool-footer"><p>数据基于6000+案例统计，仅供参考</p></footer>
     </div>
 
-    <script src="/tools/portfolio-calculator.js"></script>
+    <script src="/tools/portfolio-calculator.js?v=20261224"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){

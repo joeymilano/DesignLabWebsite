@@ -131,11 +131,11 @@ function calculateEstimate(tier, major, level, timeline, service) {
     if (timeline === 'urgent' && level === 'zero') {
         note = toolText("时间很紧加上零基础，难度很高，建议找有经验的导师带。项目要做取舍，3个做扎实的项目好过5个平庸的。", "Starting from scratch on a tight schedule is demanding. Ask an experienced mentor for help choosing a manageable scope. Aim to finish three strong projects.");
     } else if (tier === 'top50' && service === 'guidance') {
-        note = toolText("冲前 50院校只报纯辅导也有机会，前提是你执行力够，每周能投入20+小时。", "Coaching alone can work for a top-50 application if you can spend over 20 hours a week on your projects.");
+        note = toolText("申请排名前 50 的院校，建议带上课程要求和项目草稿参加评审，给自己留足修改时间。", "Bring the course criteria and a draft to your review. Leave time to make the revisions yourself.");
     } else if (service === 'full') {
-        note = toolText("全包服务适合时间紧迫的情况。但好的作品集需要有你自己的思考，完全代做的部分在面试环节可能被看出来。", "Full support can help on a tight schedule. Keep a record of your own reasoning so that you can explain your decisions in an interview.");
+        note = toolText("把各校要求和截止日期列在一起，与导师约好反馈时间。调研、创作和修改都由你本人完成，面试时可以用草稿解释你的选择。", "Set review dates with your mentor for each course. Do the research and revisions yourself and keep drafts to explain your decisions at interview.");
     } else {
-        note = toolText("费用仅供参考，实际取决于你选的具体机构/导师。判断报价时算一下导师1对1小时数 ÷ 总费用，看每小时的实际费用。", "Fees vary by mentor or studio. Divide the total fee by the number of one-to-one mentoring hours to compare hourly costs.");
+        note = toolText("费用仅供参考。每小时辅导费＝辅导总费用 ÷ 一对一辅导总小时数。比较前请先扣除材料费等非辅导项目。", "Fees vary by mentor or studio. Divide the total fee by the number of one-to-one mentoring hours to compare hourly costs.");
     }
 
     // Timeline plan
@@ -148,7 +148,14 @@ function calculateEstimate(tier, major, level, timeline, service) {
             { month: toolText("第8-10周", "Weeks 8–10"), task: toolText("完成项目3，有时间再加一个快项目4", "Finish project three and add a short fourth project if time permits.") },
             { month: toolText("第11-12周", "Weeks 11–12"), task: toolText("统一排版并定稿，提交", "Finalize the layout, proofread and submit.") }
         ];
-    } else if (timeMonths <= 5) {
+    } else if (timeMonths === 4) {
+        timelinePlan = [
+            { month: toolText("第1月", "Month 1"), task: toolText("核对课程要求，选出能继续打磨的项目", "Check course requirements and shortlist existing work.") },
+            { month: toolText("第2月", "Month 2"), task: toolText("修改核心项目，补拍模型和测试过程", "Revise the main projects and document models and tests.") },
+            { month: toolText("第3月", "Month 3"), task: toolText("补齐其余项目，整理过程图，完成排版初稿", "Finish the remaining work, edit process images and draft the layout.") },
+            { month: toolText("第4月", "Month 4"), task: toolText("排版定稿、校对并提交，留出上传时间", "Finalise the layout, proofread and submit with time to spare.") }
+        ];
+    } else if (timeMonths === 5) {
         timelinePlan = [
             { month: toolText("第1月", "Month 1"), task: toolText("做完选校分析和项目规划，盘点手头素材", "Research schools, plan projects and review existing material.") },
             { month: toolText("第2月", "Month 2"), task: toolText("完成核心项目1", "Complete the first core project.") },

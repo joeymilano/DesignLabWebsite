@@ -78,3 +78,9 @@ body{font-family:var(--sans);color:var(--text-primary);line-height:1.7;backgroun
     .result-grid{grid-template-columns:1fr}
     .result-card{padding:20px}
 }
+
+.estimate-help{margin:36px 0 24px;color:inherit;text-align:left}
+.estimate-help h2{font-size:18px;margin:0 0 12px}
+.estimate-help details{border-top:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent)}
+.estimate-help summary{padding:14px 0;cursor:pointer;font-size:15px;font-weight:600}
+.estimate-help p{font-size:14px;line-height:1.8;padding-bottom:16px}
