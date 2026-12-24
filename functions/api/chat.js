@@ -71,11 +71,13 @@ export async function onRequestPost({ request, env }) {
     return Response.json({ error: 'payload too large' }, { status: 413, headers: h });
   }
 
+  // Accept a raw key or the same value pasted with an Authorization prefix.
+  const apiKey = env.GLM_KEY.trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '').trim();
   const upstream = await fetch('https://open.bigmodel.cn/api/paas/v4/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + env.GLM_KEY
+      'Authorization': 'Bearer ' + apiKey
     },
     body: JSON.stringify({
       model,
