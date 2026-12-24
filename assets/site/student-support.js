@@ -44,10 +44,15 @@
     const production = (result || select.selectedOptions[0])?.hasAttribute('data-production');
     const fields = production ? productionFields : defaultFields;
     if (production) {
-      heading.textContent = hant ? '作品集製作詢價' : zh ? '作品集制作询价' : 'Portfolio production quote';
+      const names = {
+        academy: ['作品集制作询价', '作品集製作詢價', 'Portfolio production quote'],
+        final: ['毕业设计制作询价', '畢業專題製作詢價', 'Final project production quote'],
+        course: ['课程作业制作询价', '課業製作詢價', 'Coursework production quote']
+      };
+      heading.textContent = names[topic][hant ? 1 : zh ? 0 : 2];
     } else if (hant) heading.textContent = traditional[topic][0];
     const name = heading.textContent.trim();
-    const intro = stage ? (hant ? '想諮詢' : zh ? '想咨询' : topic === 'academy' ? 'Service' : 'My question') + separator + stage : '';
+    const intro = stage ? (hant ? '想諮詢' : zh ? '想咨询' : (production || topic === 'academy') ? 'Service' : 'My question') + separator + stage : '';
     const lines = fields.map(field => field + separator);
     if (intro) lines.unshift(intro);
     lines.push(hant ? '預算（選填，請註明幣別）：' : zh ? '预算（选填）：' : 'Budget (optional): ',
@@ -63,13 +68,11 @@
     prompt.textContent = (stage ? stage + (zh ? '。' : '. ') : '') + (hant
       ? '請提供' + fields.join('、') + '。請隱去姓名及學號。'
       : zh ? '请说明' + fields.join('、') + '。请隐去姓名和学号。'
-      : ({
-          academy: production
-            ? 'Share the brief, any available material, the files you need and the deadline.'
-            : 'Share your target course, deadline, current projects and what you need feedback on.',
+      : (production ? 'Share the brief, any available material, the files you need and the deadline.' : {
+          academy: 'Share your target course, deadline, current projects and what you need feedback on.',
           final: 'Share your topic, next review date, current prototype and main question.',
           course: 'Share the brief, your deadline, what you tried and where you got stuck.'
-        })[topic] + ' Omit names and student IDs.');
+        }[topic]) + ' Omit names and student IDs.');
     if (!copy || !status) return;
     copy.hidden = false;
     copy.textContent = initialText;
