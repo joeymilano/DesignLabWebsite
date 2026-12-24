@@ -29,7 +29,7 @@
   if (!defaultFields) return;
   const productionFields = hant
     ? ['用途與規格', '現有素材', '委託項目及交付格式', '交件日期']
-    : zh ? ['用途与要求', '已有素材', '代做内容和交付格式', '截止日期']
+    : zh ? ['用途与要求', '已有素材', '委托内容和交付格式', '截止日期']
          : ['Brief and intended use', 'Available material', 'Deliverables and file formats', 'Deadline'];
   const source = document.querySelector('link[rel="canonical"]').href;
   const heading = pane.querySelector('h2');
@@ -45,7 +45,7 @@
     const fields = production ? productionFields : defaultFields;
     if (production) {
       const names = {
-        academy: ['作品集制作询价', '作品集製作詢價', 'Portfolio production quote'],
+        academy: ['作品集设计询价', '作品集設計詢價', 'Portfolio design quote'],
         final: ['毕业设计制作询价', '畢業專題製作詢價', 'Final project production quote'],
         course: ['课程作业制作询价', '課業製作詢價', 'Coursework production quote']
       };

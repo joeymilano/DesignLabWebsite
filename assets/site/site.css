@@ -102,7 +102,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-enquiries{display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:12px}
 .hero-enquiries a{display:inline-flex;align-items:center;gap:8px;min-height:42px;font-size:14px;font-weight:500;color:var(--fg);white-space:nowrap}
 .hero-enquiries a:hover,.hero-enquiries a:focus-visible{text-decoration:underline;text-underline-offset:5px}
-.hero-row .lead{max-width:19em;justify-self:end;padding-bottom:.9em;font-size:clamp(15px,1.2vw,19px)}
+.hero-row .lead{max-width:23em;justify-self:end;padding-bottom:.9em;font-size:clamp(15px,1.2vw,19px);text-wrap:pretty}
+.hero-row strong a{white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:.24em}
+.hero-row strong a:is(:hover,:focus-visible){text-decoration-color:var(--academy)}
 .doors{display:flex;flex:1 0 auto;min-height:400px;border-top:1px solid var(--line)}
 .door{position:relative;flex:1 1 0;overflow:hidden;isolation:isolate;transition:flex-grow .9s var(--ease);display:flex;flex-direction:column;justify-content:space-between;padding:26px var(--pad) 30px;min-width:0}
 .door+.door{border-left:1px solid var(--line)}
@@ -269,6 +271,56 @@ h1,h2,h3{text-wrap:balance}
 .sub-hero-g .stat-row{grid-column:1/-1;margin-top:clamp(48px,6vw,88px);padding-top:28px;border-top:1px solid var(--line)}
 .caps{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 
+/* Academy service directory */
+.academy-intro{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.academy-intro .display{font-size:clamp(48px,7.5vw,120px)}
+:lang(en) .academy-intro .display{font-size:clamp(42px,6.3vw,100px)}
+.academy-intro .lead{margin:28px 0;max-width:26em;text-wrap:pretty}
+.academy-actions,.academy-more nav{display:flex;gap:12px;flex-wrap:wrap}
+.academy-index{border-top:1px solid var(--line-2)}
+.academy-index a{display:grid;grid-template-columns:2em 1fr auto;gap:12px;align-items:center;padding:clamp(13px,1.3vw,22px) 0;border-bottom:1px solid var(--line-2);font-size:clamp(21px,2.1vw,32px);line-height:1.25;letter-spacing:-.02em}
+.academy-index small{display:block;font-size:15px;color:var(--fg-2);letter-spacing:0;margin-top:5px;line-height:1.4}
+.academy-index .mono{color:var(--fg-2)}
+.academy-index .arr{color:var(--academy);transition:transform .3s var(--ease)}
+.academy-index a:is(:hover,:focus-visible) .arr{transform:translateX(-6px)}
+.academy-index a:is(:hover,:focus-visible) .mono{color:var(--academy)}
+.academy-more{margin-top:32px;row-gap:14px}
+.academy-more nav{grid-column:1/-1;gap:0 24px;font-size:15px}
+.academy-more nav a{padding:10px 0}
+.academy-more nav a:hover{color:var(--academy)}
+.academy-more .caps{margin:0}
+.academy-more .stat-row{margin-top:24px}
+.plist details[id] .p-body p{color:var(--fg-2);max-width:40em}
+.plist details:target .row-t{color:var(--academy)}
+@media(max-width:860px){
+  .academy-intro{grid-template-columns:1fr;gap:24px}
+  .academy-intro .display{font-size:clamp(48px,12.5vw,78px)}
+  :lang(en) .academy-intro .display{font-size:clamp(36px,11vw,64px)}
+  .academy-intro .lead{margin:16px 0;font-size:16px}
+  .academy-index a{grid-template-columns:24px 1fr auto;gap:8px;padding:10px 0;font-size:20px}
+  .academy-index small{font-size:14px}
+  .academy-actions .btn{padding-inline:16px;font-size:14px}
+  .academy-more nav{gap:0 16px}
+  .sub-hero:has(.academy-intro){padding-top:calc(var(--hdr) + 20px)}
+  .crumb:has(+.academy-intro){margin-bottom:20px}
+  .crumb:has(+.academy-intro) .crumb-x{display:none}
+}
+@media(max-width:370px){
+  .academy-actions{gap:8px}
+  .academy-actions .btn{padding-inline:12px;gap:6px;font-size:13px}
+  .academy-index a{font-size:18px}
+  .academy-index small{font-size:13px}
+  .plist .p-acts .btn{padding-inline:12px;font-size:13px}
+}
+/* Keep the chat shortcut beside the menu, clear of the service links. */
+@media(max-width:640px){
+  body:has([data-student-topic]) .agent-fab{top:10px;bottom:auto;right:calc(var(--pad) + 50px);height:38px}
+  body:has([data-student-topic]) .hdr.is-hidden~.agent-fab{transform:translateY(-140%)}
+}
+@media(max-width:385px){
+  body:has([data-student-topic]) .wm small{display:none}
+}
+
 /* feature banner (AI MVP) */
 .feature{border:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;overflow:hidden}
 .feature::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 100% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%);pointer-events:none}
@@ -416,6 +468,7 @@ h1,h2,h3{text-wrap:balance}
 .c-x{width:34px;height:34px;border:1px solid var(--line-2);border-radius:50%;font-size:16px;line-height:1}
 .c-body{padding:28px 22px 26px}
 .c-body h2{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-bottom:22px}
+.c-body [data-student-topic]{color-scheme:dark;display:block;width:100%;margin-bottom:22px;padding:10px 12px;font:inherit;color:var(--fg);background:var(--ink-3);border:1px solid var(--line-2);border-radius:4px}
 .c-choices{display:grid;gap:10px}
 .c-choices .pick{flex:none}
 .c-detail{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
@@ -460,7 +513,8 @@ h1,h2,h3{text-wrap:balance}
   .row-t{grid-column:1/-1}
   .index:hover .row{opacity:1}
   .peek{display:none}
-  .mosaic{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:minmax(0,1fr)}
+  .mosaic .tile-cap{flex-wrap:wrap;row-gap:6px}
   .tile,.tile[class*=w]{grid-column:1/-1}
   .tile.push{margin-top:0}
   .people{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -486,6 +540,10 @@ h1,h2,h3{text-wrap:balance}
   .proj-cap h3,.proj-cap p,.proj-cap .label,.proj:not(.big) .proj-cap h3,.proj:not(.big) .proj-cap p,.proj:not(.big) .proj-cap .label{grid-column:1/-1;text-align:left}
   .credits .row{grid-template-columns:1fr}
   .plist summary{grid-template-columns:minmax(0,1fr) auto 30px;gap:6px 16px}
+  .plist summary .row-t{grid-column:auto;overflow-wrap:anywhere}
+  :lang(en) .plist summary .row-t{grid-column:1/3}
+  :lang(en) .plist summary .p-price{grid-row:2;justify-self:start;font-size:16px}
+  :lang(en) .plist summary .p-x{grid-row:1/3;grid-column:3}
   .plist summary .row-n,.plist .p-desc{display:none}
   .plist .p-lead{display:block}
   .p-body{grid-template-columns:1fr}

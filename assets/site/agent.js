@@ -5,19 +5,32 @@
   if (window.__agentInit) return; window.__agentInit = true;
 
   var english = document.documentElement.lang === 'en';
+  var STUDENT_SERVICES = english ? [
+    { k: ['scholarship', 'bursary'], a: 'We help with scholarship applications, from checking eligibility to reviewing your essay and supporting evidence. Send the award link and deadline for a quote.' },
+    { k: ['school application', 'university application', 'admissions'], a: 'We help you choose schools, review statements and application forms, and practise interviews. Which course and intake are you considering?' },
+    { k: ['final project', 'final design project', 'capstone', 'graduation project'], a: 'We can discuss a proposal, make a prototype or exhibition boards, or rehearse a final presentation. Tell us your next review date and what you need for a quote.' },
+    { k: ['coursework', 'assignment', 'homework'], a: 'Coursework tutoring starts at ¥200 for a single question. Share your brief and where you got stuck. Production work is quoted separately.' },
+    { k: ['portfolio design', 'portfolio production', 'produce a portfolio', 'commission a portfolio', 'make my portfolio'], a: 'You can commission layout, modelling, rendering or a complete portfolio. Send your project list, file requirements and deadline for a quote.' }
+  ] : [
+    { k: ['奖学金', '獎學金'], a: '可以帮你申请奖学金。把奖项链接和截止日期发来，我们会核对资格、看是否需要单独申请，再帮你修改文书、整理证明材料，按需要的服务报价。' },
+    { k: ['学校申请', '申请学校', '院校申请', '申学校', '网申', '學校申請'], a: '我们可以帮你选校、修改个人陈述、检查网申表，也可以单独做模拟面试。你想申请哪个专业、哪一年入学？' },
+    { k: ['毕业设计', '毕设', '毕业展', '畢業製作', '畢業設計'], a: '毕业设计可以分阶段约导师，也能委托团队制作模型、原型或展板。发来专业方向、现有进度和下一次评审时间，我们先确认排期和报价。' },
+    { k: ['作业', '课程答疑', '作業', '課業'], a: '作业辅导单项答疑 ¥200 起。发来课程要求和卡住的步骤，导师可以对着文件讲解。需要制作原型、模型或排版，费用另算。' },
+    { k: ['作品集设计', '作品集設計', '代做', '全包', '作品集制作', '作品集製作'], a: '作品集设计可以按页或按项目委托，也可以做整套。排版、建模和渲染都可以单独询价。把现有素材、文件要求和截止时间发来，制作按工作量报价。' }
+  ];
   var KNOWLEDGE = english ? [
-    { k: ['price', 'cost', 'fee', 'budget', 'charge'], a: 'Portfolio mentoring starts at ¥100 for a small brief. Studio projects are quoted by scope. Tell us what you want to make and when you need it.' },
+    { k: ['price', 'cost', 'fee', 'budget', 'charge'], a: 'Small portfolio reviews start at ¥100 and coursework tutoring starts at ¥200. We quote separately for portfolio design, final projects, school and scholarship applications, and studio projects.' },
     { k: ['school', 'apply', 'application', 'background', 'grade'], a: 'School fit depends on your subject, previous work, grades and language qualifications. What do you study, and where would you like to apply?' },
     { k: ['mentor', 'teacher', 'tutor', 'team'], a: 'Joey, Jackie, Xue Xiaosong, Cheng Yue and Jason mentor across product, interaction, architecture, visual design and fashion. We match you with a mentor in your field.' },
     { k: ['app', 'product', 'develop', 'software', 'website'], a: 'Our Product Studio designs and builds apps, websites and AI products. A single-feature AI app can launch in 14 days, depending on the brief. What should yours do?' },
     { k: ['time', 'deadline', 'long', 'month'], a: 'Allow about four to six months for a portfolio. Share your deadlines and what you have already made so a mentor can help you plan.' },
-    { k: ['portfolio', 'design'], a: 'Our Portfolio Academy offers one-to-one mentoring in product, interaction, architecture, visual design and fashion. Which discipline are you applying for?' },
+    { k: ['portfolio', 'design'], a: 'Our Portfolio Academy offers one-to-one mentoring and portfolio design, from a few pages to a complete portfolio. What do you have so far?' },
     { k: ['contact', 'wechat', 'email', 'address', 'where'], a: 'Use the WeChat button below or email super666joey@gmail.com. Our studio is at 668 East Beijing Road in Huangpu, Shanghai.' }
   ] : [
     { k: ['价格', '收费', '多少钱', '费用', '报价', '预算'],
-      a: '两条业务的价格不一样\n\n【作品集学院】\n· 作品集原创设计 ¥100 起\n· 留学生作业辅导 ¥200 起\n· 博士研究计划 ¥100 起\n· 上海线下个展 ¥99.69 起\n· 设计师求职辅导 ¥100 起\n\n【产品工作室】\n· AI 应用开发：14 天上线，按范围报价\n\n起步价对应最小的需求，最终看项目范围和周期，可以先聊聊帮你评估' },
+      a: '作品集小项辅导 ¥100 起，作业单项答疑 ¥200 起。作品集设计、毕业设计、学校申请和奖学金申请按需求报价。\n\n博士研究计划和设计师求职辅导 ¥100 起，上海线下个展 ¥99.69 起。产品设计与开发按项目范围报价。' },
     { k: ['作品集', '留学', '申请', '艺术', 'portfolio'],
-      a: '作品集学院做了 6 年，6,000+ 服务案例，学员拿到过 600+ 份录取通知（RCA、UCL、哥大、宾大、MIT、CMU、米兰理工、代尔夫特等）\n\n覆盖产品、交互、工业、建筑、景观、服装、视觉媒体，也做博士研究计划（RP）和留学生作业辅导\n\n导师一对一推进，不套模板，从你自己的经历里找线索，你想申什么方向？' },
+      a: '作品集可以约导师一对一看稿，也可以找工作室设计几页或整套作品集。我们还接毕业设计、作业辅导、学校申请和奖学金申请。你现在最需要哪一项？' },
     { k: ['导师', '老师', 'joey', '团队', '谁带'],
       a: '核心导师 5 位\n\n· Joey：米兰理工产品设计硕士，交互设计专家，企业产品设计负责人，带过全球 200+ 学员，学员拿过 40+ 份名校录取通知\n· Jackie：格拉斯哥 HCI 博士，辅导博士申请和交互方向\n· 学小嵩：奥斯陆建筑与设计学院，系统设计策略 / 插画 / 3D\n· 程越：马兰欧尼 + 皇家艺术学院，服装 / 平面 / 动态\n· Jason：UC Berkeley 建筑硕士，建筑 / 景观 / 城市设计\n\n每位学员按专业方向匹配导师，一对一推进' },
     { k: ['产品', '开发', '网站', 'app', 'mvp', '全栈', '外包', '做软件'],
@@ -32,6 +45,7 @@
       a: '1% Design Lab · 梦想管理局，上海光有序科技有限公司旗下的设计与创意技术品牌\n\n一个团队做两件事，作品集学院帮申请者做作品集，产品工作室帮创业者把产品做上线\n\n办公室在外滩旁边，黄浦区北京东路 668 号裙楼 黄浦汇数智心城' }
   ];
 
+  KNOWLEDGE = STUDENT_SERVICES.concat(KNOWLEDGE);
   var SYS = english ? [
     'You are Meng, the assistant at 1% Design Lab in Shanghai. Answer in English. Be brief and conversational.',
     'Use the studio facts below. If you are unsure, invite the visitor to talk with the team on WeChat. Never invent prices, offers or guarantees.',
@@ -39,14 +53,15 @@
   ].join('\n') : [
     '你是「小梦」，1% Design Lab（梦想管理局）官网的 AI 助手，上海的设计与工程团队，两条业务，作品集学院（艺术设计留学作品集辅导，6 年经验，6000+ 案例，学员拿到过 600+ 份录取通知）和产品工作室（AI 应用开发、产品设计全栈开发、品牌 VI、工业 3D）。',
     '导师：Joey（创始人，米兰理工产品设计硕士，交互设计专家，企业产品设计负责人，全球带过 200+ 学员、学员拿过 40+ 份名校录取通知）；Jackie（格拉斯哥大学 HCI 博士）；学小嵩（奥斯陆建筑与设计学院）；程越（马兰欧尼 + 皇家艺术学院）；Jason（UC Berkeley 建筑硕士）。',
-    '服务价格：作品集原创设计 ¥100 起、留学生作业辅导 ¥200 起、博士研究计划 ¥100 起、线下个展 ¥99.69 起、设计师求职辅导 ¥100 起。AI 应用开发最快 14 天上线。起步价对应最小规模需求。',
+    ...STUDENT_SERVICES.map(function (entry) { return entry.a; }),
+    '学校申请和奖学金申请按需求报价，不承诺录取或获奖。作品集小项辅导 ¥100 起，制作另行报价。博士研究计划 ¥100 起、线下个展 ¥99.69 起、设计师求职辅导 ¥100 起。AI 应用开发最快 14 天上线。起步价对应最小规模需求。',
     '联系方式：微信扫码咨询（引导用户点「微信咨询」按钮或右下角聊聊按钮）、淘宝店铺、super666joey@gmail.com。地址：上海市黄浦区北京东路 668 号裙楼 黄浦汇数智心城。',
     '风格要求：像懂设计的朋友聊天，回答简短直接（3 句以内最佳，列表可用），口语化，中文回答，不用句号结尾，不用或最多用一个 emoji。不用破折号，不写“不是……而是……”，不写三句以上的排比，不用“顶尖”“深度”“赋能”“打造”这类词，不知道就诚实说不知道并引导加微信细聊。不要编造价格、案例或承诺。'
   ].join('\n');
 
-  var WELCOME = english ? 'Hi, I’m Meng. Ask me about building a portfolio, working with the studio or planning your timeline.' : '你好呀，我是小梦，梦想管理局的 AI 助手\n\n作品集辅导、做个产品、价格、时间线……什么都可以问我';
+  var WELCOME = english ? 'Hi, I’m Meng. Ask me about portfolio design, final projects, coursework, school and scholarship applications, or building a product.' : '你好，我是小梦。想咨询作品集设计、毕业设计、作业辅导、学校申请、奖学金申请，或是找工作室做产品？';
 
-  var CHIPS = english ? ['What does portfolio mentoring cost?', 'Which schools fit my background?', 'How long does an AI product take?'] : ['作品集辅导怎么收费', '我的背景能申哪些学校', '做个 AI 产品要多久'];
+  var CHIPS = english ? ['How much is portfolio design?', 'Can you help with scholarships?', 'How long does an AI product take?'] : ['作品集设计怎么收费', '能帮我申请奖学金吗', '做个 AI 产品要多久'];
 
   var $ = function (t) { return document.createElement(t); };
   var state = { open: false, busy: false, history: [], puterTried: false };

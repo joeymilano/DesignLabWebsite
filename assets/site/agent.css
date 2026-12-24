@@ -39,7 +39,8 @@
 .agent-wx:hover{color:var(--fg-2,#B4B4AC);border-color:#3A3A36}
 @media (max-width:640px){
   .agent-panel{right:8px;left:8px;bottom:8px;width:auto;height:min(560px,calc(100dvh - 24px))}
-  .agent-fab{right:14px;bottom:14px}
+  .agent-fab{right:14px;bottom:14px;height:44px;padding-inline:12px;gap:6px;font-size:13px}
+  .agent-fab .agent-dots{width:16px;height:16px}
 }
 @media (prefers-reduced-motion:reduce){
   .agent-fab,.agent-panel,.agent-send{transition:none}

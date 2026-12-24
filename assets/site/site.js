@@ -192,6 +192,20 @@
     });
   }
 
+  /* Show the service selected from another page or the Academy directory. */
+  if ($('.plist details[id]')) {
+    const openService = hash => {
+      const row = document.getElementById(hash.slice(1));
+      if (row?.matches('.plist details')) row.open = true;
+    };
+    openService(location.hash);
+    addEventListener('hashchange', () => openService(location.hash));
+    // A second click after closing the same row won't fire hashchange.
+    $$('a[href*="#"]').forEach(a => a.addEventListener('click', () => {
+      if (a.pathname === location.pathname && a.origin === location.origin) openService(a.hash);
+    }));
+  }
+
   /* Consult dialog */
   const dlg = $('#consult');
   if (dlg) {
@@ -199,9 +213,14 @@
     const go = pane => panes.forEach(p => { p.hidden = p.dataset.pane !== pane; });
     const pageBiz = document.body.dataset.biz;
     const zh = root.lang.startsWith('zh');
+    const studentTopic = $('[data-student-topic]', dlg);
     // Use only a fixed service label and the public canonical. Never include search parameters or form input.
     const topics = {
       studio: ['项目委托', 'Project brief'],
+      students: ['学生服务咨询', 'Student enquiries'],
+      production: ['作品集设计询价', 'Portfolio design quote'],
+      school: ['学校申请咨询', 'School applications'],
+      scholarship: ['奖学金申请咨询', 'Scholarship applications'],
       academy: ['留学作品集咨询', 'Portfolio mentoring'],
       ai: ['AI 应用开发询价', 'AI app quote'],
       industrial: ['工业设计询价', 'Industrial design quote'],
@@ -210,28 +229,40 @@
       interaction: ['交互作品集咨询', 'UX portfolio review'],
       product: ['工业设计作品集咨询', 'Product design portfolio review'],
       phd: ['博士研究计划咨询', 'PhD proposal mentoring'],
-      course: ['课程作业咨询', 'Coursework support'],
+      course: ['作业辅导咨询', 'Coursework tutoring'],
       final: ['毕业设计咨询', 'Final project support']
+    };
+    const briefs = {
+      studio: ['产品和使用人群 / 现有进度 / 希望交付什么 / 目标日期 / 预算（选填）',
+               'Product and users / Current stage / Deliverables / Target date / Budget (optional)'],
+      students: ['需要的服务 / 已有材料 / 截止日期',
+                 'Requested service / Available materials / Deadline'],
+      production: ['作品集用途 / 现有素材 / 设计需求和文件格式 / 交付日期',
+                   'Intended use / Available material / Pages or projects to produce / File formats / Deadline'],
+      school: ['目标院校和专业 / 申请学位 / 需要协助的环节 / 申请截止日期',
+               'Target schools and courses / Degree level / Help needed / Application deadline'],
+      scholarship: ['奖学金名称或链接 / 目标院校 / 已有申请材料 / 截止日期',
+                    'Scholarship name or link / Target school / Application materials so far / Deadline'],
+      final: ['毕设方向 / 当前阶段 / 需要的帮助 / 评审或答辩日期',
+              'Project topic / Current stage / Help needed / Review or defence date'],
+      course: ['专业与课程要求 / 已完成的部分 / 需要的帮助 / 截止日期',
+               'Discipline and brief / Progress / What I need help with / Deadline'],
+      academy: ['目标院校和专业 / 申请阶段 / 已有材料 / 想解决的问题 / 截止日期',
+                'Target course and school / Degree level / Work so far / Main question / Deadline']
     };
     let intent;
     const prepare = (biz, topic) => {
       intent = biz;
       if (!['studio', 'academy'].includes(biz)) return;
       if (Object.prototype.hasOwnProperty.call(topics, topic)) intent = topic;
+      else if (biz === 'academy' && studentTopic) intent = 'students';
+      if (biz === 'academy' && studentTopic) studentTopic.value = intent;
       const pane = panes.find(p => p.dataset.pane === biz);
       const mail = pane && $('.c-links a[href^="mailto:"]', pane);
       if (!mail) return;
-      const isCourse = intent === 'course' || intent === 'final';
       const heading = $('h2', pane);
       if (heading) heading.textContent = topics[intent][zh ? 0 : 1];
-      const questions = biz === 'studio'
-        ? ['产品和使用人群 / 现有进度 / 希望交付什么 / 目标日期 / 预算（选填）',
-           'Product and users / Current stage / Deliverables / Target date / Budget (optional)']
-        : isCourse
-          ? ['专业与课程要求 / 已完成的部分 / 需要的帮助 / 截止日期',
-             'Discipline and brief / Progress / What I need help with / Deadline']
-          : ['目标院校和专业 / 申请阶段 / 已有材料 / 想解决的问题 / 截止日期',
-             'Target course and school / Degree level / Work so far / Main question / Deadline'];
+      const questions = briefs[intent] || briefs[biz];
       const fields = questions[zh ? 0 : 1].split(' / ');
       const prompt = $('.c-detail p', pane);
       if (prompt) prompt.textContent = zh
@@ -245,6 +276,7 @@
       mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(lines.join('\r\n'));
     };
+    studentTopic?.addEventListener('change', () => prepare('academy', studentTopic.value));
     const contactContext = biz => ({
       biz,
       service_intent: intent || biz,
