@@ -350,6 +350,25 @@
       shopCTA.replaceWith(channels('cta'));
     }
 
+    // A different tab owns the Taobao session. Offer the existing store route
+    // on return without guessing whether the visitor signed in or sent a message.
+    const shop = $('a[data-label="taobao-shop"]');
+    const offerShop = row => {
+      if (!shop || row.nextElementSibling?.classList.contains('contact-shop')) return;
+      const link = document.createElement('a');
+      link.className = 'contact-shop';
+      link.href = shop.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.dataset.label = 'taobao-shop-fallback';
+      link.textContent = ({
+        'zh-CN': '没打开对话？进店点「客服」找暖阳 ↗',
+        'zh-Hant': '未開啟對話？進店點「客服」找暖陽 ↗',
+        es: '¿No se abrió el chat? Contacta con la tienda ↗'
+      })[root.lang] || 'Chat didn’t open? Contact us in the shop ↗';
+      row.after(link);
+    };
+
     // The same QR opens directly from the homepage, assistant and dialog.
     // A separate modal preserves the service selection and any prepared brief.
     const qr = document.createElement('dialog');
@@ -364,7 +383,8 @@
     document.addEventListener('click', event => {
       const action = event.target.closest('.contact-actions a, .contact-actions button');
       if (!action) return;
-      const from = action.closest('[data-contact]').dataset.contact;
+      const row = action.closest('[data-contact]');
+      const from = row.dataset.contact;
       const biz = from === 'dialog' ? panes.find(p => !p.hidden)?.dataset.pane : pageBiz;
       const channel = action.dataset.label || 'wechat';
       track('consult_channel_clicked', {
@@ -372,6 +392,7 @@
         service_intent: from === 'dialog' ? intent || biz : document.body.dataset.intent || biz
       });
       if (action.hasAttribute('data-wechat')) qr.showModal();
+      if (channel === 'taobao-chat') offerShop(row);
     });
     $$('[data-consult]').forEach(b => b.addEventListener('click', e => {
       e.preventDefault();

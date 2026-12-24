@@ -97,3 +97,21 @@
   html[lang="es"] .contact-actions a svg { display: none }
 }
 .sub-hero-g .acts > .contact-actions { margin-top: 0 }
+.contact-actions + a.contact-shop {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #efb59a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #996b55;
+  text-wrap: pretty;
+}
+:is(.consult, .agent-foot) .contact-actions + .contact-shop { justify-content: center; padding: 5px 16px 0 }
+:is(.acts, .cta-btns) .contact-actions + .contact-shop { flex-basis: 100%; justify-content: flex-end }
+@media (max-width:860px) {
+  :is(.acts, .cta-btns) .contact-actions + .contact-shop { justify-content: flex-start }
+}
