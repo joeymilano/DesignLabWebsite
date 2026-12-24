@@ -44,15 +44,15 @@
       "name": "计算器显示的是正式报价吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "这里估算的是预算范围。目标院校、专业、现有作品、剩余时间和辅导方式都会影响估算。询价时请注明项目数量、希望获得几轮反馈和截止日期，最终以书面报价为准。"
+        "text": "这里显示的是预算区间。询价时请说明用途、已有素材、要交付的文件、修改轮次和截止日期，最终以书面报价为准。"
       }
     },
     {
       "@type": "Question",
-      "name": "三种辅导有什么区别？",
+      "name": "可以只代做一部分，或者整套全包吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "项目评审侧重选稿和修改顺序，技术答疑针对排版、建模或渲染的具体难点，全程申请指导覆盖选校、作品反馈和面试练习。三种方式都由申请者本人完成调研、创作和修改。"
+        "text": "可以。只想听修改建议或解决技术问题，可以选一对一辅导。排版、建模、渲染等环节可以单独委托，也可以整套全包，从策划到成品交付。用于院校申请时，请附上课程要求，方便确认可委托的内容和署名方式。"
       }
     },
     {
@@ -218,23 +218,23 @@
             <h2 class="step-question">你需要什么类型的服务？</h2>
             <div class="options" data-step="5">
                 <div class="option" data-value="guidance">
-                    <div class="option-title">项目评审</div>
-                    <div class="option-desc">我有初稿，想请导师帮我判断先改哪几页。</div>
+                    <div class="option-title">一对一辅导与项目评审</div>
+                    <div class="option-desc">我想请导师帮忙选稿、解答技术问题，或给出修改建议。</div>
                 </div>
                 <div class="option" data-value="hybrid">
-                    <div class="option-title">技术答疑</div>
-                    <div class="option-desc">我自己做排版、建模或渲染，需要导师讲解卡住的步骤。</div>
+                    <div class="option-title">辅导＋部分代做</div>
+                    <div class="option-desc">我有一部分素材，想把排版、建模或渲染等环节交给团队做。</div>
                 </div>
                 <div class="option" data-value="full">
-                    <div class="option-title">全程申请指导</div>
-                    <div class="option-desc">我自己完成作品，希望从选校、项目修改到面试都有导师反馈。</div>
+                    <div class="option-title">全包</div>
+                    <div class="option-desc">从项目策划、设计制作到排版定稿，团队负责整套作品集的成品交付。</div>
                 </div>
             </div>
         </div>
 
         <!-- Result -->
         <div class="step" id="stepResult">
-            <p class="step-label">计算结果</p>
+            <p class="step-label" id="resultService"></p>
             <h2 class="step-question">你的作品集预算估算</h2>
 
             <div class="result-card">
@@ -272,8 +272,8 @@
 
             <div class="cta-box">
                 <h3>想要更精确的方案？</h3>
-                <p>15分钟免费通话，由导师本人评估你的情况，没有销售环节</p>
-                <a href="mailto:super666joey@gmail.com?subject=%5B1%25%20Design%20Lab%5D%20%E7%A1%AE%E8%AE%A4%E8%BE%85%E5%AF%BC%E8%8C%83%E5%9B%B4%E4%B8%8E%E9%A2%84%E7%AE%97" class="cta-btn" data-consult="academy" data-intent="academy" data-from="tools">确认辅导范围与预算 →</a>
+                <p>首次沟通 15 分钟免费，一起确认交付内容、排期和费用。</p>
+                <a href="mailto:super666joey@gmail.com?subject=%5B1%25%20Design%20Lab%5D%20%E5%92%A8%E8%AF%A2%E4%BD%9C%E5%93%81%E9%9B%86%E6%9C%8D%E5%8A%A1%E4%B8%8E%E6%8A%A5%E4%BB%B7" class="cta-btn" data-consult="academy" data-intent="academy" data-from="tools">咨询服务范围与报价 →</a>
             </div>
 
             <button class="btn-reset" onclick="resetCalculator()">重新计算</button>
@@ -281,14 +281,14 @@
 
         <section class="estimate-help">
             <h2>如何看懂预算</h2>
-            <details><summary>计算器显示的是正式报价吗？</summary><p>这里估算的是预算范围。目标院校、专业、现有作品、剩余时间和辅导方式都会影响估算。询价时请注明项目数量、希望获得几轮反馈和截止日期，最终以书面报价为准。</p></details>
-            <details><summary>三种辅导有什么区别？</summary><p>项目评审侧重选稿和修改顺序，技术答疑针对排版、建模或渲染的具体难点，全程申请指导覆盖选校、作品反馈和面试练习。三种方式都由申请者本人完成调研、创作和修改。</p></details>
+            <details><summary>计算器显示的是正式报价吗？</summary><p>这里显示的是预算区间。询价时请说明用途、已有素材、要交付的文件、修改轮次和截止日期，最终以书面报价为准。</p></details>
+            <details><summary>可以只代做一部分，或者整套全包吗？</summary><p>可以。只想听修改建议或解决技术问题，可以选一对一辅导。排版、建模、渲染等环节可以单独委托，也可以整套全包，从策划到成品交付。用于院校申请时，请附上课程要求，方便确认可委托的内容和署名方式。</p></details>
             <details><summary>怎样比较两份按小时计费的报价？</summary><p>每小时辅导费＝辅导总费用 ÷ 一对一辅导总小时数。比如 8 小时共 2,400 元，平均每小时 300 元。先扣除材料费等非辅导项目，再比较反馈次数和加急费用。</p></details>
         </section>
         <footer class="tool-footer"><p>数据基于6000+案例统计，仅供参考</p></footer>
     </div>
 
-    <script src="/tools/portfolio-calculator.js?v=20261224"></script>
+    <script src="/tools/portfolio-calculator.js?v=20261224b"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){
@@ -371,5 +371,6 @@
 <link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
 <script src="/assets/site/agent-config.js" defer></script>
 <script src="/assets/site/agent.js?v=20261210" defer></script>
+<script src="/assets/site/student-support.js?v=20261224b" defer></script>
 </body>
 </html>

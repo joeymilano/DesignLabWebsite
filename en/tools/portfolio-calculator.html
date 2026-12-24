@@ -44,7 +44,7 @@
       "name": "Is the estimate a formal quote?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The range depends on your target schools, field, existing work, deadline and level of support. For a written quote, tell us how many projects you have, how many rounds of feedback you want and when you need to submit."
+        "text": "This is a budget estimate. For a written quote, share your brief, existing material, desired deliverables, revision rounds and deadline."
       }
     },
     {
@@ -52,7 +52,7 @@
       "name": "What do the three options cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A project review helps you select and sequence work. Technical coaching addresses a specific layout, modelling or rendering problem. Application mentoring covers course selection, project feedback and interview practice. You do your own research, make the work and revise it yourself."
+        "text": "Mentoring covers selection, technical questions and revisions. You can also commission specific tasks such as layout or rendering, or hire the team to plan, design and deliver the entire portfolio. For an application, share the school’s requirements so we can confirm the scope and credits."
       }
     },
     {
@@ -215,26 +215,26 @@
         <!-- Step 5: Service Type -->
         <div class="step" id="step5">
             <p class="step-label">Step 5 / 5</p>
-            <h2 class="step-question">How much support would you like?</h2>
+            <h2 class="step-question">Which portfolio service do you need?</h2>
             <div class="options" data-step="5">
                 <div class="option" data-value="guidance">
-                    <div class="option-title">Project review</div>
+                    <div class="option-title">Mentoring and project review</div>
                     <div class="option-desc">I have a draft and want help deciding what to revise first.</div>
                 </div>
                 <div class="option" data-value="hybrid">
-                    <div class="option-title">Technical coaching</div>
-                    <div class="option-desc">I need a walkthrough of a layout, modelling or rendering step so I can finish it myself.</div>
+                    <div class="option-title">Mentoring + partial production</div>
+                    <div class="option-desc">I want the team to handle specific tasks, such as page layout, 3D modelling or rendering.</div>
                 </div>
                 <div class="option" data-value="full">
-                    <div class="option-title">Application mentoring</div>
-                    <div class="option-desc">I make the work and want feedback from course selection through portfolio edits and interview practice.</div>
+                    <div class="option-title">Full portfolio production</div>
+                    <div class="option-desc">I want to commission a complete portfolio, from planning and design to the final files.</div>
                 </div>
             </div>
         </div>
 
         <!-- Result -->
         <div class="step" id="stepResult">
-            <p class="step-label">Estimate</p>
+            <p class="step-label" id="resultService"></p>
             <h2 class="step-question">Your portfolio budget</h2>
 
             <div class="result-card">
@@ -272,8 +272,8 @@
 
             <div class="cta-box">
                 <h3>Want a tailored estimate?</h3>
-                <p>Discuss your work with a mentor in a free 15-minute call.</p>
-                <a href="mailto:super666joey@gmail.com?subject=%5B1%25%20Design%20Lab%5D%20Discuss%20my%20budget" class="cta-btn" data-consult="academy" data-intent="academy" data-from="tools">Discuss my budget →</a>
+                <p>Use the free 15-minute call to confirm deliverables, timing and fees.</p>
+                <a href="mailto:super666joey@gmail.com?subject=%5B1%25%20Design%20Lab%5D%20Request%20a%20portfolio%20quote" class="cta-btn" data-consult="academy" data-intent="academy" data-from="tools">Request a quote →</a>
             </div>
 
             <button class="btn-reset" onclick="resetCalculator()">Calculate again</button>
@@ -281,14 +281,14 @@
 
         <section class="estimate-help">
             <h2>Reading your estimate</h2>
-            <details><summary>Is the estimate a formal quote?</summary><p>The range depends on your target schools, field, existing work, deadline and level of support. For a written quote, tell us how many projects you have, how many rounds of feedback you want and when you need to submit.</p></details>
-            <details><summary>What do the three options cover?</summary><p>A project review helps you select and sequence work. Technical coaching addresses a specific layout, modelling or rendering problem. Application mentoring covers course selection, project feedback and interview practice. You do your own research, make the work and revise it yourself.</p></details>
+            <details><summary>Is the estimate a formal quote?</summary><p>This is a budget estimate. For a written quote, share your brief, existing material, desired deliverables, revision rounds and deadline.</p></details>
+            <details><summary>What do the three options cover?</summary><p>Mentoring covers selection, technical questions and revisions. You can also commission specific tasks such as layout or rendering, or hire the team to plan, design and deliver the entire portfolio. For an application, share the school’s requirements so we can confirm the scope and credits.</p></details>
             <details><summary>How do I compare hourly fees?</summary><p>Divide the total mentoring fee by the number of one-to-one hours. For example, CNY 2,400 for eight hours works out at CNY 300 per hour. Exclude materials and other non-teaching costs, then compare revision rounds and rush fees separately.</p></details>
         </section>
         <footer class="tool-footer"><p>Indicative figures based on more than 6,000 cases.</p></footer>
     </div>
 
-    <script src="/tools/portfolio-calculator.js?v=20261224"></script>
+    <script src="/tools/portfolio-calculator.js?v=20261224b"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){
@@ -371,5 +371,6 @@
 <link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
 <script src="/assets/site/agent-config.js" defer></script>
 <script src="/assets/site/agent.js?v=20261210" defer></script>
+<script src="/assets/site/student-support.js?v=20261224b" defer></script>
 </body>
 </html>

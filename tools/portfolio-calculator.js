@@ -48,6 +48,9 @@ function showResult() {
     const { 1: tier, 2: major, 3: level, 4: timeline, 5: service } = state.answers;
 
     const calc = calculateEstimate(tier, major, level, timeline, service);
+    const label = document.getElementById('resultService');
+    label.textContent = document.querySelector('#step5 [data-value="' + service + '"] .option-title').textContent;
+    label.toggleAttribute('data-production', service === 'hybrid' || service === 'full');
 
     document.getElementById('resultMarketPrice').innerHTML = calc.marketPrice;
     document.getElementById('resultOurPrice').innerHTML = calc.ourPrice;
@@ -128,14 +131,14 @@ function calculateEstimate(tier, major, level, timeline, service) {
 
     // Note
     let note = '';
-    if (timeline === 'urgent' && level === 'zero') {
+    if (timeline === 'urgent' && level === 'zero' && service !== 'full') {
         note = toolText("时间很紧加上零基础，难度很高，建议找有经验的导师带。项目要做取舍，3个做扎实的项目好过5个平庸的。", "Starting from scratch on a tight schedule is demanding. Ask an experienced mentor for help choosing a manageable scope. Aim to finish three strong projects.");
     } else if (tier === 'top50' && service === 'guidance') {
-        note = toolText("申请排名前 50 的院校，建议带上课程要求和项目草稿参加评审，给自己留足修改时间。", "Bring the course criteria and a draft to your review. Leave time to make the revisions yourself.");
+        note = toolText("申请排名前 50 的院校，建议带上课程要求和项目草稿参加评审，给自己留足修改时间。", "Bring the course criteria and a draft to your review. Leave time for revisions.");
     } else if (service === 'full') {
-        note = toolText("把各校要求和截止日期列在一起，与导师约好反馈时间。调研、创作和修改都由你本人完成，面试时可以用草稿解释你的选择。", "Set review dates with your mentor for each course. Do the research and revisions yourself and keep drafts to explain your decisions at interview.");
+        note = toolText("整套全包可从策划做到成品交付。请发来用途、项目数量、已有素材和截止时间，方便确认制作排期、修改轮次和交付文件。", "For full production, share the brief, number of projects, available material and deadline. We can then confirm the schedule, revision rounds and final files.");
     } else {
-        note = toolText("费用仅供参考。每小时辅导费＝辅导总费用 ÷ 一对一辅导总小时数。比较前请先扣除材料费等非辅导项目。", "Fees vary by mentor or studio. Divide the total fee by the number of one-to-one mentoring hours to compare hourly costs.");
+        note = toolText("比较按小时计费的辅导时，先扣除制作、材料等费用。每小时辅导费＝辅导总费用 ÷ 一对一辅导总小时数。", "For hourly mentoring, exclude production and material costs first. Divide the total fee by the number of one-to-one mentoring hours to compare hourly costs.");
     }
 
     // Timeline plan
