@@ -39,7 +39,7 @@ try {
     const { url, options, body } = calls.at(-1);
     assert.equal(url, 'https://open.bigmodel.cn/api/paas/v4/chat/completions');
     assert.equal(options.headers.Authorization, 'Bearer fixture');
-    assert.equal(options.redirect, 'error');
+    assert.equal(options.redirect, 'manual');
     assert.deepEqual(body, {
       model, messages, temperature: 0.7, thinking: { type: 'disabled' }, max_tokens: 800, stream: true
     });
@@ -51,7 +51,7 @@ try {
   assert.equal(error.status, 424);
   assert.deepEqual(await error.json(), { error: 'model_unavailable', status: 401, code: '1000' });
   globalThis.fetch = async () => { throw Error('network'); };
-  assert.equal((await post({ messages, model })).status, 502);
+  assert.equal((await post({ messages, model })).status, 424);
   console.log('Free model, input restrictions, stream and failure handling passed offline.');
 } finally {
   globalThis.fetch = originalFetch;

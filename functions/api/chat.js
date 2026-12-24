@@ -83,7 +83,7 @@ export async function onRequestPost({ request, env }) {
 
   const upstream = await fetch('https://open.bigmodel.cn/api/paas/v4/chat/completions', {
     method: 'POST',
-    redirect: 'error',
+    redirect: 'manual',
     headers: {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + apiKey
@@ -99,7 +99,7 @@ export async function onRequestPost({ request, env }) {
   }).catch(() => null);
 
   if (!upstream) {
-    return Response.json({ error: 'model_unavailable' }, { status: 502, headers: h });
+    return Response.json({ error: 'model_unavailable' }, { status: 424, headers: h });
   }
   if (!upstream.ok || !upstream.body) {
     // Relay only the dependency status, never the prompt, key or response detail.
