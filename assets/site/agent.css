@@ -28,15 +28,13 @@
 .agent-chip:hover{border-color:var(--academy,#C8FF3D);color:var(--fg,#F2F2EE);background:var(--ink-2,#141412)}
 .agent-foot{flex:none;padding:10px 14px 14px;border-top:1px solid var(--line,#262624)}
 .agent-in{display:flex;gap:8px;align-items:flex-end}
-.agent-in textarea{flex:1;background:var(--ink-2,#141412);border:1px solid var(--line,#262624);border-radius:12px;padding:11px 13px;color:var(--fg,#F2F2EE);font-size:14px;line-height:1.5;font-family:inherit;resize:none;min-height:44px;max-height:110px;outline:none;transition:border-color .3s}
+.agent-in textarea{flex:1;min-width:0;background:var(--ink-2,#141412);border:1px solid var(--line,#262624);border-radius:12px;padding:11px 13px;color:var(--fg,#F2F2EE);font-size:14px;line-height:1.5;font-family:inherit;resize:none;min-height:44px;max-height:110px;outline:none;transition:border-color .3s}
 .agent-in textarea:focus{border-color:#3A3A36}
 .agent-in textarea::placeholder{color:var(--fg-3,#7C7C76)}
 .agent-send{flex:none;width:44px;height:44px;border-radius:12px;background:var(--fg,#F2F2EE);border:none;color:var(--ink,#0B0B0A);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease,cubic-bezier(.2,.7,.2,1)),opacity .3s}
 .agent-send:hover{transform:translateY(-2px)}
 .agent-send:disabled{opacity:.35;transform:none;cursor:default}
 .agent-send svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.agent-wx{display:block;width:100%;margin-top:8px;background:none;border:1px dashed var(--line,#262624);border-radius:10px;color:var(--fg-3,#7C7C76);font-size:12px;padding:8px;cursor:pointer;font-family:inherit;transition:color .3s,border-color .3s}
-.agent-wx:hover{color:var(--fg-2,#B4B4AC);border-color:#3A3A36}
 @media (max-width:640px){
   .agent-panel{right:8px;left:8px;bottom:8px;width:auto;height:min(560px,calc(100dvh - 24px))}
   .agent-fab{right:14px;bottom:14px;height:44px;padding-inline:12px;gap:6px;font-size:13px}
@@ -45,4 +43,18 @@
 @media (prefers-reduced-motion:reduce){
   .agent-fab,.agent-panel,.agent-send{transition:none}
   .agent-ava .blink,.agent-msg.typing i{animation:none}
+}
+/* Older service pages use a higher stacking layer for their fixed header.
+   Place Meng next to the menu so it never covers either contact action. */
+.hdr.dl-c ~ .agent-panel { z-index: 1002 }
+@media (max-width:640px) {
+  .hdr ~ .agent-fab { top:10px; bottom:auto; right:calc(clamp(20px,4vw,56px) + 50px); height:38px; z-index:1001 }
+  .hdr.is-hidden ~ .agent-fab { transform:translateY(-140%) }
+  .menu-open .hdr ~ .agent-fab { visibility:hidden }
+}
+@media (max-width:410px) {
+  .hdr .wm small { display:none }
+}
+@media (max-width:350px) {
+  .hdr ~ .agent-fab span { display:none }
 }

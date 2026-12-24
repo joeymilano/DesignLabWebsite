@@ -85,7 +85,7 @@
   copy?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(message);
-      status.textContent = hant ? '已複製，可貼到微信後再補充。' : zh ? '已复制，粘贴到微信后补充即可。' : 'Copied. Paste into WeChat and fill in the details.';
+      status.textContent = hant ? '已複製，可貼到淘寶或微信再補充。' : zh ? '已复制，粘贴到淘宝或微信后补充即可。' : 'Copied. Paste into Taobao or WeChat and fill in the details.';
     } catch {
       status.textContent = (hant ? '請手動複製以下內容。' : zh ? '请手动复制下方提纲。' : 'Select and copy the text below.') + '\n' + message;
     }

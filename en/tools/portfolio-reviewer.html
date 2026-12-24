@@ -82,6 +82,7 @@
 <meta name="twitter:title" content="AI Portfolio Review | Free image and PDF checks | 1% Design Lab">
 <meta name="twitter:description" content="Check images and PDFs in your browser for resolution, contrast and project notes. Get six free self-assessment scores and optional AI suggestions. Full report ¥299.">
 <meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
+<link rel="stylesheet" href="/assets/site/contact.css?v=20261224-chat">
 </head>
 <body data-biz="academy">
 <!--dl:hdr-->
@@ -252,7 +253,7 @@
                     <p style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">Would you like a mentor to review your work?</p>
                     <p style="font-size:12px;color:var(--text-muted)">Get a closer look in a free 15-minute consultation.</p>
                 </div>
-                <button onclick="openWechatLink()" style="padding:10px 20px;border-radius:999px;background:rgba(87,255,195,0.1);border:1px solid rgba(87,255,195,0.3);color:var(--mint);font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;transition:background .18s;cursor:pointer;font-family:var(--sans)" onmouseover="this.style.background='rgba(87,255,195,0.18)'" onmouseout="this.style.background='rgba(87,255,195,0.1)'">Talk to a mentor →</button>
+                <button type="button" data-mentor-contact onclick="openWechatLink()">Talk to a mentor →</button>
             </div>
 
             <button class="btn-reset" onclick="resetReviewer()" style="display:block;margin:16px auto 0">Start again</button>
@@ -368,10 +369,10 @@
     <button class="c-back" data-go="choose">← Choose another</button>
   </div>
 </dialog>
-<script src="/assets/site/site.js?v=20261222a" defer></script>
+<script src="/assets/site/site.js?v=20261224-chat" defer></script>
 <!--/dl:ftr-->
-<link rel="stylesheet" href="/assets/site/agent.css?v=20260928-3">
+<link rel="stylesheet" href="/assets/site/agent.css?v=20261224-chat">
 <script src="/assets/site/agent-config.js" defer></script>
-<script src="/assets/site/agent.js?v=20261210" defer></script>
+<script src="/assets/site/agent.js?v=20261224-chat" defer></script>
 </body>
 </html>

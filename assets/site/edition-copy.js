@@ -31,16 +31,15 @@
       final: ['專題方向', '目前進度', '下次評圖日期', '想討論的問題'],
       course: ['課程要求', '已試過的方法', '想討論的問題', '截止日期']
     },
-    prompt: fields => es ? 'Escríbenos por correo o WeChat. Incluye estos datos. ' + fields.join(' · ') + '.'
-      : '請用電郵或微信告訴我們' + fields.join('、') + '。',
+    prompt: fields => es ? 'Incluye estos datos en tu consulta. ' + fields.join(' · ') + '.'
+      : '請告訴我們' + fields.join('、') + '。',
     ask: es ? 'Consultar a Meng' : '問問小夢',
     name: es ? 'Meng' : '小夢',
     assistant: es ? 'Asistente del estudio' : '工作室助理',
     close: es ? 'Cerrar' : '關閉',
     placeholder: es ? 'Escribe tu pregunta…' : '想問小夢甚麼？',
     send: es ? 'Enviar' : '傳送',
-    contact: es ? 'Hablar con el equipo →' : '聯絡團隊 →',
-    unsure: es ? 'No tengo datos suficientes. Consulta al equipo por correo o WeChat.' : '這個問題需要團隊確認，歡迎用電郵或微信聯絡我們。',
+    unsure: es ? 'No tengo datos suficientes. Consulta al equipo por Taobao o WeChat.' : '這個問題需要團隊確認，歡迎用淘寶或微信聯絡我們。',
     welcome: es ? 'Soy Meng. ¿Quieres revisar tu portafolio o tienes un producto en mente?' : '我是小夢。想找人看作品集、討論申請，還是委託產品設計？',
     chips: es ? ['¿Cuánto cuesta una revisión?', '¿Pueden ayudarme con una beca?', '¿Cuánto tarda una app con IA?'] : ['作品集怎麼收費？', '可以協助申請獎學金嗎？', '開發 AI 應用要多久？'],
     instructions: es ? 'Eres Meng, asistente de 1% Design Lab en Shanghái. Responde en español, de forma breve. No inventes precios, garantías, resultados ni idiomas de tutoría. Si falta información, sugiere consultar al equipo.'
@@ -51,7 +50,7 @@
       {k:['industrial','3d','render'], a:'El modelado de una forma definida con 3 a 5 renders parte de 500 CNY. Diseñar la forma de un producto parte de 3.000 CNY.'},
       {k:['revisión','portafolio','precio','cuesta'],a:'La primera conversación de 15 minutos es gratuita. Una consulta puntual parte de 100 CNY. Revisar un proyecto en tres rondas cuesta 8.000 CNY. El diseño y la producción se cotizan aparte.'},
       {k:['admisión','universidad','solicitud'],a:'Te ayudamos a elegir programas, revisar documentos y preparar entrevistas. ¿Qué programa te interesa y cuándo cierra el plazo?'},
-      {k:['correo','contacto','wechat'],a:'Escríbenos a super666joey@gmail.com o pulsa el botón de contacto para ver el código de WeChat.'}
+      {k:['correo','contacto','wechat','taobao'],a:'Usa los botones de Taobao o WeChat de abajo o escríbenos a super666joey@gmail.com.'}
     ] : [
       {k:['獎學金','奖学金'],a:'可協助核對資格、申請文件和證明資料。請提供獎學金連結與截止日，團隊會按需要報價。'},
       {k:['開發','开发','應用','app','ai 產品'],a:'一個核心功能的 AI 應用通常需 14 天，費用為人民幣 18,000 元。實際排期視功能和串接需求而定。'},
@@ -60,7 +59,7 @@
       {k:['代做','製作','全包'],a:'可委託單項排版、建模、渲染或整套作品集設計，按交付範圍報價。申請前請先核對合作與署名規定。'},
       {k:['作品集','收費','费用','價格','多少钱'],a:'首次溝通 15 分鐘免費。作品集單項指導由人民幣 100 元起，單一專案輔導含三輪修改，費用為人民幣 8,000 元。製作另行報價。'},
       {k:['申請','學校','留學'],a:'可協助選校、檢查申請表和準備面試。請告訴我們目標學系與截止日期。'},
-      {k:['微信','聯絡','電郵'],a:'可寄電郵至 super666joey@gmail.com，或按下方按鈕用微信聯絡團隊。'}
+      {k:['微信','聯絡','電郵','淘寶','旺旺'],a:'可寄電郵至 super666joey@gmail.com，或按下方按鈕用淘寶或微信聯絡團隊。'}
     ]
   };
 })();

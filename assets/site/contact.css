@@ -1,0 +1,99 @@
+/* Shared across the main site, the older service templates and Meng. */
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 340px);
+  font-family: inherit;
+  text-wrap: nowrap;
+}
+.contact-actions > :is(a, button) {
+  --channel: #ff9064;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 6px;
+  border: 1px solid #4a403b;
+  border-radius: 999px;
+  background: #251b16;
+  color: #fff4ed;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.contact-actions > button:is([data-wechat], [data-mentor-contact]) {
+  --channel: #62dca0;
+  color: #eefff7;
+  background: #13231b;
+  border-color: #334c3e;
+}
+.contact-actions svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  stroke: var(--channel);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.contact-actions a span { color: var(--channel); font-size: 13px; margin-left: -4px }
+.contact-actions > :is(a, button):is(:hover,:focus-visible) {
+  border-color: var(--channel);
+  color: white;
+  text-decoration: none;
+}
+.contact-actions > :focus-visible, .contact-qr button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.contact-actions[data-contact="home-hero"] { margin-top: 10px }
+.contact-actions[data-contact="service-hero"] { margin-top: 16px }
+.contact-actions[data-contact="dialog"] { width: auto; margin: 20px 22px 0 }
+.consult .contact-actions ~ .c-body { padding-top: 20px }
+.contact-actions[data-contact="agent"] { width: 100%; margin-top: 10px }
+.contact-actions[data-contact="footer"] { display: flex; flex-wrap: wrap; gap: 0 15px; width: auto }
+.ftr .contact-actions[data-contact="footer"] > :is(a, button) {
+  padding: 0;
+  border: 0;
+  min-height: 2.05em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.ftr .contact-actions svg { display: none }
+.ftr .contact-actions > :is(a, button):hover { color: white }
+.contact-qr {
+  box-sizing: border-box;
+  width: min(352px, calc(100vw - 32px));
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 20px 24px 24px;
+  background: #141412;
+  color: #f4f4ef;
+  border: 1px solid #42423e;
+}
+.contact-qr::backdrop { background: rgb(0 0 0 / .74); backdrop-filter: blur(8px) }
+.contact-qr form { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px }
+.contact-qr strong { font-size: 18px; font-weight: 500 }
+.contact-qr button { background: none; color: inherit; border: 1px solid #494946; border-radius: 50%; width: 36px; height: 36px; padding: 0; font-size: 16px; cursor: pointer }
+.contact-qr img { display: block; width: min(100%, 46svh); height: auto; margin: auto; background: white; -webkit-touch-callout: default }
+.contact-qr p { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #c8c8bf }
+@media (max-width: 420px) {
+  .contact-actions { gap: 8px }
+  .contact-actions > :is(a, button) { gap: 6px; font-size: 13px }
+  html[lang="es"] .contact-actions a span { display: none }
+  .contact-actions[data-contact="dialog"] { margin: 16px 16px 0 }
+  .consult .c-links a { flex-wrap: wrap; gap: 2px 8px; overflow-wrap: anywhere }
+}
+@media (max-width: 360px) {
+  .contact-actions a span { display: none }
+  html[lang="es"] .contact-actions a svg { display: none }
+}
+.sub-hero-g .acts > .contact-actions { margin-top: 0 }

@@ -220,7 +220,10 @@
   const dlg = $('#consult');
   if (dlg) {
     const panes = $$('[data-pane]', dlg);
-    const go = pane => panes.forEach(p => { p.hidden = p.dataset.pane !== pane; });
+    const go = pane => {
+      panes.forEach(p => { p.hidden = p.dataset.pane !== pane; });
+      dlg.scrollTop = 0;
+    };
     const pageBiz = document.body.dataset.biz;
     const zh = root.lang.startsWith('zh');
     const studentTopic = $('[data-student-topic]', dlg);
@@ -278,8 +281,8 @@
       const fields = edition?.fields[intent] || edition?.fields[biz] || questions[zh ? 0 : 1].split(' / ');
       const prompt = $('.c-detail p', pane);
       if (prompt) prompt.textContent = edition ? edition.prompt(fields) : zh
-        ? '微信或邮件都可以。请简单说明' + fields.join('、') + '。'
-        : 'Email us or message us on WeChat. Include your ' + fields.slice(0, -1).join(', ').toLowerCase()
+        ? '请简单说明' + fields.join('、') + '。'
+        : 'Please include your ' + fields.slice(0, -1).join(', ').toLowerCase()
           + ' and ' + fields[fields.length - 1].toLowerCase() + '.';
       const subject = '[1% Design Lab] ' + title;
       const source = $('link[rel="canonical"]')?.href;
@@ -298,6 +301,78 @@
     const trackConsult = (biz, from) => {
       track('consult_open', { ...contactContext(biz || 'choose'), from });
     };
+
+    // WangWang takes the full seller:agent nickname. Keep the link independent
+    // of form input, conversation history and source-page query parameters.
+    const chatURL = 'https://market.m.taobao.com/app/im/chat/index.html?uid='
+      + encodeURIComponent('邪神仔仔:暖阳');
+    const [taobao, wechat, qrHelp, close] = ({
+      'zh-CN': ['淘宝咨询', '微信咨询', '用微信扫码，或长按保存二维码，再从微信「扫一扫」的相册中选择。', '关闭'],
+      'zh-Hant': ['淘寶諮詢', '微信諮詢', '用微信掃碼，或儲存二維碼後在微信「掃一掃」中選擇相簿。', '關閉'],
+      en: ['Taobao chat', 'WeChat', 'Scan in WeChat, or save this code and select it from your album in WeChat Scan.', 'Close'],
+      es: ['Chat de Taobao', 'WeChat', 'Escanea el código con WeChat o guárdalo y ábrelo desde el álbum de WeChat.', 'Cerrar']
+    })[root.lang] || ['Taobao chat', 'WeChat', 'Scan in WeChat.', 'Close'];
+    const actions = document.createElement('span');
+    actions.className = 'contact-actions';
+    actions.innerHTML = `
+      <a href="${chatURL}" data-label="taobao-chat" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.3c0 4.5-4 8-9 8-1.3 0-2.6-.2-3.7-.7L3 21l1.6-5.3A7.5 7.5 0 0 1 3 11.3c0-4.5 4-8 9-8s9 3.5 9 8Z"/><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.6"/></svg>
+        ${taobao}<span aria-hidden="true">↗</span>
+      </a>
+      <button type="button" data-wechat aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h4m-7 4h3m4 0v-1m0-6v-1M6.5 6.5h.1m10.9 0h.1m-11.1 11h.1"/></svg>
+        ${wechat}
+      </button>`;
+    const channels = from => {
+      const row = actions.cloneNode(true);
+      row.dataset.contact = from;
+      return row;
+    };
+    $('.c-top', dlg).after(channels('dialog'));
+    $('.hero-enquiries')?.after(channels('home-hero'));
+    const service = $('.brief-choices, .ed-head .ed-choices, .academy-actions, .sub-hero-g .acts')
+      || $('[data-from="service-hero"]')?.parentElement;
+    if (service?.matches('.acts')) service.append(channels('service-hero'));
+    else service?.after(channels('service-hero'));
+    const footer = $('[data-consult][data-from="footer"]');
+    if (footer) footer.replaceWith(channels('footer'));
+    const mentor = $('[data-mentor-contact]');
+    if (mentor) {
+      const row = channels('mentor');
+      mentor.replaceWith(row);
+      // Preserve the reviewer's dedicated mentor instructions.
+      mentor.replaceChildren(...$('button', row).childNodes);
+      $('button', row).replaceWith(mentor);
+    }
+    const shopCTA = $('.cta-btns [data-label="taobao-shop"]');
+    if (shopCTA) {
+      $('[data-consult]', shopCTA.parentElement)?.remove();
+      shopCTA.replaceWith(channels('cta'));
+    }
+
+    // The same QR opens directly from the homepage, assistant and dialog.
+    // A separate modal preserves the service selection and any prepared brief.
+    const qr = document.createElement('dialog');
+    qr.className = 'contact-qr';
+    qr.setAttribute('aria-label', wechat);
+    qr.innerHTML = `<form method="dialog"><strong>${wechat}</strong><button aria-label="${close}">✕</button></form><p>${qrHelp}</p>`;
+    const code = $('.c-detail img', dlg).cloneNode();
+    code.loading = 'lazy';
+    $('p', qr).before(code);
+    document.body.append(qr);
+    qr.addEventListener('click', event => { if (event.target === qr) qr.close(); });
+    document.addEventListener('click', event => {
+      const action = event.target.closest('.contact-actions a, .contact-actions button');
+      if (!action) return;
+      const from = action.closest('[data-contact]').dataset.contact;
+      const biz = from === 'dialog' ? panes.find(p => !p.hidden)?.dataset.pane : pageBiz;
+      const channel = action.dataset.label || 'wechat';
+      track('consult_channel_clicked', {
+        ...contactContext(biz), from, contact_channel: channel,
+        service_intent: from === 'dialog' ? intent || biz : document.body.dataset.intent || biz
+      });
+      if (action.hasAttribute('data-wechat')) qr.showModal();
+    });
     $$('[data-consult]').forEach(b => b.addEventListener('click', e => {
       e.preventDefault();
       const biz = b.dataset.consult || (pageBiz !== 'home' ? pageBiz : '');
