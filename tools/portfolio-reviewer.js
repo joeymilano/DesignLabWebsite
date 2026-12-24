@@ -20,7 +20,12 @@ uploadZone.addEventListener('drop', e => {
 });
 
 function handleFiles(files) {
+    if (document.getElementById('submitBtn').disabled) return;
     for (const f of files) {
+        if (!/^(image\/(jpeg|webp|png)|application\/pdf)$/.test(f.type)) {
+            alert(toolText('请选择 JPG、PNG、WebP 或 PDF 文件。','Please choose a JPG, PNG, WebP or PDF file.'));
+            continue;
+        }
         if (uploadedFiles.length >= MAX_FILES) break;
         if (f.size > MAX_SIZE_MB * 1024 * 1024) {
             alert(`${toolText("文件 \"", "File \"")}${f.name}${toolText("\" 超过 ", "\" exceeds ")}${MAX_SIZE_MB}${toolText("MB，已跳过", " MB and was skipped.")}`);
@@ -35,7 +40,9 @@ function handleFiles(files) {
 function renderPreviews() {
     const preview = document.getElementById('uploadPreview');
     const count = document.getElementById('uploadCount');
+    preview.querySelectorAll('img').forEach(img=>URL.revokeObjectURL(img.src));
     preview.innerHTML = '';
+    document.getElementById('fileInput').value='';
     uploadedFiles.forEach((f, i) => {
         const isImg = f.type.startsWith('image/');
         const el = document.createElement('div');
@@ -51,7 +58,7 @@ function renderPreviews() {
         preview.appendChild(el);
     });
     if (uploadedFiles.length > 0) {
-        count.textContent = `${toolText("已选择 ", "Selected: ")}${uploadedFiles.length}${toolText(" 个文件，AI 将结合文件内容进行诊断", " file(s). The review will use the attached material.")}`;
+        count.textContent = `${toolText("已选择 ", "Selected: ")}${uploadedFiles.length}${toolText(" 个文件，将在本地检查", " file(s) for local checks.")}`;
         count.style.display = 'block';
     } else {
         count.style.display = 'none';
@@ -59,6 +66,7 @@ function renderPreviews() {
 }
 
 function removeFile(i) {
+    if (document.getElementById('submitBtn').disabled) return;
     uploadedFiles.splice(i, 1);
     renderPreviews();
 }
@@ -120,7 +128,22 @@ async function submitReview() {
         !document.querySelector('#step4.active') || document.getElementById('submitBtn').disabled) return;
     state.projectDesc = (document.getElementById('projectDesc') || {}).value || '';
     state.hasFiles = uploadedFiles.length > 0;
-    state.fileNames = uploadedFiles.map(f => f.name);
+    const button = document.getElementById('submitBtn');
+    const label = button.textContent;
+    button.disabled=true;
+    button.textContent=toolText('正在检查…','Checking…');
+    document.getElementById('projectDesc').disabled=true;
+    let evidence;
+    try {
+        evidence=await inspectPortfolio(uploadedFiles.slice(),state.projectDesc);
+    } catch {
+        alert(toolText('检查未完成，请刷新后重试。','Could not finish the checks. Refresh and try again.'));
+        return;
+    } finally {
+        document.getElementById('projectDesc').disabled=false;
+        button.textContent=label;
+        button.disabled=false;
+    }
 
     document.getElementById('step4').classList.remove('active');
     document.getElementById('stepResult').classList.add('active');
@@ -130,8 +153,10 @@ async function submitReview() {
     const projectCount = state.answers['2'] || '1to2';
     const weaknesses = state.weaknesses;
 
-    const result = generateDiagnosis(tier, major, projectCount, weaknesses, state.hasFiles);
+    const result = generateDiagnosis(tier, major, projectCount, weaknesses, evidence);
     renderResult(result);
+    document.getElementById('fileEvidence').textContent=evidence.notes.join('\n');
+    setScoreNotes('Portfolio readiness, scores out of 100', {...result.dims,...evidence.metrics});
 
     // Track usage in Supabase (fire-and-forget)
     incrementUseCount('portfolio_reviewer').catch(() => {});
@@ -160,7 +185,8 @@ function closeWechatQuick() {
     document.getElementById('wechatQuickModal').style.display = 'none';
 }
 
-function generateDiagnosis(tier, major, projectCount, weaknesses, hasFiles) {
+function generateDiagnosis(tier, major, projectCount, weaknesses, evidence) {
+    const hasFiles = evidence.metrics.pages > 0;
     // Dimension scores (0-100)
     let dims = {
         concept: 60,
@@ -187,6 +213,7 @@ function generateDiagnosis(tier, major, projectCount, weaknesses, hasFiles) {
         Object.keys(dims).forEach(k => dims[k] += 10);
     }
 
+    for (const [key,delta] of Object.entries(evidence.changes)) dims[key] += delta;
     // Clamp
     Object.keys(dims).forEach(k => { dims[k] = Math.max(10, Math.min(95, dims[k])); });
 
@@ -220,23 +247,14 @@ function generateAdvice(dims, weaknesses, tier, major, projectCount, hasFiles) {
             process: isTier50
                 ? `<strong>${toolText("【总监视角】过程展示是最大的差距。", "Show how the work developed.")}</strong>${toolText("90%中国学生的作品集只有结果展示，顶校要看的是思维过程。草图迭代、方案对比、用户测试、调整方向的原因，这些页面要占到总页面的60%+。没有过程，等于没有作品集。", " Include sketches, alternative concepts, user tests and the reasons for changing direction. For this target, aim to devote at least 60% of pages to process.")}`
                 : `<strong>${toolText("展示思考过程。", "Make your thinking visible.")}</strong>${toolText("考官最想看的是你怎么思考。加入草图迭代、方案对比和测试反馈。过程页面应占总页面的50%+。", " Include sketch iterations, comparisons and test feedback. Aim for at least half of your pages to explain process.")}`,
-            technical: `<strong>${toolText("提升技术完成度。", "Improve technical finish.")}</strong>${toolText("出图质量是门槛。达不到就是减分，做得好也不额外加分。", " Reviewers expect polished visuals. Check the details before submission.")}${major === 'architecture' ? toolText("效果图/分析图/平面图", " Renderings, analytical diagrams and floor plans") : major === 'industrial' ? toolText("3D渲染/工程图/模型照片", " 3D renderings, engineering drawings and model photographs") : major === 'fashion' ? toolText("服装插图/款式图/面料细节", " Fashion illustrations, technical flats and fabric details") : toolText("UI原型/交互动效/用户流程图", " UI prototypes, motion studies and user flows")}${toolText("需要达到专业水准。", " should meet a professional standard.")}${hasFiles ? toolText("根据你上传的文件，这是当前最需要优化的维度之一。", " Compare these details with the material you uploaded when choosing what to revise first.") : toolText("如果执行力是短板，考虑外包部分技术环节。", " If production is holding you back, consider getting help with specific technical tasks.")}`,
+            technical: `<strong>${toolText("提升技术完成度。", "Improve technical finish.")}</strong>${toolText("出图质量是门槛。达不到就是减分，做得好也不额外加分。", " Reviewers expect polished visuals. Check the details before submission.")}${major === 'architecture' ? toolText("效果图/分析图/平面图", " Renderings, analytical diagrams and floor plans") : major === 'industrial' ? toolText("3D渲染/工程图/模型照片", " 3D renderings, engineering drawings and model photographs") : major === 'fashion' ? toolText("服装插图/款式图/面料细节", " Fashion illustrations, technical flats and fabric details") : toolText("UI原型/交互动效/用户流程图", " UI prototypes, motion studies and user flows")}${toolText("需要达到专业水准。", " should meet a professional standard.")}${hasFiles ? toolText("请放大原图检查这些细节。", " Compare these details with the material you uploaded when choosing what to revise first.") : toolText("如果执行力是短板，考虑外包部分技术环节。", " If production is holding you back, consider getting help with specific technical tasks.")}`,
             diversity: `<strong>${toolText("增加项目多样性。", "Vary the projects.")}</strong>${toolText("4-5个项目要覆盖不同的规模、方法和主题。", " Four or five projects can show different scales, methods and topics.")}${projectCount === '1to2' ? toolText("目前项目数量明显不够，至少要有3个完整项目才有竞争力。", " Aim to complete at least three projects for this target.") : toolText("让项目类型互相补充，比如一个系统或策略类的项目、一个执行细节突出的项目，再加一个跨媒介或实验性的项目。", " Combine a systems or strategy project with one that shows detailed execution and another that explores a new medium.")}`,
             layout: isTier50
-                ? `<strong>${toolText("【总监视角】排版是一场无声的专业度测试。", "Layout influences the first impression.")}</strong>${toolText("考官翻开作品集，3秒内就会形成判断。统一的字体层级、一致的网格系统、克制的留白，这些做法本身就是在证明你理解视觉系统设计。", " A clear type hierarchy, consistent grid and deliberate spacing help reviewers understand the work at a glance.")}${hasFiles ? toolText("从你上传的文件看，排版一致性是需要立即处理的问题。", " Check your uploads for inconsistent spacing or type styles.") : toolText("建议先定排版系统，再回头统一所有项目。", " Set the layout rules first, then apply them across all projects.")}`
+                ? `<strong>${toolText("【总监视角】排版是一场无声的专业度测试。", "Layout influences the first impression.")}</strong>${toolText("考官翻开作品集，3秒内就会形成判断。统一的字体层级、一致的网格系统、克制的留白，这些做法本身就是在证明你理解视觉系统设计。", " A clear type hierarchy, consistent grid and deliberate spacing help reviewers understand the work at a glance.")}${hasFiles ? toolText("对照不同页面的字号与间距，检查是否一致。", " Check your uploads for inconsistent spacing or type styles.") : toolText("建议先定排版系统，再回头统一所有项目。", " Set the layout rules first, then apply them across all projects.")}`
                 : `<strong>${toolText("统一排版系统。", "Unify the layout system.")}</strong>${toolText("建立统一的视觉语言，包括字体层级、色彩系统、网格和留白。排版直接体现设计能力，不要留到最后才做。", " Choose a type hierarchy, color system, grid and spacing rules early, then use them throughout.")}`
         };
         advice.push({ dim, priority, text: tips[dim] });
     });
-
-    // If files uploaded, add a file-specific note at the top
-    if (hasFiles && advice.length > 0) {
-        advice.unshift({
-            dim: 'files',
-            priority: 'high',
-            text: `<strong>${toolText("【基于你的上传文件】", "Uploaded work")}</strong>${toolText("AI 已分析你提交的作品内容。下面的建议结合了文件里的视觉信息，评估的维度有首页信息层级、单个项目的叙事完整度、视觉一致性，以及和", " Use the submitted material to check the opening-page hierarchy, narrative and visual consistency of each project against the requirements for ")}${benchmarkSchool}${toolText("录取标准的差距。", ".")}`
-        });
-    }
 
     return advice.slice(0, 6);
 }
@@ -274,7 +292,7 @@ function renderResult(result) {
     // Overall score
     const scoreEl = document.getElementById('overallScore');
     let scoreColor = result.overall >= 65 ? 'var(--green)' : result.overall >= 45 ? 'var(--yellow)' : 'var(--red)';
-    let scoreLabel = result.overall >= 65 ? toolText("竞争力较强", "Strong") : result.overall >= 45 ? toolText("需要提升", "Room to improve") : toolText("差距较大", "Substantial gaps");
+    let scoreLabel = result.overall >= 65 ? toolText("准备较充分", "Strong") : result.overall >= 45 ? toolText("需要提升", "Room to improve") : toolText("差距较大", "Substantial gaps");
     scoreEl.innerHTML = `<span style="color:${scoreColor}">${result.overall}</span><small style="font-size:12px;color:var(--text-muted);font-weight:400"> /100 · ${scoreLabel}</small>`;
 
     // Dimensions
@@ -310,20 +328,9 @@ function renderResult(result) {
     });
     document.getElementById('actionPlan').innerHTML = planHtml;
 
-    // Project desc + file advice
-    const descEl = document.getElementById('projectAdvice');
-    if (result.hasFiles) {
-            descEl.innerHTML = `<div class="advice-item"><span class="priority-tag priority-high">${toolText("文件分析", "File review")}</span><strong>${toolText("已接收你上传的文件（", "Files received: ")}${state.fileNames.length}${toolText("个）。", ".")}</strong>${toolText("付费后你会拿到基于实际作品的深度诊断，包括逐个拆解每个项目的叙事完整度、给视觉系统一致性打分，以及和目标院校录取作品集做直接对比。", " The paid review examines the narrative of each project, scores visual consistency and compares your work with successful portfolios for your target schools.")}</div>`;
-        if (state.projectDesc && state.projectDesc.length > 10) {
-            descEl.innerHTML += `<div class="advice-item"><span class="priority-tag priority-mid">${toolText("描述", "Description")}</span><strong>${toolText("你的补充说明已经记下。", "Your additional notes have been recorded.")}</strong>${toolText("完整报告会结合「", " The full report will address details from “")}<span class="project-excerpt"></span>${toolText("…」里的细节，给出针对性的改进路径。", "…” and suggest revisions.")}</div>`;
-        }
-    } else if (state.projectDesc && state.projectDesc.length > 10) {
-        descEl.innerHTML = `<div class="advice-item"><span class="priority-tag priority-high">AI</span><strong>${toolText("基于你的项目描述。", "Based on your project description.")}</strong>${toolText("完整分析在付费后的报告里，其中有针对「", " The full report includes specific revisions for “")}<span class="project-excerpt"></span>${toolText("…」的具体改进路径", "…”.")}</div><div class="advice-item" style="color:var(--text-muted);font-size:12px;padding-top:6px">${toolText("上传作品截图或 PDF，可以得到更具体的视觉维度诊断", "Upload screenshots or a PDF for more specific visual feedback.")}</div>`;
-    } else {
-        descEl.innerHTML = `<div class="advice-item" style="color:var(--text-muted);font-size:13px">${toolText("付费后的报告里有基于你项目描述的专项建议，以及目标院校同类项目的对比分析。", "The full report includes project-specific recommendations and comparisons with similar work submitted to your target schools.")}<br><br><strong style="color:var(--text-primary)">${toolText("先上传作品截图或 PDF 再重新诊断，", "Upload screenshots or a PDF and run the review again")}</strong>${toolText("这样能拿到基于实际视觉内容的深度分析。", " to get a more detailed assessment of your visuals.")}</div>`;
-    }
-    const excerpt = descEl.querySelector(".project-excerpt");
-    if (excerpt) excerpt.textContent = state.projectDesc.slice(0, result.hasFiles ? 30 : 20);
+    document.getElementById('projectAdvice').textContent = toolText(
+        '完整报告可按项目讨论叙事和视觉细节。文件保留在本机，预约后请和导师确认材料传递方式。',
+        'For project-specific feedback, agree on a way to share your files with the mentor. Local files have not been sent.');
 }
 
 function resetReviewer() {
@@ -331,7 +338,10 @@ function resetReviewer() {
     state.answers = {};
     state.weaknesses = [];
     state.hasFiles = false;
-    state.fileNames = [];
+    state.projectDesc = '';
+    document.getElementById('projectDesc').value='';
+    document.getElementById('fileEvidence').textContent='';
+    setScoreNotes('',{});
     uploadedFiles = [];
     renderPreviews();
     document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));

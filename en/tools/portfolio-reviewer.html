@@ -13,12 +13,12 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/favicon-180x180.png" sizes="180x180">
 
-    <title>AI Portfolio Review | Assess Your Portfolio in 60 Seconds | 1% Design Lab</title>
-    <meta name="description" content="Review your portfolio narrative, visuals and competitiveness. Get a free initial score and a revision plan, with a full report available for ¥299.">
+    <title>AI Portfolio Review | Free image and PDF checks | 1% Design Lab</title>
+    <meta name="description" content="Check images and PDFs in your browser for resolution, contrast and project notes. Get six free self-assessment scores and optional AI suggestions. Full report ¥299.">
     <meta name="keywords" content="portfolio review, portfolio assessment, design school applications, portfolio self-assessment">
 
-    <meta property="og:title" content="Portfolio Self-Assessment | Review Your Competitiveness">
-    <meta property="og:description" content="Get a multidimensional assessment and suggestions for improvement.">
+    <meta property="og:title" content="AI Portfolio Review | Free image and PDF checks | 1% Design Lab">
+    <meta property="og:description" content="Check images and PDFs in your browser for resolution, contrast and project notes. Get six free self-assessment scores and optional AI suggestions. Full report ¥299.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://1-design-lab.com/en/tools/portfolio-reviewer">
     <meta property="og:image" content="https://1-design-lab.com/logo.jpg">
@@ -31,7 +31,7 @@
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-      "description": "Get a free initial score across several dimensions. The full portfolio report costs ¥299 and includes recommendations."
+      "description": "Check images and PDFs in your browser for resolution, contrast and project notes. Get six free self-assessment scores and optional AI suggestions. Full report ¥299."
     }
     </script>
     <script type="application/ld+json">
@@ -79,8 +79,8 @@
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Portfolio Review | Assess Your Portfolio in 60 Seconds | 1% Design Lab">
-<meta name="twitter:description" content="Review your portfolio narrative, visuals and competitiveness. Get a free initial score and a revision plan, with a full report available for ¥299.">
+<meta name="twitter:title" content="AI Portfolio Review | Free image and PDF checks | 1% Design Lab">
+<meta name="twitter:description" content="Check images and PDFs in your browser for resolution, contrast and project notes. Get six free self-assessment scores and optional AI suggestions. Full report ¥299.">
 <meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
 </head>
 <body data-biz="academy">
@@ -112,7 +112,7 @@
             </div>
             <div class="tool-badge">AI review</div>
             <h1>AI Portfolio Review</h1>
-            <p>Describe your work in four steps to assess its narrative, visual presentation and competitiveness.<br>The initial score is free. The full report costs ¥299.</p>
+            <p>Get six scores based on your answers and local file checks.<br>See the evidence for free and request AI suggestions. Full report ¥299.</p>
             <p style="margin-top:12px"><a style="color:var(--mint);text-decoration:underline" data-consult="academy" data-from="reviewer" href="/en/services/portfolio-design">Prefer a mentor? Ask about portfolio options and fees →</a></p>
         </header>
 
@@ -180,12 +180,12 @@
         <!-- Step 4: Upload + Description -->
         <div class="step" id="step4">
             <p class="step-label">Step 4 / 4</p>
-            <h2 class="step-question">Upload screenshots or a PDF</h2>
-            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">The review uses a <strong style="color:var(--text-primary)">design director’s perspective</strong> to assess the story, visual finish and positioning of your portfolio.</p>
+            <h2 class="step-question">Select screenshots or a PDF</h2>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Files and notes are processed in this browser. We check image size and contrast, plus contrast and available text on the first three pages of each PDF.</p>
 
             <!-- Upload zone -->
             <div class="upload-zone" id="uploadZone">
-                <input type="file" id="fileInput" accept="image/*,.pdf" multiple onchange="handleFiles(this.files)">
+                <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,.pdf" multiple onchange="handleFiles(this.files)">
                 <div class="upload-icon">&#128196;</div>
                 <div class="upload-label">Choose files or drop them here</div>
                 <div class="upload-sub">JPG, PNG or PDF · Up to five files · Maximum 10 MB each</div>
@@ -195,7 +195,7 @@
 
             <!-- Text description -->
             <p style="font-size:13px;font-weight:600;color:var(--text-primary);margin:20px 0 6px">Additional notes (optional)</p>
-            <textarea class="project-desc" id="projectDesc" placeholder="For example: I interviewed users and mapped a service blueprint for a community companion app. I would like feedback on the depth of my research and the quality of my visuals."></textarea>
+            <textarea class="project-desc" id="projectDesc" maxlength="6000" placeholder="For example: I interviewed users and mapped a service blueprint for a community companion app. I would like feedback on the depth of my research and the quality of my visuals."></textarea>
             <p style="font-size:11px;color:var(--text-muted);margin:6px 0 0">You can skip the upload and notes for a general report based on your first three answers.</p>
             <button class="btn-next" id="submitBtn" onclick="submitReview()" style="margin-top:16px">Generate review</button>
         </div>
@@ -208,12 +208,19 @@
             <!-- Free: overall score always visible -->
             <div class="diagnosis-card">
                 <div class="diagnosis-header">
-                    <span class="diagnosis-title">Overall competitiveness</span>
+                    <span class="diagnosis-title">Readiness estimate</span>
                     <span class="diagnosis-score" id="overallScore"></span>
                 </div>
                 <div id="dimensions"></div>
+                <p id="fileEvidence" style="white-space:pre-line;font-size:13px;line-height:1.7;color:var(--text-muted);margin-top:16px;overflow-wrap:anywhere"></p>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Estimates combine your answers and the checks above. Tonal range is the difference between the 98th and 2nd brightness percentiles. Scores do not predict admission.</p>
             </div>
 
+            <div id="scoreNotes" style="margin:16px 0;padding:18px;border:1px solid var(--border-subtle,#393939);border-radius:14px;overflow-wrap:anywhere">
+                <button type="button" style="color:var(--mint,#72efca);font:inherit;font-weight:600;cursor:pointer;background:none;border:0;padding:0">Get AI suggestions from these checks →</button>
+                <p style="font-size:12px;color:var(--text-muted);margin:6px 0">Only scores and summary metrics go to GLM on request. Files, URLs and your text stay out of the prompt.</p>
+                <p role="status" style="white-space:pre-line;font-size:14px;line-height:1.7"></p>
+            </div>
             <!-- Paywall wrap: advice + action plan blurred -->
             <div class="paywall-wrap" id="paywallWrap">
                 <div class="paywall-blur" id="paywallBlur">
@@ -231,7 +238,7 @@
                     </div>
                 </div>
                 <div class="paywall-gate" id="paywallGate">
-                    <div class="unlock-badge">Your report is ready</div>
+                    <div class="unlock-badge">Full review</div>
                     <h3>View the full portfolio review</h3>
                     <p>Includes prioritized recommendations and an action plan.<br>Also includes project-specific feedback and comparisons with your target schools.</p>
                     <div class="paywall-price">¥299 <span>One-time payment · Sent after payment</span></div>
@@ -281,7 +288,9 @@
         </div>
     </div>
 
-    <script src="/tools/portfolio-reviewer.js?v=20261224c"></script>
+    <script src="/tools/score-notes.js?v=20261224d"></script>
+    <script src="/tools/review-evidence.js?v=20261224d"></script>
+    <script src="/tools/portfolio-reviewer.js?v=20261224d"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){

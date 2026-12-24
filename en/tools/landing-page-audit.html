@@ -13,11 +13,11 @@
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/favicon-180x180.png" sizes="180x180">
 
-    <title>AI Landing Page Audit | Free SaaS Conversion Review | 1% Design Lab</title>
-    <meta name="description" content="Enter your SaaS URL for a free landing page review. Check the opening section, calls to action, trust signals and conversion funnel, then try three suggested improvements.">
+    <title>AI Landing Page Audit | Free SaaS page checks | 1% Design Lab</title>
+    <meta name="description" content="Check a public HTTPS landing page for headings, calls to action, trust signals, contact paths and mobile markup. Get three suggestions and optional AI feedback.">
     <meta name="keywords" content="landing page audit, SaaS conversion, landing page review, conversion rate optimization">
-    <meta property="og:title" content="AI Landing Page Audit | Free SaaS Conversion Review">
-    <meta property="og:description" content="Find possible conversion bottlenecks and get changes you can test.">
+    <meta property="og:title" content="AI Landing Page Audit | Free SaaS page checks | 1% Design Lab">
+    <meta property="og:description" content="Check a public HTTPS landing page for headings, calls to action, trust signals, contact paths and mobile markup. Get three suggestions and optional AI feedback.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://1-design-lab.com/en/tools/landing-page-audit">
     <meta property="og:image" content="https://1-design-lab.com/logo.jpg">
@@ -30,7 +30,7 @@
       "url": "https://1-design-lab.com/en/tools/landing-page-audit",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "A free conversion review for SaaS landing pages covering the opening section, calls to action, trust signals and the conversion funnel.",
+      "description": "Check a public HTTPS landing page for headings, calls to action, trust signals, contact paths and mobile markup. Get three suggestions and optional AI feedback.",
       "provider": { "@id": "https://1-design-lab.com/#organization", "@type": "Organization", "name": "1% Design Lab" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
     }
@@ -62,8 +62,8 @@
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Landing Page Audit | Free SaaS Conversion Review | 1% Design Lab">
-<meta name="twitter:description" content="Enter your SaaS URL for a free landing page review. Check the opening section, calls to action, trust signals and conversion funnel, then try three suggested improvements.">
+<meta name="twitter:title" content="AI Landing Page Audit | Free SaaS page checks | 1% Design Lab">
+<meta name="twitter:description" content="Check a public HTTPS landing page for headings, calls to action, trust signals, contact paths and mobile markup. Get three suggestions and optional AI feedback.">
 <meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
 </head>
 <body data-biz="studio">
@@ -95,7 +95,7 @@
             </div>
             <div class="tool-badge">AI audit</div>
             <h1>Landing page audit</h1>
-            <p>Enter your SaaS website to assess five aspects of the conversion funnel.<br>Find potential drop-off points and get three changes you can try.</p>
+            <p>Check a public page’s HTML for obstacles to taking action.<br>Get three suggestions and optional AI feedback.</p>
         </header>
 
         <!-- Input Form -->
@@ -106,7 +106,9 @@
                 <button class="audit-btn" id="auditBtn" onclick="startAudit()">Start audit →</button>
             </div>
             <label class="form-label" for="contextInput" style="margin-top:4px">Additional context <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
-            <textarea class="context-textarea" id="contextInput" placeholder="For example: We build invoice automation for finance teams at small and midsize businesses. We want to understand why few visitors sign up."></textarea>
+            <textarea class="context-textarea" id="contextInput" maxlength="1200" placeholder="For example: We build invoice automation for finance teams at small and midsize businesses. We want to understand why few visitors sign up."></textarea>
+            <p style="color:var(--text-muted);font-size:12px;margin-top:8px">Use a public HTTPS page without sign-in links or private tokens. Only the initial HTML is checked, before scripts run.</p>
+            <p role="alert" id="auditError" style="color:#ffbb90;line-height:1.6" hidden></p>
             <div class="free-count" id="freeCount">
                 <span class="count-dot" id="countDot"></span>
                 <span id="countText"></span>
@@ -117,14 +119,7 @@
         <div class="loading-state" id="loadingState">
             <div class="loader"></div>
             <p style="color:var(--text-muted);font-size:14px">Analyzing your landing page…</p>
-            <div class="loading-steps" id="loadingSteps">
-                <div class="loading-step" id="ls1">Reading page content</div>
-                <div class="loading-step" id="ls2">Reviewing the opening section and value proposition</div>
-                <div class="loading-step" id="ls3">Checking calls to action and trust signals</div>
-                <div class="loading-step" id="ls4">Reviewing the conversion funnel</div>
-                <div class="loading-step" id="ls5">Preparing recommendations</div>
-            </div>
-        </div>
+</div>
 
         <!-- Result -->
         <div class="result-wrap" id="resultWrap">
@@ -133,7 +128,7 @@
                 <div class="score-row">
                     <div>
                         <div class="score-big" id="scoreBig" style="color:var(--mint)">--</div>
-                        <div class="score-label">Overall conversion score</div>
+                        <div class="score-label">Page checklist score</div>
                     </div>
                     <div>
                         <div class="score-grade" id="scoreGrade"></div>
@@ -141,6 +136,7 @@
                     </div>
                 </div>
                 <div class="score-dims" id="scoreDims"></div>
+                <p id="auditEvidence" style="color:var(--text-muted);font-size:13px;line-height:1.7;margin-top:14px"></p>
             </div>
 
             <!-- Top 3 fixes (always visible) -->
@@ -150,6 +146,11 @@
             </div>
 
             <!-- Detailed findings (paywalled for 2+ uses) -->
+            <div id="scoreNotes" style="margin:16px 0;padding:18px;border:1px solid var(--border-subtle,#393939);border-radius:14px;overflow-wrap:anywhere">
+                <button type="button" style="color:var(--mint,#72efca);font:inherit;font-weight:600;cursor:pointer;background:none;border:0;padding:0">Get AI suggestions from these checks →</button>
+                <p style="font-size:12px;color:var(--text-muted);margin:6px 0">Only scores and summary metrics go to GLM on request. Files, URLs and your text stay out of the prompt.</p>
+                <p role="status" style="white-space:pre-line;font-size:14px;line-height:1.7"></p>
+            </div>
             <div id="detailSection">
                 <div class="section-card">
                     <h3>Full issue list</h3>
@@ -199,7 +200,8 @@
         </div>
     </div>
 
-    <script src="/tools/landing-page-audit.js"></script>
+    <script src="/tools/score-notes.js?v=20261224d"></script>
+    <script src="/tools/landing-page-audit.js?v=20261224d"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){

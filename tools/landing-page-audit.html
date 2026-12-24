@@ -13,11 +13,11 @@
     <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="../favicon-180x180.png" sizes="180x180">
 
-    <title>AI 落地页审计工具 | 免费 SaaS 转化率诊断 | 1% Design Lab</title>
-    <meta name="description" content="免费的 AI 落地页审计。输入你的 SaaS 网址，AI 分析首屏、行动按钮清晰度、信任信号和转化漏斗上的断点，给出 3 条马上能执行的优化建议。">
+    <title>AI 落地页审计 | 免费检查 SaaS 页面与转化路径 | 1% Design Lab</title>
+    <meta name="description" content="输入公开的 HTTPS 落地页地址，检查实际 HTML 中的标题、行动按钮、信任信号、联系路径和移动端设置。免费查看五个维度的参考分和三条建议，也可使用 AI 解读指标。">
     <meta name="keywords" content="落地页审计,SaaS转化优化,落地页诊断,CRO优化,AI网页分析">
-    <meta property="og:title" content="AI 落地页审计 | 免费 SaaS 转化率诊断">
-    <meta property="og:description" content="输入你的 SaaS 网址，AI 分析转化漏斗断点，给出可执行优化建议">
+    <meta property="og:title" content="AI 落地页审计 | 免费检查 SaaS 页面与转化路径 | 1% Design Lab">
+    <meta property="og:description" content="输入公开的 HTTPS 落地页地址，检查实际 HTML 中的标题、行动按钮、信任信号、联系路径和移动端设置。免费查看五个维度的参考分和三条建议，也可使用 AI 解读指标。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://1-design-lab.com/tools/landing-page-audit">
     <meta property="og:image" content="https://1-design-lab.com/logo.jpg">
@@ -30,7 +30,7 @@
       "url": "https://1-design-lab.com/tools/landing-page-audit",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "面向SaaS落地页的免费AI转化率诊断工具，分析首屏、行动按钮、信任信号与转化漏斗。",
+      "description": "输入公开的 HTTPS 落地页地址，检查实际 HTML 中的标题、行动按钮、信任信号、联系路径和移动端设置。免费查看五个维度的参考分和三条建议，也可使用 AI 解读指标。",
       "provider": { "@id": "https://1-design-lab.com/#organization", "@type": "Organization", "name": "1% Design Lab 梦想管理局" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
     }
@@ -62,8 +62,8 @@
 
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI 落地页审计工具 | 免费 SaaS 转化率诊断 | 1% Design Lab">
-<meta name="twitter:description" content="免费的 AI 落地页审计。输入你的 SaaS 网址，AI 分析首屏、行动按钮清晰度、信任信号和转化漏斗上的断点，给出 3 条马上能执行的优化建议。">
+<meta name="twitter:title" content="AI 落地页审计 | 免费检查 SaaS 页面与转化路径 | 1% Design Lab">
+<meta name="twitter:description" content="输入公开的 HTTPS 落地页地址，检查实际 HTML 中的标题、行动按钮、信任信号、联系路径和移动端设置。免费查看五个维度的参考分和三条建议，也可使用 AI 解读指标。">
 <meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
 </head>
 <body data-biz="studio">
@@ -95,7 +95,7 @@
             </div>
             <div class="tool-badge">AI 审计</div>
             <h1>落地页审计</h1>
-            <p>输入你的 SaaS 网址，AI 从 5 个维度分析转化漏斗<br>找出断点，给出 3 条马上能执行的优化建议</p>
+            <p>检查公开网页的 HTML，找出访客可能卡住的地方。<br>获取三条改进建议，按需用 AI 解读检测指标。</p>
         </header>
 
         <!-- Input Form -->
@@ -106,7 +106,9 @@
                 <button class="audit-btn" id="auditBtn" onclick="startAudit()">开始审计 →</button>
             </div>
             <label class="form-label" for="contextInput" style="margin-top:4px">背景补充 <span style="font-weight:400;color:var(--text-muted)">（可选）</span></label>
-            <textarea class="context-textarea" id="contextInput" placeholder="例如：这是一个 B2B SaaS 产品，面向中小企业财务团队，核心功能是发票管理自动化。目前转化率较低，想了解哪里有问题..."></textarea>
+            <textarea class="context-textarea" id="contextInput" maxlength="1200" placeholder="例如：这是一个 B2B SaaS 产品，面向中小企业财务团队，核心功能是发票管理自动化。目前转化率较低，想了解哪里有问题..."></textarea>
+            <p style="color:var(--text-muted);font-size:12px;margin-top:8px">仅填写可公开访问的 HTTPS 地址。请勿粘贴登录或分享密钥。仅检查原始 HTML，无法看到脚本加载后的画面。</p>
+            <p role="alert" id="auditError" style="color:#ffbb90;line-height:1.6" hidden></p>
             <div class="free-count" id="freeCount">
                 <span class="count-dot" id="countDot"></span>
                 <span id="countText"></span>
@@ -116,15 +118,8 @@
         <!-- Loading State -->
         <div class="loading-state" id="loadingState">
             <div class="loader"></div>
-            <p style="color:var(--text-muted);font-size:14px">AI 正在分析你的落地页...</p>
-            <div class="loading-steps" id="loadingSteps">
-                <div class="loading-step" id="ls1">抓取页面内容</div>
-                <div class="loading-step" id="ls2">分析首屏和价值主张</div>
-                <div class="loading-step" id="ls3">检测行动按钮清晰度和信任信号</div>
-                <div class="loading-step" id="ls4">评估转化漏斗完整性</div>
-                <div class="loading-step" id="ls5">生成优化建议</div>
-            </div>
-        </div>
+            <p style="color:var(--text-muted);font-size:14px">正在读取网页并检查 HTML…</p>
+</div>
 
         <!-- Result -->
         <div class="result-wrap" id="resultWrap">
@@ -133,7 +128,7 @@
                 <div class="score-row">
                     <div>
                         <div class="score-big" id="scoreBig" style="color:var(--mint)">--</div>
-                        <div class="score-label">综合转化得分</div>
+                        <div class="score-label">页面检查分</div>
                     </div>
                     <div>
                         <div class="score-grade" id="scoreGrade"></div>
@@ -141,6 +136,7 @@
                     </div>
                 </div>
                 <div class="score-dims" id="scoreDims"></div>
+                <p id="auditEvidence" style="color:var(--text-muted);font-size:13px;line-height:1.7;margin-top:14px"></p>
             </div>
 
             <!-- 前三 fixes (always visible) -->
@@ -150,6 +146,11 @@
             </div>
 
             <!-- Detailed findings (paywalled for 2+ uses) -->
+            <div id="scoreNotes" style="margin:16px 0;padding:18px;border:1px solid var(--border-subtle,#393939);border-radius:14px;overflow-wrap:anywhere">
+                <button type="button" style="color:var(--mint,#72efca);font:inherit;font-weight:600;cursor:pointer;background:none;border:0;padding:0">用 AI 解读检测指标 →</button>
+                <p style="font-size:12px;color:var(--text-muted);margin:6px 0">点击后仅将评分和统计指标发送给智谱 GLM，不含作品、网址和输入的原文。</p>
+                <p role="status" style="white-space:pre-line;font-size:14px;line-height:1.7"></p>
+            </div>
             <div id="detailSection">
                 <div class="section-card">
                     <h3>完整问题清单</h3>
@@ -199,7 +200,8 @@
         </div>
     </div>
 
-    <script src="/tools/landing-page-audit.js"></script>
+    <script src="/tools/score-notes.js?v=20261224d"></script>
+    <script src="/tools/landing-page-audit.js?v=20261224d"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){

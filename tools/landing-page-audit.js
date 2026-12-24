@@ -31,130 +31,109 @@ document.getElementById('urlInput').addEventListener('keydown', e => {
 });
 
 async function startAudit() {
-    const url = document.getElementById('urlInput').value.trim();
-    if (!url) { document.getElementById('urlInput').focus(); return; }
-
-    const uses = await getUseCount(TOOL_NAME);
-    await incrementUseCount(TOOL_NAME);
-    await updateFreeCount();
-
-    document.getElementById('auditForm').style.display = 'none';
-    document.getElementById('resultWrap').classList.remove('active');
-    document.getElementById('loadingState').classList.add('active');
-
-    animateLoadingSteps().then(() => {
-        const context = document.getElementById('contextInput').value.trim();
-        const result = generateAuditResult(url, context, uses);
-        renderResult(url, result, uses >= FREE_LIMIT);
-        document.getElementById('loadingState').classList.remove('active');
-        document.getElementById('resultWrap').classList.add('active');
-        gtag('event', 'lp_audit_complete', { url_domain: getDomain(url), use_count: uses + 1 });
-    });
-}
-
-function animateLoadingSteps() {
-    const steps = ['ls1','ls2','ls3','ls4','ls5'];
-    return new Promise(resolve => {
-        steps.forEach((id, i) => {
-            setTimeout(() => {
-                document.getElementById(id).classList.add('done');
-                if (i === steps.length - 1) setTimeout(resolve, 400);
-            }, i * 700 + 300);
+    const button = document.getElementById('auditBtn');
+    if (button.disabled) return;
+    const warning = document.getElementById('auditError');
+    warning.hidden = true;
+    const input = document.getElementById('urlInput');
+    const raw = input.value.trim();
+    if (!raw) { input.focus(); return; }
+    let url;
+    try {
+        url = new URL(raw.includes('://') ? raw : 'https://' + raw);
+        if (url.protocol !== 'https:' || url.username || url.password || url.port || !url.hostname.includes('.')) throw Error();
+        url.hash='';
+    } catch {
+        warning.textContent=toolText('请填写公开的 HTTPS 网页地址。','Enter a public HTTPS page URL.');
+        warning.hidden=false;
+        return;
+    }
+    const form = document.getElementById('auditForm');
+    const loader = document.getElementById('loadingState');
+    const wrap = document.getElementById('resultWrap');
+    const context = document.getElementById('contextInput').value.trim();
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),15000);
+    button.disabled=true;
+    form.style.display='none';
+    loader.classList.add('active');
+    wrap.classList.remove('active');
+    let reason=toolText('无法读取网页。请检查公开地址，或使用跳转后的最终网址。','Page unavailable. Check the public URL or use the final destination after redirects.');
+    try {
+        const response = await fetch('/api/landing-audit',{
+            method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({url:url.href}),signal:ctrl.signal
         });
-    });
+        if(response.status===429) reason=toolText('请求较多，请稍后再试。','Too many requests. Try again shortly.');
+        if(response.status===400) reason=toolText('请使用不含密钥的公开 HTTPS 网页地址。','Use a public HTTPS page without credentials or private tokens.');
+        if(!response.ok) throw Error();
+        const {metrics}=await response.json();
+        if(!metrics || !Number.isInteger(metrics.headings)) throw Error();
+        const result=generateAuditResult(metrics,context);
+        const uses=await getUseCount(TOOL_NAME);
+        renderResult(url.href,result,uses>=FREE_LIMIT);
+        document.getElementById('auditEvidence').textContent=result.evidence;
+        setScoreNotes('Landing page HTML checks, scores out of 100',{...metrics,...result.dims});
+        wrap.classList.add('active');
+        incrementUseCount(TOOL_NAME).then(updateFreeCount).catch(()=>{});
+        gtag('event','lp_audit_complete',{url_domain:url.hostname,use_count:uses+1});
+    } catch {
+        form.style.display='block';
+        warning.textContent=reason+toolText(' 本次不扣免费次数。',' Your free allowance is unchanged.');
+        warning.hidden=false;
+    } finally {
+        clearTimeout(timer);
+        button.disabled=false;
+        loader.classList.remove('active');
+    }
 }
 
-function getDomain(url) {
-    try { return new URL(url.startsWith('http') ? url : 'https://' + url).hostname; } catch(e) { return url; }
-}
-
-// Rule-based audit engine
-function generateAuditResult(url, context, useCount) {
-    // Deterministic scoring based on URL + context signals
-    const domain = getDomain(url);
-    const hasContext = context.length > 20;
-    const isB2B = context.toLowerCase().includes('b2b') || context.toLowerCase().includes(toolText("企业", "enterprise")) || context.toLowerCase().includes('saas');
-    const isB2C = context.toLowerCase().includes('b2c') || context.toLowerCase().includes(toolText("用户", "user")) || context.toLowerCase().includes(toolText("消费", "consumer"));
-
-    // Generate pseudo-random but deterministic scores based on domain hash
-    const hash = [...domain].reduce((a,c) => a + c.charCodeAt(0), 0);
-    const seed = (n) => (((hash * 9301 + n * 49297) % 233280) / 233280);
-
-    const dims = {
-        hero: Math.round(45 + seed(1) * 35),
-        cta: Math.round(40 + seed(2) * 40),
-        trust: Math.round(35 + seed(3) * 45),
-        funnel: Math.round(40 + seed(4) * 35),
-        mobile: Math.round(50 + seed(5) * 30)
+// A checklist for initial HTML only. The optional brief selects advice, never the score.
+function generateAuditResult(m,context) {
+    const t=toolText;
+    const one=m.headings===1 && m.headingLength>0;
+    const dims={
+        hero:25*Number(m.title)+20*Number(m.description)+35*Number(one)+20*Number(one && m.headingLength>=8 && m.headingLength<=70),
+        cta:45*Number(m.actions>0)+35*Number(m.earlyAction)+20*Number(m.actions>=1 && m.actions<=6),
+        trust:35*Number(m.proof)+25*Number(m.policy)+20*Number(m.contact)+20*Number(m.pricing),
+        funnel:40*Number(m.contact || m.form)+25*Number(m.actions>0)+15*Number(m.sections>0)+20*Number((m.form||m.contact) && m.fields<=5),
+        mobile:50*Number(m.viewport)+15*Number(m.lang)+15*Number(m.images===m.alt)+20*Number(!m.images || m.responsive>0)
     };
-
-    // Adjust based on context signals
-    if (isB2B) { dims.trust += 5; dims.cta -= 5; }
-    if (hasContext) { Object.keys(dims).forEach(k => dims[k] = Math.min(92, dims[k] + 3)); }
-
-    Object.keys(dims).forEach(k => { dims[k] = Math.max(18, Math.min(92, dims[k])); });
-    const overall = Math.round(Object.values(dims).reduce((a,b) => a+b, 0) / Object.keys(dims).length);
-
-    const fixes = generateTopFixes(dims, isB2B, hasContext, domain);
-    const findings = generateFindings(dims, isB2B, isB2C);
-    const funnelNotes = generateFunnelNotes(dims, isB2B);
-
-    return { dims, overall, fixes, findings, funnelNotes };
-}
-
-function generateTopFixes(dims, isB2B, hasContext, domain) {
-    const allFixes = [
-        { threshold: 'cta', score: dims.cta, text: `<strong>${toolText("让行动按钮更具体。", "Make the call to action more specific.")}</strong>${toolText("把“立即注册”换成写明好处的文案，比如“免费开始节省 2 小时/天”或“14 天免费试用 无需信用卡”。具体的行动按钮平均可提升转化率 45%。", " Explain the benefit of clicking. Try “Start saving two hours a day” or “Start a 14-day trial without a credit card,” and measure the effect on conversion.")}`, priority: 'high' },
-        { threshold: 'hero', score: dims.hero, text: `<strong>${toolText("首屏 10 秒测试。", "Run a ten-second test on the opening section.")}</strong>${toolText("遮住你的 Logo，随机找 3 个人看页面 10 秒，然后问“这个产品是做什么的”。如果有超过 1 个人说不清楚，首屏的价值主张就需要重写，聚焦到一个最核心的利益点。", " Hide the logo and ask three people to look at the page for ten seconds. If they cannot explain what the product does, focus the opening message on its main benefit.")}`, priority: 'high' },
-        { threshold: 'trust', score: dims.trust, text: `<strong>${toolText("在首屏正下方加信任信号。", "Add trust signals below the opening section.")}</strong>${isB2B ? toolText("加入客户 Logo 墙（哪怕只有 3 个）、用户数据（“已帮助 500+ 企业”），或者第三方评分（G2/Capterra）。", " Show client logos, verifiable usage figures or third-party ratings from G2 or Capterra.") : toolText("加入真实用户评价截图和具体数字（“帮助 XX 人节省了 XX 时间”）。", " Show genuine customer reviews and specific figures such as time saved.")}${toolText("首屏缺少信任信号，是转化率低的常见原因之一。", " Missing evidence on the first screen can reduce confidence.")}`, priority: 'high' },
-        { threshold: 'funnel', score: dims.funnel, text: `<strong>${toolText("加一个过渡性的行动按钮。", "Offer a lower-commitment next step.")}</strong>${toolText("首屏的主行动按钮门槛太高（立刻注册或购买），可以在旁边加一个门槛低的次级行动按钮，比如“先看演示视频”或“查看案例”，让还在犹豫的用户有地方可去，不至于直接离开。", " Alongside the primary registration or purchase button, let visitors watch a demo or read a case study while they are still considering the product.")}`, priority: 'mid' },
-        { threshold: 'mobile', score: dims.mobile, text: `<strong>${toolText("把移动端行动按钮固定在底部。", "Keep the mobile call to action within reach.")}</strong>${toolText("在手机屏幕底部加一条固定的操作栏，用户无论滚到哪都点得到。移动端流量往往占 50%+。", " Try a fixed action at the bottom of the screen so people can act while scrolling. Mobile visitors may account for over half your traffic.")}`, priority: 'mid' }
+    const overall=Math.round(Object.values(dims).reduce((a,b)=>a+b,0)/5);
+    const findings=[];
+    function check(ok,area,text,priority='mid') {
+        if(!ok) findings.push({area,priority,text});
+    }
+    const title=t('标题','Heading'), action=t('行动按钮','Actions'), trust=t('信任','Trust'), mobile=t('移动端','Mobile');
+    check(one,title,t('设置一个清楚的 H1，写明服务对象和能解决的问题。','Use one H1 that names the audience and the problem you solve.'),'high');
+    check(m.viewport,mobile,t('加入适配设备宽度的 viewport 设置，再用手机打开检查。','Add a device-width viewport and test on a phone.'),'high');
+    check(m.actions,action,t('在产品介绍附近放一个明确的操作入口，例如预约演示或获取报价。','Add a specific action near the offer, such as booking a demo or asking for a quote.'),'high');
+    check(m.contact||m.form,action,t('检查访客是否能从页面直接联系团队或提交需求。','Check that visitors can reach you or submit a request from the page.'),'high');
+    if(one)check(m.headingLength>=8 && m.headingLength<=70,title,t('试读主标题，比较一个更具体、能一眼读完的版本。','Test a specific heading visitors can scan quickly.'));
+    check(m.title&&m.description,title,t('补全标题和页面摘要，让搜索访客能预判点开后的内容。','Make sure the page has a title and description that match the offer.'));
+    if(m.actions)check(m.earlyAction && m.actions<=6,action,t('检查页面开头能否找到主要按钮，减少重复或互相竞争的入口。','Check for a clear action near the start and reduce competing or repeated actions.'));
+    check(m.proof,trust,t('在承诺旁加入一项可核查的客户案例，说明使用前后有什么变化。','Put a verifiable case study next to the promise and describe what changed.'));
+    check(m.pricing,trust,t('说明如何定价或获取报价，避免访客点开后才发现额外要求。','Explain how pricing or quotes work before visitors commit.'));
+    check(m.policy,trust,t('核对收集联系信息的地方是否有清楚的隐私说明。','Check for a clear privacy notice wherever contact details are collected.'));
+    check(m.fields<=5,action,t('检查首次联系时能否少填几项，把可选问题留到后续沟通。','Check whether optional questions can wait until after first contact.'));
+    check(!m.images||m.responsive,mobile,t('检查大图在窄屏的下载尺寸，按需设置 srcset 或 sizes。','Review image sizes for narrow screens and add srcset or sizes where appropriate.'));
+    check(m.alt===m.images,mobile,t('补充图片 alt 属性，装饰图片可使用空值。','Add missing alt attributes. Use empty alt text for purely decorative images.'));
+    check(m.lang,mobile,t('在 HTML 根节点标明语言。','Declare the document language on the HTML element.'));
+    const fixes=[...findings];
+    const extra=/企业|演示|b2b|demo/i.test(context) ?
+        t('走一遍预约演示流程，确认提交后能看到具体的回复时间。','Walk through booking a demo and check the confirmation gives a reply time.') :
+        t('请新访客试用一次主要操作，记录在哪一步犹豫。','Observe a new visitor trying the primary action and note any hesitation.');
+    fixes.push({text:extra},{text:t('在手机上实测按钮和输入框，确认键盘没有挡住下一步。','Check that the phone keyboard does not hide the next action.')},
+        {text:t('分别记录点击和成功提交次数，验证修改前后的差异。','Compare clicks and successful submissions before and after the change.')});
+    if(context && fixes.length>3) fixes.splice(2,0,fixes.splice(findings.length,1)[0]);
+    const funnelNotes=[
+        {status:one?'ok':'warn',stage:title,text:t('H1 数量 ','H1 count ')+m.headings},
+        {status:m.earlyAction?'ok':'warn',stage:action,text:t('按按钮文字和咨询标记识别的入口数 ','Action labels or contact controls detected ')+m.actions},
+        {status:m.form||m.contact?'ok':'warn',stage:t('联系路径','Contact path'),text:m.form||m.contact?t('检测到联系入口或表单，请实测提交过程。','Contact or form found. Test actual submission.'):t('未识别到联系入口或表单。','No contact or form detected.')}
     ];
-
-    return allFixes.sort((a,b) => a.score - b.score).slice(0,3);
-}
-
-function generateFindings(dims, isB2B, isB2C) {
-    const findings = [];
-    const dimMeta = {
-        hero: { label: toolText("首屏 & 价值主张", "Opening section and value proposition"), icon: '🎯' },
-        cta: { label: toolText("行动按钮清晰度", "Clarity of calls to action"), icon: '⚡' },
-        trust: { label: toolText("信任信号", "Trust signals"), icon: '🔒' },
-        funnel: { label: toolText("转化漏斗", "Conversion funnel"), icon: '📊' },
-        mobile: { label: toolText("移动端体验", "Mobile experience"), icon: '📱' }
-    };
-
-    if (dims.hero < 65) {
-        findings.push({ area: dimMeta.hero.label, priority: dims.hero < 45 ? 'high' : 'mid',
-            text: `${toolText("价值主张不够聚焦。访客会在 7 秒内判断“这和我有没有关系”，Hero 文案要直接说清楚为谁解决什么问题、结果是什么。少用“强大”“灵活”“智能”这类形容词，换成具体的数字和场景。", "Focus the opening message. Tell visitors who the product helps, what problem it solves and what outcome to expect. Replace broad claims with concrete situations or numbers.")}` });
-    }
-    if (dims.cta < 65) {
-        findings.push({ area: dimMeta.cta.label, priority: dims.cta < 45 ? 'high' : 'mid',
-            text: `${toolText("行动按钮文案太通用（比如“了解更多”“立即开始”）。好的行动按钮要写出用户点击后能得到的好处。建议做 A/B 测试，把行动按钮文案换成写明具体好处的版本。", "The button text is generic. Test a specific description of what happens after the click against labels such as “Learn more” or “Get started.”")}` });
-    }
-    if (dims.trust < 65) {
-        findings.push({ area: dimMeta.trust.label, priority: dims.trust < 45 ? 'high' : 'mid',
-            text: `${isB2B ? toolText("B2B 产品尤其需要信任信号。采购决策者需要看到客户案例、安全合规信息和公司背书，建议首屏加上客户 Logo 和 1 条真实引用。", "Business buyers look for customer cases, security information and references. Add client logos and a genuine customer quote to the first screen.") : toolText("用户评价、数据证明和媒体报道不够显眼。信任信号应该出现在首屏，只在页面底部放是不够的。", "Bring customer reviews, usage figures or press mentions onto the first screen so visitors can see evidence as they read your offer.")}` });
-    }
-    if (dims.funnel < 65) {
-        findings.push({ area: dimMeta.funnel.label, priority: dims.funnel < 45 ? 'high' : 'mid',
-            text: `${toolText("转化漏斗的层级不清晰。用户从“感兴趣”到“注册或购买”之间，缺少足够的信息和中间步骤。建议检查两件事：有没有 演示、试用、案例这类门槛低的入口？有没有足够的 FAQ 来解答顾虑？", "The funnel needs more information between first interest and registration or purchase. Offer a demo, trial or case study, and answer common questions.")}` });
-    }
-    if (dims.mobile < 65) {
-        findings.push({ area: dimMeta.mobile.label, priority: 'mid',
-            text: `${toolText("移动端体验可能有问题。逐项检查：首屏的文字在手机上要不要滚动才能看到行动按钮？图片有没有被压缩变形？表单在手机上好不好填？", "Check the mobile layout. Can visitors reach the first action easily? Are images distorted? Are the forms easy to complete?")}` });
-    }
-
-    return findings;
-}
-
-function generateFunnelNotes(dims, isB2B) {
-    return [
-        { stage: toolText("认知阶段", "Awareness"), status: dims.hero > 60 ? 'ok' : 'warn', text: dims.hero > 60 ? toolText("价值主张传达基本清晰，访客能快速理解产品定位", "Visitors can quickly identify the product and its value.") : toolText("首屏价值主张不够清晰，访客可能在 7 秒内失去兴趣", "The opening message is unclear and visitors may lose interest in the first seven seconds.") },
-        { stage: toolText("兴趣阶段", "Interest"), status: dims.trust > 60 ? 'ok' : 'warn', text: dims.trust > 60 ? toolText("信任信号存在，有助于建立初步信任", "Visible trust signals help establish credibility.") : toolText("信任信号不足，访客难以形成购买意愿", "Visitors need more evidence before they can consider buying.") },
-        { stage: toolText("决策阶段", "Decision"), status: dims.funnel > 60 ? 'ok' : 'warn', text: dims.funnel > 60 ? toolText("有足够的信息支撑决策", "Visitors have enough information to make a decision.") : toolText("缺少足够的 FAQ、案例、对比信息，难以完成决策", "Add FAQs, case studies or comparisons to support a decision.") },
-        { stage: toolText("行动阶段", "Action"), status: dims.cta > 60 ? 'ok' : 'warn', text: dims.cta > 60 ? toolText("行动按钮存在且相对清晰", "The call to action is visible and reasonably clear.") : toolText("行动按钮过于通用，点击动力不足", "A generic call to action gives visitors little incentive to click.") }
-    ];
+    const evidence=t('HTML 检查 · H1 '+m.headings+' 个，行动入口 '+m.actions+' 个，图片 '+m.images+' 张，含 alt 属性 '+m.alt+' 张。分数反映检查项覆盖情况，无法预测实际转化率。',
+        'HTML checks · '+m.headings+' H1, '+m.actions+' action controls, '+m.images+(m.images===1?' image, ':' images, ')+m.alt+' with alt attributes. This checklist cannot predict conversion rates.');
+    return {overall,dims,findings,fixes:fixes.slice(0,3),funnelNotes,evidence};
 }
 
 function renderResult(url, result, showPaywall) {
@@ -167,8 +146,8 @@ function renderResult(url, result, showPaywall) {
     const scoreColor = overall >= 65 ? 'var(--green)' : overall >= 45 ? 'var(--yellow)' : 'var(--red)';
     document.getElementById('scoreBig').style.color = scoreColor;
     document.getElementById('scoreBig').textContent = overall;
-    const grade = overall >= 70 ? toolText("转化力较强", "Strong conversion potential") : overall >= 50 ? toolText("有明显改进空间", "Clear room for improvement") : toolText("转化率可能较低", "Conversion may be low");
-    const desc = overall >= 70 ? toolText("继续优化细节", "Refine the details") : overall >= 50 ? toolText("重点修复高优先问题", "Prioritize the most important issues") : toolText("建议系统性重构", "Consider restructuring the page");
+    const grade = overall >= 70 ? toolText("多数检查项通过", "Most checks passed") : overall >= 50 ? toolText("有明显改进空间", "Clear room for improvement") : toolText("多项未检测到", "Several signals missing");
+    const desc = overall >= 70 ? toolText("继续优化细节", "Refine the details") : overall >= 50 ? toolText("重点修复高优先问题", "Prioritize the most important issues") : toolText("请核对实际页面", "Review the actual page");
     document.getElementById('scoreGrade').textContent = grade;
     document.getElementById('scoreGrade').style.color = scoreColor;
     document.getElementById('scoreDesc').textContent = desc;
@@ -273,8 +252,8 @@ async function maybeShowLoginNudge() {
 async function resetAudit() {
     document.getElementById('auditForm').style.display = 'block';
     document.getElementById('resultWrap').classList.remove('active');
+    setScoreNotes('',{});
     document.getElementById('urlInput').value = '';
     document.getElementById('contextInput').value = '';
-    document.querySelectorAll('.loading-step').forEach(el => el.classList.remove('done'));
     await updateFreeCount();
 }

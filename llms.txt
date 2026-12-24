@@ -77,8 +77,8 @@ Student work shown on the site is labelled by discipline only; it is not tied to
 
 - [Portfolio cost and timeline calculator](https://1-design-lab.com/tools/portfolio-calculator)
 - [Design school matcher](https://1-design-lab.com/tools/school-matcher)
-- [AI portfolio reviewer](https://1-design-lab.com/tools/portfolio-reviewer): Basic scores are free; the complete AI report is listed at ¥299.
-- [AI landing page audit](https://1-design-lab.com/tools/landing-page-audit)
+- [AI portfolio reviewer](https://1-design-lab.com/tools/portfolio-reviewer): Free questionnaire and in-browser image and PDF checks with optional AI interpretation of metrics. Full report ¥299.
+- [AI landing page audit](https://1-design-lab.com/tools/landing-page-audit) checks the initial HTML of a public HTTPS page. Optional AI suggestions use summary metrics.
 
 ## Citation guidance
 
