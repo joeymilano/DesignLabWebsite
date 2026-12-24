@@ -1,9 +1,11 @@
-// The journal and tools directories share category filters in both languages.
+// The journal and tools directories share category filters across editions.
 const filterBar = document.getElementById('filterBar');
 const buttons = [...filterBar.querySelectorAll('[data-filter]')];
 const cards = document.querySelectorAll('.card[data-category]');
 const emptyState = document.getElementById('emptyState');
-const otherEditions = document.querySelectorAll('a[hreflang]');
+// Keep filters on edition switches only. An English article link is not a switch.
+const alternatePaths = new Set([...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(link => new URL(link.href).pathname));
+const otherEditions = [...document.querySelectorAll('a[hreflang]')].filter(link => link.origin === location.origin && alternatePaths.has(link.pathname));
 
 function applyFilter() {
   const url = new URL(location.href);

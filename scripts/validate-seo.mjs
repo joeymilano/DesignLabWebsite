@@ -139,17 +139,19 @@ for (const [url, { source, relative }] of pages) {
   const language = source.match(/<html lang="([^"]+)"/i)?.[1];
   const pathName = new URL(url).pathname;
   const expectedLanguage = pathName.startsWith('/en/') ? 'en' :
-    pathName.startsWith('/zh-hant/') ? 'zh-Hant' : 'zh-CN';
+    pathName.startsWith('/zh-hant/') ? 'zh-Hant' : pathName.startsWith('/es/') ? 'es' : 'zh-CN';
   if (language !== expectedLanguage) errors.push(`${relative}: page language must match its URL`);
   if (!alternates.some(([, lang, href]) => lang === language && href === url)) errors.push(`${relative}: hreflang missing self reference`);
-  const basePath = pathName.replace(/^\/(?:en|zh-hant)\//, '/');
-  const required = [['zh-CN', ''], ['en', '/en']];
-  if (language === 'zh-Hant' || pages.has(origin + '/zh-hant' + basePath)) {
-    required.push(['zh-Hant', '/zh-hant']);
+  const basePath = pathName === '/en/design-portfolio/' ? '/portfolio/' : pathName.replace(/^\/(?:en|es|zh-hant)\//, '/');
+  const english = basePath === '/portfolio/' ? '/en/design-portfolio/' : '/en' + basePath;
+  const required = [['zh-CN', origin + basePath], ['en', origin + english]];
+  for (const [locale, prefix] of [['zh-Hant', '/zh-hant'], ['es', '/es']]) {
+    const variant = origin + prefix + basePath;
+    if (pages.has(variant)) required.push([locale, variant]);
   }
-  for (const [locale, prefix] of required) {
+  for (const [locale, destination] of required) {
     const entries = alternates.filter(([, lang]) => lang === locale);
-    if (entries.length !== 1 || (required.length === 3 && entries[0][2] !== origin + prefix + basePath)) {
+    if (entries.length !== 1 || entries[0][2] !== destination) {
       errors.push(`${relative}: missing or incorrect ${locale} alternate`);
     }
   }
@@ -163,10 +165,15 @@ for (const [url, { source, relative }] of pages) {
     const target = new URL(href, url);
     if (target.origin !== origin) continue;
     const base = `${target.origin}${target.pathname}`;
-    if (pages.has(base) && target.pathname.startsWith('/en/') !== (language === 'en')) {
+    const targetLanguage = pages.get(base)?.source.match(/<html lang="([^"]+)"/i)?.[1];
+    if (targetLanguage && targetLanguage !== language) {
       const isSwitcher = alternates.some(([, lang, dest]) =>
         dest === base && lang !== 'x-default' && tag.includes(`hreflang="${lang}"`));
-      if (!isSwitcher) {
+      const spanishFallback = language === 'es' && targetLanguage === 'en' &&
+        tag.includes('hreflang="en"') && !pages.has(origin + '/es' + target.pathname.slice(3));
+      const traditionalFallback = language === 'zh-Hant' && targetLanguage === 'zh-CN' &&
+        !pages.has(origin + '/zh-hant' + target.pathname);
+      if (!isSwitcher && !spanishFallback && !traditionalFallback) {
         errors.push(`${relative}: ordinary link changes language: ${href}`);
       }
     }
@@ -179,6 +186,24 @@ for (const [url, { source, relative }] of pages) {
 }
 for (const url of sitemapUrls) {
   if (url !== `${origin}/` && !inbound.has(url)) errors.push(`Orphan page: ${url}`);
+}
+
+// Only untranslated pages get redirects. A rule on a published URL would hide the HTML.
+const redirects = new Map();
+for (const line of (await readFile(path.join(root, '_redirects'), 'utf8')).split('\n')) {
+  const [from, to, status] = line.trim().split(/\s+/);
+  if (!from.startsWith('/es/')) continue;
+  if (pages.has(origin + from) || redirects.has(from)) errors.push(`_redirects: conflicting rule for ${from}`);
+  if (!pages.has(origin + to)) errors.push(`_redirects: non-canonical destination ${to}`);
+  redirects.set(from, { to, status });
+}
+for (const url of pages.keys()) {
+  const english = new URL(url).pathname;
+  if (!english.startsWith('/en/')) continue;
+  const spanish = '/es' + english.slice(3);
+  if (pages.has(origin + spanish)) continue;
+  const rule = redirects.get(spanish);
+  if (rule?.to !== english || rule.status !== '302') errors.push(`_redirects: expected ${spanish} to redirect to ${english} with 302`);
 }
 
 const robots = await readFile(path.join(root, 'robots.txt'), 'utf8');

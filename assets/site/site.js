@@ -37,7 +37,17 @@
     const open = root.classList.toggle('menu-open');
     burger.setAttribute('aria-expanded', open);
   });
-  $$('.mnav a').forEach(a => a.addEventListener('click', () => root.classList.remove('menu-open')));
+  const closeMenu = () => {
+    root.classList.remove('menu-open');
+    burger?.setAttribute('aria-expanded', 'false');
+  };
+  $$('.mnav a, .mnav [data-consult]').forEach(a => a.addEventListener('click', closeMenu));
+  addEventListener('keydown', event => {
+    if (event.key === 'Escape' && root.classList.contains('menu-open')) {
+      closeMenu();
+      burger?.focus();
+    }
+  });
 
   /* Reveal */
   const revealEls = $$('[data-reveal],[data-lines]');
@@ -250,6 +260,7 @@
       academy: ['目标院校和专业 / 申请阶段 / 已有材料 / 想解决的问题 / 截止日期',
                 'Target course and school / Degree level / Work so far / Main question / Deadline']
     };
+    const edition = window.labEdition;
     let intent;
     const prepare = (biz, topic) => {
       intent = biz;
@@ -261,15 +272,16 @@
       const mail = pane && $('.c-links a[href^="mailto:"]', pane);
       if (!mail) return;
       const heading = $('h2', pane);
-      if (heading) heading.textContent = topics[intent][zh ? 0 : 1];
+      const title = edition?.topics[intent] || topics[intent][zh ? 0 : 1];
+      if (heading) heading.textContent = title;
       const questions = briefs[intent] || briefs[biz];
-      const fields = questions[zh ? 0 : 1].split(' / ');
+      const fields = edition?.fields[intent] || edition?.fields[biz] || questions[zh ? 0 : 1].split(' / ');
       const prompt = $('.c-detail p', pane);
-      if (prompt) prompt.textContent = zh
+      if (prompt) prompt.textContent = edition ? edition.prompt(fields) : zh
         ? '微信或邮件都可以。请简单说明' + fields.join('、') + '。'
         : 'Email us or message us on WeChat. Include your ' + fields.slice(0, -1).join(', ').toLowerCase()
           + ' and ' + fields[fields.length - 1].toLowerCase() + '.';
-      const subject = '[1% Design Lab] ' + topics[intent][zh ? 0 : 1];
+      const subject = '[1% Design Lab] ' + title;
       const source = $('link[rel="canonical"]')?.href;
       const lines = fields.map(label => label + (zh ? '：' : ': '));
       if (source) lines.push('', source);

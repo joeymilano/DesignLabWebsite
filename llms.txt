@@ -1,12 +1,22 @@
 # 1% Design Lab 梦想管理局
 
-> 1% Design Lab is a Shanghai-based design and creative-technology studio operated by 上海光有序科技有限公司. It runs two distinct businesses under one brand: a Product Studio that designs and builds products for founders and companies, and a Portfolio Academy that designs portfolios, tutors art and design students and helps with school and scholarship applications. Chinese and English editions are available for the studio, its AI app development service, and the guides and cases linked below where an English edition is listed.
+> 1% Design Lab is a Shanghai-based design and creative-technology studio operated by 上海光有序科技有限公司. It runs two distinct businesses under one brand: a Product Studio that designs and builds products for founders and companies, and a Portfolio Academy that designs portfolios, tutors art and design students and helps with school and scholarship applications. The full site is available in Simplified Chinese and English. Selected services and guides are also available in Traditional Chinese and Spanish. Spanish links marked EN open the corresponding English page.
 
 Canonical site: https://1-design-lab.com/
 English: https://1-design-lab.com/en/
 Contact: super666joey@gmail.com
 Founder profile: https://joeyzhao.cc
 Studio address: 668 East Beijing Road, Huangpu District, Shanghai
+
+## 繁體中文
+
+- [首頁](https://1-design-lab.com/zh-hant/) · [產品設計工作室](https://1-design-lab.com/zh-hant/studio/) · [作品集學院](https://1-design-lab.com/zh-hant/academy/) · [指南](https://1-design-lab.com/zh-hant/blog/)
+- [建築作品集](https://1-design-lab.com/zh-hant/blog/architecture-portfolio-guide-2027) · [設計博士研究計劃與香港博士研究生獎學金](https://1-design-lab.com/zh-hant/blog/design-phd-application-research-proposal-guide-2027) · [作品集費用](https://1-design-lab.com/zh-hant/blog/portfolio-cost-guide)
+
+## Español
+
+- [Inicio](https://1-design-lab.com/es/) · [Estudio de diseño](https://1-design-lab.com/es/studio/) · [Academia de portafolios](https://1-design-lab.com/es/academy/) · [Guías](https://1-design-lab.com/es/blog/)
+- [Portafolio de arquitectura](https://1-design-lab.com/es/blog/architecture-portfolio-guide-2027) · [Cómo organizar un portafolio](https://1-design-lab.com/es/blog/portfolio-how-to-build) · [Costes de asesoría](https://1-design-lab.com/es/blog/portfolio-cost-guide) · [Presupuesto para ArtCenter](https://1-design-lab.com/es/blog/us-design-school-cost-2027)
 
 ## Product Studio — for founders and companies
 

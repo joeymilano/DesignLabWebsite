@@ -4,6 +4,7 @@
   'use strict';
   if (window.__agentInit) return; window.__agentInit = true;
 
+  var edition = window.labEdition;
   var english = document.documentElement.lang === 'en';
   var STUDENT_SERVICES = english ? [
     { k: ['scholarship', 'bursary'], a: 'We help with scholarship applications, from checking eligibility to reviewing your essay and supporting evidence. Send the award link and deadline for a quote.' },
@@ -63,6 +64,13 @@
 
   var CHIPS = english ? ['How much is portfolio design?', 'Can you help with scholarships?', 'How long does an AI product take?'] : ['作品集设计怎么收费', '能帮我申请奖学金吗', '做个 AI 产品要多久'];
 
+  if (edition) {
+    KNOWLEDGE = edition.knowledge;
+    SYS = [edition.instructions].concat(KNOWLEDGE.map(function (entry) { return entry.a; })).join('\n');
+    WELCOME = edition.welcome;
+    CHIPS = edition.chips;
+  }
+
   var $ = function (t) { return document.createElement(t); };
   var state = { open: false, busy: false, history: [] };
 
@@ -82,7 +90,7 @@
 
   // ---- UI ----
   var fab = el('agent-fab', 'button');
-  fab.setAttribute('aria-label', english ? 'Ask Meng, the studio assistant' : '问问小梦');
+  fab.setAttribute('aria-label', edition ? edition.ask : english ? 'Ask Meng, the studio assistant' : '问问小梦');
   fab.setAttribute('aria-expanded', 'false');
   fab.innerHTML = '<svg class="agent-dots" viewBox="0 0 24 24" aria-hidden="true">' +
     '<circle cx="12" cy="12" r="2.7" fill="currentColor"/>' +
@@ -92,25 +100,25 @@
     '<circle cx="12" cy="19.6" r="1.15" fill="currentColor"/>' +
     '<circle cx="5.5" cy="16.2" r="1.15" fill="currentColor"/>' +
     '<circle cx="5.5" cy="7.8" r="1.15" fill="currentColor"/>' +
-    '</svg><span>' + (english ? 'Ask Meng' : '问问小梦') + '</span>';
+    '</svg><span>' + (edition ? edition.ask : english ? 'Ask Meng' : '问问小梦') + '</span>';
 
   var panel = el('agent-panel');
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', english ? 'Studio assistant' : '智能助手小梦');
+  panel.setAttribute('aria-label', edition ? edition.assistant : english ? 'Studio assistant' : '智能助手小梦');
   panel.innerHTML =
     '<div class="agent-head">' +
       '<div class="agent-ava"><i class="blink"></i></div>' +
-      '<div><h3>' + (english ? 'Meng' : '小梦') + '</h3><p class="label mono">' + (english ? 'Studio assistant · Online' : '智能助手 · 在线') + '</p></div>' +
-      '<button class="agent-x" aria-label="' + (english ? 'Close' : '关闭') + '">✕</button>' +
+      '<div><h3>' + (edition ? edition.name : english ? 'Meng' : '小梦') + '</h3><p class="label mono">' + (edition ? edition.assistant : english ? 'Studio assistant · Online' : '智能助手 · 在线') + '</p></div>' +
+      '<button class="agent-x" aria-label="' + (edition ? edition.close : english ? 'Close' : '关闭') + '">✕</button>' +
     '</div>' +
     '<div class="agent-body"></div>' +
     '<div class="agent-chips"></div>' +
     '<div class="agent-foot">' +
       '<div class="agent-in">' +
-        '<textarea rows="1" placeholder="' + (english ? 'Ask Meng a question…' : '问小梦任何问题…') + '" aria-label="' + (english ? 'Your question' : '输入问题') + '"></textarea>' +
-        '<button class="agent-send" aria-label="' + (english ? 'Send' : '发送') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+        '<textarea rows="1" placeholder="' + (edition ? edition.placeholder : english ? 'Ask Meng a question…' : '问小梦任何问题…') + '" aria-label="' + (edition ? edition.placeholder : english ? 'Your question' : '输入问题') + '"></textarea>' +
+        '<button class="agent-send" aria-label="' + (edition ? edition.send : english ? 'Send' : '发送') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
       '</div>' +
-      '<button class="agent-wx">' + (english ? 'Talk to the team on WeChat →' : '找团队聊聊 → 微信咨询') + '</button>' +
+      '<button class="agent-wx">' + (edition ? edition.contact : english ? 'Talk to the team on WeChat →' : '找团队聊聊 → 微信咨询') + '</button>' +
     '</div>';
 
   var body = panel.querySelector('.agent-body');
@@ -221,7 +229,7 @@
       if (typing) typing.remove();
       if (!ans || !ans.trim()) {
         if (ask._bubble) { ask._bubble.remove(); ask._bubble = null; }
-        var text = fb || (english ? 'I don’t have a reliable answer for that. Use the WeChat button below to ask the team directly.' : '这个问题我拿不准，怕给你不靠谱的答案\n\n建议直接微信聊，老师会给你准的判断，点下面「微信咨询」就行');
+        var text = fb || (edition ? edition.unsure : english ? 'I don’t have a reliable answer for that. Use the WeChat button below to ask the team directly.' : '这个问题我拿不准，怕给你不靠谱的答案\n\n建议直接微信聊，老师会给你准的判断，点下面「微信咨询」就行');
         addMsg(text, 'bot');
       } else {
         if (!ask._bubble) ask._bubble = addMsg(ans.trim(), 'bot');

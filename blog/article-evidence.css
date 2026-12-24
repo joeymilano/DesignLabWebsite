@@ -190,8 +190,17 @@ h1 {
     padding-left: 3px;
 }
 
+.article-deck a,
 .article-content a {
     color: var(--mint);
+}
+
+.article-deck a {
+    text-underline-offset: 0.18em;
+}
+
+.article-content [id] {
+    scroll-margin-top: 5rem;
 }
 
 .lead-note,
