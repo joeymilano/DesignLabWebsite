@@ -1,5 +1,5 @@
 /* 1% Design Lab · 小梦 AI 助手
-   免费 AI: Puter.js (js.puter.com) 懒加载, 不可用时回退本地知识库 */
+   仅使用服务端指定的免费模型，不可用时回退本地知识库 */
 (function () {
   'use strict';
   if (window.__agentInit) return; window.__agentInit = true;
@@ -64,7 +64,7 @@
   var CHIPS = english ? ['How much is portfolio design?', 'Can you help with scholarships?', 'How long does an AI product take?'] : ['作品集设计怎么收费', '能帮我申请奖学金吗', '做个 AI 产品要多久'];
 
   var $ = function (t) { return document.createElement(t); };
-  var state = { open: false, busy: false, history: [], puterTried: false };
+  var state = { open: false, busy: false, history: [] };
 
   function fallback(q) {
     var s = q.toLowerCase();
@@ -159,47 +159,12 @@
   sendBtn.addEventListener('click', function () { ask(input.value); });
 
   // ---- AI ----
-  function loadPuter(cb) {
-    if (window.puter && window.puter.ai) return cb(true);
-    if (state.puterTried) return cb(false);
-    state.puterTried = true;
-    var s = document.createElement('script');
-    s.src = 'https://js.puter.com/v2/';
-    s.onload = function () { cb(!!(window.puter && window.puter.ai)); };
-    s.onerror = function () { cb(false); };
-    document.head.appendChild(s);
-  }
-
-  function withTimeout(promise, ms) {
-    return Promise.race([
-      promise,
-      new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })
-    ]);
-  }
-
   function askAI(q, onChunk) {
-    // provider 1: 服务端代理 /api/chat (key 藏在 Cloudflare), 前端零密钥
-    // 失败 -> provider 2: Puter.js (仅已登录 Puter 的访客) -> null -> 本地知识库
-    return glmChat(q, onChunk).then(function (ans) {
-      if (ans !== null) return ans;
-      return puterChat(q, onChunk);
-    });
-  }
-
-  function glmChat(q, onChunk) {
     var msgs = [{ role: 'system', content: SYS }].concat(state.history.slice(-8), [{ role: 'user', content: q }]);
-    var model = window.AGENT_MODEL || 'glm-4-flash';
-    var direct = !!window.AGENT_GLM_KEY; // 仅本地调试用: 前端直调 (生产勿配)
-    var url = direct ? 'https://open.bigmodel.cn/api/paas/v4/chat/completions' : '/api/chat';
-    var headers = { 'Content-Type': 'application/json' };
-    if (direct) headers['Authorization'] = 'Bearer ' + window.AGENT_GLM_KEY;
-    var payload = direct
-      ? { model: model, messages: msgs, temperature: 0.7, stream: true }
-      : { model: model, messages: msgs };
-    return fetch(url, {
+    return fetch('/api/chat', {
       method: 'POST',
-      headers: headers,
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: window.AGENT_MODEL || 'glm-4.7-flash', messages: msgs })
     }).then(function (res) {
       if (!res.ok || !res.body) throw new Error('glm http ' + res.status);
       var reader = res.body.getReader();
@@ -231,50 +196,6 @@
         pump();
       });
     }).catch(function () { return null; });
-  }
-
-  function puterChat(q, onChunk) {
-    return new Promise(function (resolve) {
-      loadPuter(function (ok) {
-        if (!ok) return resolve(null);
-        var signed = false;
-        try { signed = window.puter.auth.isSignedIn(); } catch (e) {}
-        if (!signed) return resolve(null);
-        var full = '';
-        var settled = false;
-        var finish = function () { if (!settled) { settled = true; resolve(full || null); } };
-        var timer = setTimeout(finish, 14000);
-        var msgs = [{ role: 'system', content: SYS }].concat(state.history.slice(-8), [{ role: 'user', content: q }]);
-        window.puter.ai.chat(msgs, { stream: true }).then(function (resp) {
-          var handleText = function (t) {
-            if (t) { full += t; onChunk(full); }
-          };
-          if (resp && typeof resp[Symbol.asyncIterator] === 'function') {
-            (async function () {
-              for await (var part of resp) {
-                if (settled) return;
-                handleText(part && (part.text || (part.choices && part.choices[0] && part.choices[0].delta && part.choices[0].delta.content)) || '');
-              }
-              clearTimeout(timer); finish();
-            })().catch(function () { clearTimeout(timer); finish(); });
-          } else if (resp && typeof resp.read === 'function') {
-            var pump = function () {
-              return resp.read().then(function (r) {
-                if (settled) return;
-                if (r.done) { clearTimeout(timer); finish(); return; }
-                handleText((r.value && r.value.text) || '');
-                pump();
-              }).catch(function () { clearTimeout(timer); finish(); });
-            };
-            pump();
-          } else {
-            var text = (resp && resp.message && resp.message.content) || (resp && resp.text) || '';
-            full = text; if (text) onChunk(text);
-            clearTimeout(timer); finish();
-          }
-        }).catch(function () { clearTimeout(timer); finish(); });
-      });
-    });
   }
 
   function ask(qRaw) {

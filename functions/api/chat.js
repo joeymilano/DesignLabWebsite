@@ -1,7 +1,9 @@
 // 1% Design Lab · /api/chat — 服务端代理, key 只存在 Cloudflare 环境变量
 // 部署后配置: Pages Dashboard → Settings → Environment variables → GLM_KEY = <你的新key>
 
-const ALLOWED_MODELS = new Set(['glm-4-flash', 'glm-4.7-flash', 'glm-5.3']);
+// The client cannot select a paid model or enable additional services.
+const FREE_MODEL = 'glm-4.7-flash';
+const TEXT_ROLES = new Set(['system', 'user', 'assistant']);
 const ALLOWED_ORIGINS = new Set([
   'https://1-design-lab.com',
   'https://www.1-design-lab.com',
@@ -45,7 +47,11 @@ export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('Origin') || '';
   const h = corsHeaders(origin);
 
-  if (!env.GLM_KEY) {
+  // Some deployments paste a quoted value, a shell assignment or an Authorization header.
+  const apiKey = (env.GLM_KEY || '').trim()
+    .replace(/^(?:GLM_KEY\s*=|Authorization\s*:)\s*/i, '')
+    .replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '').trim();
+  if (!apiKey || /\s/.test(apiKey)) {
     return Response.json({ error: 'GLM_KEY not configured' }, { status: 503, headers: h });
   }
 
@@ -61,43 +67,46 @@ export async function onRequestPost({ request, env }) {
     return Response.json({ error: 'bad json' }, { status: 400, headers: h });
   }
 
-  const model = ALLOWED_MODELS.has(body.model) ? body.model : 'glm-4-flash';
-  const messages = Array.isArray(body.messages) ? body.messages : null;
-  if (!messages || !messages.length) {
-    return Response.json({ error: 'messages required' }, { status: 400, headers: h });
+  // Cached clients may still request the older Flash alias.
+  if (body?.model !== undefined && body.model !== FREE_MODEL && body.model !== 'glm-4-flash') {
+    return Response.json({ error: 'model_not_allowed' }, { status: 400, headers: h });
   }
-  const total = messages.reduce((s, m) => s + (typeof m.content === 'string' ? m.content.length : 0), 0);
+  if (!Array.isArray(body?.messages) || !body.messages.length ||
+      !body.messages.every(m => TEXT_ROLES.has(m?.role) && typeof m.content === 'string')) {
+    return Response.json({ error: 'text messages required' }, { status: 400, headers: h });
+  }
+  const messages = body.messages.map(({ role, content }) => ({ role, content }));
+  const total = messages.reduce((s, m) => s + m.content.length, 0);
   if (total > MAX_CHARS) {
     return Response.json({ error: 'payload too large' }, { status: 413, headers: h });
   }
 
-  // Accept a raw key or the same value pasted with an Authorization prefix.
-  const apiKey = env.GLM_KEY.trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '').trim();
   const upstream = await fetch('https://open.bigmodel.cn/api/paas/v4/chat/completions', {
     method: 'POST',
+    redirect: 'error',
     headers: {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + apiKey
     },
     body: JSON.stringify({
-      model,
+      model: FREE_MODEL,
       messages,
       temperature: 0.7,
-      ...(model === 'glm-4.7-flash' ? { thinking: { type: 'disabled' } } : {}),
+      thinking: { type: 'disabled' },
       max_tokens: MAX_TOKENS,
       stream: true
     })
-  });
+  }).catch(() => null);
 
+  if (!upstream) {
+    return Response.json({ error: 'model_unavailable' }, { status: 502, headers: h });
+  }
   if (!upstream.ok || !upstream.body) {
     // Relay only the dependency status, never the prompt, key or response detail.
-    if (model === 'glm-4.7-flash') {
-      const data = await upstream.json().catch(() => null);
-      const code = String(data?.error?.code || '');
-      return Response.json({ error: 'model_unavailable', status: upstream.status,
-        code: /^\d{3,6}$/.test(code) ? code : null }, { status: 424, headers: h });
-    }
-    return Response.json({ error: 'upstream ' + upstream.status }, { status: 502, headers: h });
+    const data = await upstream.json().catch(() => null);
+    const code = String(data?.error?.code || '');
+    return Response.json({ error: 'model_unavailable', status: upstream.status,
+      code: /^\d{3,6}$/.test(code) ? code : null }, { status: 424, headers: h });
   }
 
   // 流式透传
@@ -105,7 +114,8 @@ export async function onRequestPost({ request, env }) {
     status: 200,
     headers: Object.assign(h, {
       'Content-Type': 'text/event-stream; charset=utf-8',
-      'Cache-Control': 'no-store'
+      'Cache-Control': 'no-store',
+      'X-Requested-Model': FREE_MODEL
     })
   });
 }
