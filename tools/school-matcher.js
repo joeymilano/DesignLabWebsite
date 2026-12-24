@@ -56,6 +56,15 @@ function updateProgress() {
     });
 }
 
+// Eligibility is independent of preference weights. A higher score cannot override budget.
+function rankSchools(major, budget, work, style, length, lang) {
+    return schools.filter(s => s.majors.includes(major) && s.budget.includes(budget))
+        .map(s => ({ ...s, score: 30 + 20 +
+            (s.work.includes(work) ? 15 : 0) + (s.style.includes(style) ? 15 : 0) +
+            (s.length.includes(length) ? 10 : 0) + (s.lang.includes(lang) ? 10 : 0) }))
+        .sort((a,b) => b.score - a.score).slice(0,3);
+}
+
 function showResult() {
     // Do not calculate, track or share a result with a missing answer.
     for (let i = 1; i <= totalSteps; i++) {
@@ -73,22 +82,22 @@ function showResult() {
 
     const { 1: major, 2: budget, 3: work, 4: style, 5: length, 6: lang } = state.answers;
 
-    const scored = schools.map(s => {
-        let score = 0;
-        if (s.majors.includes(major)) score += 30; else return { ...s, score: 0 };
-        if (s.budget.includes(budget)) score += 20; else score -= 10;
-        if (s.work.includes(work)) score += 15;
-        if (s.style.includes(style)) score += 15;
-        if (s.length.includes(length)) score += 10;
-        if (s.lang.includes(lang)) score += 10;
-        return { ...s, score };
-    }).filter(s => s.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
-
-    const maxScore = scored.length > 0 ? scored[0].score : 100;
+    const scored = rankSchools(major, budget, work, style, length, lang);
+    const summary = document.getElementById('matchSummary');
+    summary.textContent = scored.length ? toolText(
+        '先按专业和总预算筛选，再比较就业方向、课程风格、学制和语言。分数按满分 100 计算，表示偏好符合程度，不代表录取概率。请按目标课程核对最新费用和截止日期。',
+        'Filtered by subject and overall budget. Scores out of 100 reflect preferences, not admission odds. Check costs and dates with each programme.') :
+        toolText('当前学校库中，没有同时符合该专业与总预算的学校。可以保留预算，咨询其他课程，或重新选择条件。',
+                 'No schools in this list match both your subject and budget. Ask about other programmes within budget or update your choices.');
+    const table = document.getElementById('compareTable');
+    table.hidden = scored.length < 2;
+    table.innerHTML = '';
+    document.getElementById('reviewNext').hidden = !scored.length;
+    document.getElementById('reviewNext').style.display = scored.length ? 'flex' : 'none';
 
     let cardsHtml = '';
     scored.forEach((s, i) => {
-        const pct = Math.round((s.score / maxScore) * 100);
+        const pct = s.score;
         const reasons = getMatchReasons(s, major, budget, work, style);
         cardsHtml += `
         <div class="school-card">
@@ -128,7 +137,7 @@ function showResult() {
 
 function getMatchReasons(school, major, budget, work, style) {
     const reasons = [];
-    if (school.budget.includes('low') && budget === 'low') reasons.push(toolText("总花费在预算内", "Within your budget"));
+    if (budget !== 'any') reasons.push(toolText('符合所选预算档', 'Matches the selected budget band'));
     if (school.work.includes('us') && work === 'us') reasons.push(toolText("适合留美工作", "Fits your plans to work in the US"));
     if (school.work.includes('europe') && work === 'europe') reasons.push(toolText("适合留在欧洲工作", "Fits your plans to work in Europe"));
     if (school.style.includes('experimental') && style === 'experimental') reasons.push(toolText("偏实验探索", "Experimental approach"));
@@ -136,7 +145,7 @@ function getMatchReasons(school, major, budget, work, style) {
     if (school.style.includes('academic') && style === 'academic') reasons.push(toolText("偏学术研究", "Research focus"));
     if (school.country === toolText('英国', 'UK')) reasons.push(toolText("有1年制", "One-year option"));
     if (school.country === toolText('意大利', 'Italy')) reasons.push(toolText("学费低", "Lower tuition"));
-    return reasons.length > 0 ? reasons.slice(0, 2).join(' · ') : toolText("整体条件相符", "Matches your preferences");
+    return reasons.length > 0 ? reasons.slice(0, 2).join(' · ') : toolText("符合专业方向", "Offered in your field");
 }
 
 function resetMatcher() {

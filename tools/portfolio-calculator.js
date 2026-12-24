@@ -156,6 +156,13 @@ function calculateEstimate(tier, major, level, timeline, service) {
         note = toolText("比较按小时计费的辅导时，先扣除制作、材料等费用。每小时辅导费＝辅导总费用 ÷ 一对一辅导总小时数。", "For hourly mentoring, exclude production and material costs first. Divide the total fee by the number of one-to-one mentoring hours to compare hourly costs.");
     }
 
+    if (timeline === 'normal' && level === 'zero') {
+        note = toolText(
+            '你选的是 4–6 个月。零基础按 7 个月估算，比可用时间多 1–3 个月。请先确认硬性截止日期，再决定项目数量和交付范围。',
+            'You selected 4–6 months. Starting from scratch takes an estimated 7 months, 1–3 months beyond your window. Confirm the deadline and adjust the number of projects or scope. '
+        ) + note;
+    }
+
     // Timeline plan
     let timelinePlan = [];
     if (timeMonths <= 3) {

@@ -14,11 +14,11 @@
     <link rel="apple-touch-icon" href="../favicon-180x180.png" sizes="180x180">
 
     <title>设计留学选校匹配器 | 6个问题找到匹配的学校 | 1% Design Lab</title>
-    <meta name="description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好推荐3所更适合你的英美意荷设计院校，可以看到QS排名、参考学费和申请截止日期。无需注册。">
+    <meta name="description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好筛选最多 3 所匹配的设计院校，可以看到QS排名、参考学费和申请截止日期。无需注册。">
     <meta name="keywords" content="设计留学选什么学校,交互设计留学推荐,建筑留学哪个国家好,工业设计留学院校,艺术留学选校">
 
     <meta property="og:title" content="设计留学选校匹配器 | 6个问题找到匹配的学校">
-    <meta property="og:description" content="输入你的条件，推荐前三院校">
+    <meta property="og:description" content="先按专业和总预算筛选，最多显示 3 所匹配院校">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://1-design-lab.com/tools/school-matcher">
     <meta property="og:image" content="https://1-design-lab.com/logo.jpg">
@@ -79,7 +79,7 @@
     <!--dl:head--><link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site/chrome.css?v=20260927"><!--/dl:head-->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="设计留学选校匹配器 | 6个问题找到匹配的学校 | 1% Design Lab">
-<meta name="twitter:description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好推荐3所更适合你的英美意荷设计院校，可以看到QS排名、参考学费和申请截止日期。无需注册。">
+<meta name="twitter:description" content="免费的设计留学选校匹配器。回答6个问题，按专业方向、预算、学制与就业偏好筛选最多 3 所匹配的设计院校，可以看到QS排名、参考学费和申请截止日期。无需注册。">
 <meta name="twitter:image" content="https://1-design-lab.com/logo.jpg">
 </head>
 <body data-biz="academy" data-intent="academy">
@@ -185,11 +185,12 @@
 
         <div class="step" id="stepResult">
             <p class="step-label">匹配结果</p>
-            <h2 class="step-question">与你匹配的三所院校</h2>
+            <h2 class="step-question">按专业和预算筛选的院校</h2>
+            <p id="matchSummary" role="status" style="font-size:14px;color:var(--text-body);margin:0 0 18px"></p>
             <div id="schoolCards"></div>
             <div class="compare-table" id="compareTable"></div>
             <!-- Cross-tool 行动按钮: AI Portfolio Reviewer -->
-            <div style="background:linear-gradient(135deg,rgba(87,255,195,0.1) 0%,rgba(87,255,195,0.04) 100%);border:1px solid rgba(87,255,195,0.35);border-radius:16px;padding:20px 24px;margin:20px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div id="reviewNext" style="background:linear-gradient(135deg,rgba(87,255,195,0.1) 0%,rgba(87,255,195,0.04) 100%);border:1px solid rgba(87,255,195,0.35);border-radius:16px;padding:20px 24px;margin:20px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
                 <div>
                     <p style="font-size:13px;font-weight:700;color:var(--mint);margin-bottom:4px">下一步是作品集诊断</p>
                     <p style="font-size:12px;color:var(--text-muted);margin:0">目标学校定下来了，接着看你的作品集离录取标准还有多远</p>
@@ -208,7 +209,7 @@
         <footer class="tool-footer"><p>数据基于公开信息整理，建议以院校官网为准</p></footer>
     </div>
 
-    <script src="/tools/school-matcher.js?v=20261224c"></script>
+    <script src="/tools/school-matcher.js?v=20261224e"></script>
 <!-- Baidu auto-push -->
 <script>
 (function(){
