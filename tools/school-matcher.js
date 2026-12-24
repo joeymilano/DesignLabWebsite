@@ -22,16 +22,21 @@ const schools = [
     { id:'artcenter', name:toolText("艺术中心设计学院", "ArtCenter College of Design"), country:toolText("美国", "US"), city:toolText("洛杉矶", "Los Angeles"), qs:toolText("前 10 工业设计", "Top 10 ID"), fee:toolText("$50,000/年", "$50,000/yr"), duration:toolText("2年", "2yr"), deadline:toolText("1月", "January"), majors:['industrial','visual'], budget:['high','any'], work:['us','china','flexible'], style:['commercial'], length:['long','either'], lang:['english','any_lang'] }
 ];
 
+let advancing = false;
 document.querySelectorAll('.options').forEach(container => {
     container.addEventListener('click', e => {
         const option = e.target.closest('.option');
-        if (!option) return;
         const step = container.dataset.step;
+        if (!option || advancing || Number(step) !== state.step || !container.closest('.step.active')) return;
+        advancing = true;
         container.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
         option.classList.add('selected');
         state.answers[step] = option.dataset.value;
         gtag('event', 'matcher_step_complete', { step_number: step, step_value: option.dataset.value });
-        setTimeout(() => nextStep(), 300);
+        setTimeout(() => {
+            advancing = false;
+            if (state.step === Number(step) && container.closest('.step.active')) nextStep();
+        }, 300);
     });
 });
 
@@ -52,6 +57,16 @@ function updateProgress() {
 }
 
 function showResult() {
+    // Do not calculate, track or share a result with a missing answer.
+    for (let i = 1; i <= totalSteps; i++) {
+        if (!state.answers[i]) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            state.step = i;
+            document.getElementById('step' + i).classList.add('active');
+            updateProgress();
+            return;
+        }
+    }
     document.getElementById('step' + state.step).classList.remove('active');
     document.getElementById('stepResult').classList.add('active');
     document.querySelectorAll('.progress-step').forEach(el => el.classList.add('done'));

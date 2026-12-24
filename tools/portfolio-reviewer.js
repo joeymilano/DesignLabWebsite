@@ -64,16 +64,21 @@ function removeFile(i) {
 }
 
 // 第 1 & 2: single select
+let advancing = false;
 document.querySelectorAll('.options:not(.multi-options)').forEach(container => {
     container.addEventListener('click', e => {
         const option = e.target.closest('.option');
-        if (!option) return;
         const step = container.dataset.step;
+        if (!option || advancing || Number(step) !== state.step || !container.closest('.step.active')) return;
+        advancing = true;
         container.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
         option.classList.add('selected');
         state.answers[step] = option.dataset.value;
         gtag('event', 'reviewer_step_complete', { step_number: step, step_value: option.dataset.value });
-        setTimeout(() => nextStep(), 300);
+        setTimeout(() => {
+            advancing = false;
+            if (state.step === Number(step) && container.closest('.step.active')) nextStep();
+        }, 300);
     });
 });
 
@@ -87,6 +92,7 @@ document.querySelector('.multi-options').addEventListener('click', e => {
 });
 
 function goToStep4() {
+    if (state.step !== 3 || !state.answers[1] || !state.answers[2] || !state.weaknesses.length) return;
     document.getElementById('step3').classList.remove('active');
     state.step = 4;
     document.getElementById('step4').classList.add('active');
@@ -110,6 +116,8 @@ function updateProgress() {
 }
 
 async function submitReview() {
+    if (state.step !== 4 || !state.answers[1] || !state.answers[2] || !state.weaknesses.length ||
+        !document.querySelector('#step4.active') || document.getElementById('submitBtn').disabled) return;
     state.projectDesc = (document.getElementById('projectDesc') || {}).value || '';
     state.hasFiles = uploadedFiles.length > 0;
     state.fileNames = uploadedFiles.map(f => f.name);

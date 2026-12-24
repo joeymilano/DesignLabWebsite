@@ -3,11 +3,13 @@ const toolText = (zh, en) => document.documentElement.lang === "en" ? en : zh;
 const state = { step: 1, answers: {} };
 const totalSteps = 5;
 
+let advancing = false;
 document.querySelectorAll('.options').forEach(container => {
     container.addEventListener('click', e => {
         const option = e.target.closest('.option');
-        if (!option) return;
         const step = container.dataset.step;
+        if (!option || advancing || Number(step) !== state.step || !container.closest('.step.active')) return;
+        advancing = true;
         container.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
         option.classList.add('selected');
         state.answers[step] = option.dataset.value;
@@ -17,7 +19,10 @@ document.querySelectorAll('.options').forEach(container => {
             step_value: option.dataset.value
         });
 
-        setTimeout(() => nextStep(), 300);
+        setTimeout(() => {
+            advancing = false;
+            if (state.step === Number(step) && container.closest('.step.active')) nextStep();
+        }, 300);
     });
 });
 
@@ -41,6 +46,16 @@ function updateProgress() {
 }
 
 function showResult() {
+    // Do not calculate, track or share a result with a missing answer.
+    for (let i = 1; i <= totalSteps; i++) {
+        if (!state.answers[i]) {
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            state.step = i;
+            document.getElementById('step' + i).classList.add('active');
+            updateProgress();
+            return;
+        }
+    }
     document.getElementById('step' + state.step).classList.remove('active');
     document.getElementById('stepResult').classList.add('active');
     document.querySelectorAll('.progress-step').forEach(el => el.classList.add('done'));
