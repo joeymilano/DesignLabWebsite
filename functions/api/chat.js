@@ -1,7 +1,7 @@
 // 1% Design Lab · /api/chat — 服务端代理, key 只存在 Cloudflare 环境变量
 // 部署后配置: Pages Dashboard → Settings → Environment variables → GLM_KEY = <你的新key>
 
-const ALLOWED_MODELS = new Set(['glm-4-flash', 'glm-5.3']);
+const ALLOWED_MODELS = new Set(['glm-4-flash', 'glm-4.7-flash', 'glm-5.3']);
 const ALLOWED_ORIGINS = new Set([
   'https://1-design-lab.com',
   'https://www.1-design-lab.com',
@@ -81,12 +81,20 @@ export async function onRequestPost({ request, env }) {
       model,
       messages,
       temperature: 0.7,
+      ...(model === 'glm-4.7-flash' ? { thinking: { type: 'disabled' } } : {}),
       max_tokens: MAX_TOKENS,
       stream: true
     })
   });
 
   if (!upstream.ok || !upstream.body) {
+    // Relay only the dependency status, never the prompt, key or response detail.
+    if (model === 'glm-4.7-flash') {
+      const data = await upstream.json().catch(() => null);
+      const code = String(data?.error?.code || '');
+      return Response.json({ error: 'model_unavailable', status: upstream.status,
+        code: /^\d{3,6}$/.test(code) ? code : null }, { status: 424, headers: h });
+    }
     return Response.json({ error: 'upstream ' + upstream.status }, { status: 502, headers: h });
   }
 
